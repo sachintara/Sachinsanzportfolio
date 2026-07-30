@@ -1,0 +1,78 @@
+I want to build a world-class portfolio website for my Product Designer portfolio, and I need your help with both strategy and execution.
+I have two main requests:
+1. Recommend the best portfolio platforms
+Please suggest the top three platforms where I can create and host my product design portfolio.
+When recommending them, compare them based on:
+
+* Overall design quality
+* Ease of customization
+* Support for detailed case studies
+* Performance and loading speed
+* Mobile responsiveness
+* SEO capabilities
+* Custom domain support
+* Analytics integration
+* Cost (free vs. paid)
+* Ease of maintenance
+* Suitability for Senior, Lead, and Principal Product Designers
+
+I don't just want a list—I want to know which platform you would recommend for me and why, considering that I want to apply to top global companies.
+2. Help me create my personal portfolio website
+I want you to help me design and structure my portfolio from scratch.
+This shouldn't be just another template portfolio. I want it to feel premium, modern, minimal, and memorable.
+My portfolio should communicate:
+
+* Who I am as a Product Designer
+* My design philosophy
+* My approach to solving problems
+* Product thinking
+* UX strategy
+* AI-first product design
+* Business impact
+* Systems thinking
+* Interaction design
+* Visual craftsmanship
+
+I want the website to look and feel like a portfolio from a designer working at companies such as Stripe, Linear, Notion, Airbnb, Figma, Vercel, OpenAI, or Apple.
+Please help me with:
+
+* Information architecture
+* Navigation
+* Homepage structure
+* About page
+* Work/Projects page
+* Individual case study pages
+* Resume section
+* Contact page
+* Footer
+* Mobile responsiveness
+* Visual style
+* Typography
+* Color palette
+* Spacing system
+* Grid system
+* Components
+* Animations and transitions
+* Micro-interactions
+* Accessibility
+* SEO best practices
+
+For the case studies, I want to showcase not just the final UI but the complete product design journey, including:
+
+* Background
+* Problem
+* Research
+* Insights
+* Design principles
+* Product strategy
+* Frameworks
+* Exploration
+* Iterations
+* Trade-offs
+* Validation
+* Business impact
+* Learnings
+
+I also want to include interactive prototypes where visitors can experience the product directly instead of just looking at static screenshots.
+The overall goal is to create a portfolio that immediately demonstrates strong product thinking, storytelling, UX process, AI interaction design, and visual quality—something that leaves a lasting impression on recruiters, hiring managers, and design leaders at top companies.
+Please think like a Principal Product Designer, Design Director, and Hiring Manager while helping me create this portfolio. I don't want something generic—I want something that feels distinctive, polished, and professional.
