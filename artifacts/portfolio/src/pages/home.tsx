@@ -13,9 +13,9 @@ const projectVisuals: Record<string, { gradient: string; accent: string }> = {
 };
 
 const stats = [
-  { value: "8+",  label: "Years of\nExperience" },
+  { value: "6+",  label: "Years of\nExperience" },
   { value: "20+", label: "Products\nDesigned"   },
-  { value: "3",   label: "Companies\nWorked At" },
+  { value: "2",   label: "Companies\nWorked At" },
 ];
 
 export default function Home() {
