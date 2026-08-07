@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <div
       className="min-h-screen relative"
-      style={{ background: "#f7f6fc", fontFamily: "Inter, sans-serif" }}
+      style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
     >
       {/* Animated Gradient Orbs */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -17,7 +17,7 @@ export default function Contact() {
           className="absolute rounded-full"
           style={{
             top: "-10%", left: "20%", width: "80vw", height: "80vw",
-            background: "rgba(107, 107, 219, 0.28)",
+            background: "hsl(var(--orb-primary) / 0.28)",
             filter: "blur(90px)",
             animation: "glass-drift1 40s ease-in-out infinite alternate",
           }}
@@ -26,7 +26,7 @@ export default function Contact() {
           className="absolute rounded-full"
           style={{
             top: "5%", right: "-15%", width: "65vw", height: "65vw",
-            background: "rgba(212, 160, 192, 0.18)",
+            background: "hsl(var(--orb-pink) / 0.18)",
             filter: "blur(90px)",
             animation: "glass-drift2 55s ease-in-out infinite alternate",
           }}
@@ -35,7 +35,7 @@ export default function Contact() {
           className="absolute rounded-full"
           style={{
             bottom: "-20%", left: "5%", width: "70vw", height: "70vw",
-            background: "rgba(160, 196, 184, 0.14)",
+            background: "hsl(var(--orb-teal) / 0.14)",
             filter: "blur(90px)",
             animation: "glass-drift3 70s ease-in-out infinite alternate",
           }}
@@ -52,7 +52,7 @@ export default function Contact() {
             {/* Label */}
             <div
               className="inline-block px-4 py-1.5 mb-10 rounded-full text-xs font-semibold tracking-widest uppercase"
-              style={{ border: "1px solid rgba(30,30,60,0.18)", color: "#3a3a6a" }}
+              style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
             >
               Get in touch
             </div>
@@ -60,13 +60,13 @@ export default function Contact() {
             {/* Headline */}
             <h1
               className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05] mb-8"
-              style={{ color: "#141420" }}
+              style={{ color: "hsl(var(--foreground))" }}
             >
               Let's build something{" "}
-              <span style={{ color: "#6b6bdb" }}>intentional.</span>
+              <span style={{ color: "hsl(var(--primary))" }}>intentional.</span>
             </h1>
 
-            <p className="text-xl mb-16 max-w-xl leading-relaxed" style={{ color: "#4a4a6a" }}>
+            <p className="text-xl mb-16 max-w-xl leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>
               I'm currently open to select advisory roles and freelance projects.
               If you have a gnarly product problem, I'd love to hear about it.
             </p>
@@ -92,8 +92,8 @@ export default function Contact() {
                 <div
                   className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
                   style={{
-                    background: "rgba(107,107,219,0.12)",
-                    color: "#6b6bdb",
+                    background: "hsl(var(--primary) / 0.12)",
+                    color: "hsl(var(--primary))",
                   }}
                 >
                   <Mail size={22} />
@@ -101,15 +101,15 @@ export default function Contact() {
                 <div>
                   <div
                     className="text-xs uppercase tracking-widest font-semibold mb-1"
-                    style={{ color: "#9090b0" }}
+                    style={{ color: "hsl(var(--muted-foreground))" }}
                   >
                     Email
                   </div>
-                  <div className="text-lg font-semibold" style={{ color: "#141420" }}>
+                  <div className="text-lg font-semibold" style={{ color: "hsl(var(--foreground))" }}>
                     {SACHIN_EMAIL}
                   </div>
                 </div>
-                <ArrowUpRight size={20} className="ml-auto" style={{ color: "#c8c8e0" }} />
+                <ArrowUpRight size={20} className="ml-auto" style={{ color: "hsl(var(--border))" }} />
               </motion.a>
 
               {/* LinkedIn */}
@@ -133,8 +133,8 @@ export default function Contact() {
                 <div
                   className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
                   style={{
-                    background: "rgba(107,107,219,0.12)",
-                    color: "#6b6bdb",
+                    background: "hsl(var(--primary) / 0.12)",
+                    color: "hsl(var(--primary))",
                   }}
                 >
                   <Linkedin size={22} />
@@ -142,15 +142,15 @@ export default function Contact() {
                 <div>
                   <div
                     className="text-xs uppercase tracking-widest font-semibold mb-1"
-                    style={{ color: "#9090b0" }}
+                    style={{ color: "hsl(var(--muted-foreground))" }}
                   >
                     LinkedIn
                   </div>
-                  <div className="text-lg font-semibold" style={{ color: "#141420" }}>
+                  <div className="text-lg font-semibold" style={{ color: "hsl(var(--foreground))" }}>
                     Sachin — Product Designer
                   </div>
                 </div>
-                <ArrowUpRight size={20} className="ml-auto" style={{ color: "#c8c8e0" }} />
+                <ArrowUpRight size={20} className="ml-auto" style={{ color: "hsl(var(--border))" }} />
               </motion.a>
             </div>
 
@@ -165,7 +165,7 @@ export default function Contact() {
                 className="w-2 h-2 rounded-full"
                 style={{ background: "#4ade80", boxShadow: "0 0 8px rgba(74,222,128,0.6)" }}
               />
-              <span className="text-sm font-medium" style={{ color: "#4a4a6a" }}>
+              <span className="text-sm font-medium" style={{ color: "hsl(var(--foreground-subtle))" }}>
                 Available for new projects · Usually responds within 24 hours
               </span>
             </motion.div>

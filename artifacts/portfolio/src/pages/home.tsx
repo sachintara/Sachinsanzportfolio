@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <div
       className="min-h-screen text-gray-900 relative selection:bg-indigo-200 selection:text-indigo-900"
-      style={{ background: "#f7f6fc", fontFamily: "Inter, sans-serif" }}
+      style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
     >
       {/* Animated Gradient Orbs */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -30,7 +30,7 @@ export default function Home() {
           className="absolute rounded-full"
           style={{
             top: "-10%", left: "20%", width: "80vw", height: "80vw",
-            background: "rgba(107, 107, 219, 0.28)",
+            background: "hsl(var(--orb-primary) / 0.28)",
             filter: "blur(90px)",
             animation: "glass-drift1 40s ease-in-out infinite alternate",
           }}
@@ -39,7 +39,7 @@ export default function Home() {
           className="absolute rounded-full"
           style={{
             top: "5%", right: "-15%", width: "65vw", height: "65vw",
-            background: "rgba(212, 160, 192, 0.18)",
+            background: "hsl(var(--orb-pink) / 0.18)",
             filter: "blur(90px)",
             animation: "glass-drift2 55s ease-in-out infinite alternate",
           }}
@@ -48,7 +48,7 @@ export default function Home() {
           className="absolute rounded-full"
           style={{
             bottom: "-20%", left: "5%", width: "70vw", height: "70vw",
-            background: "rgba(160, 196, 184, 0.14)",
+            background: "hsl(var(--orb-teal) / 0.14)",
             filter: "blur(90px)",
             animation: "glass-drift3 70s ease-in-out infinite alternate",
           }}
@@ -76,26 +76,26 @@ export default function Home() {
             >
               <div
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
-                style={{ border: "1px solid rgba(30,30,60,0.18)", color: "#3a3a6a" }}
+                style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
               >
                 Product Designer · 8 Years
               </div>
 
               <h1
                 className="text-6xl lg:text-[76px] font-semibold leading-[1.05] tracking-tight mb-5"
-                style={{ color: "#141420" }}
+                style={{ color: "hsl(var(--foreground))" }}
               >
                 Hi, I'm Sachin.
               </h1>
 
               <p
                 className="text-2xl lg:text-3xl mb-7 font-medium"
-                style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "#4040a0" }}
+                style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "hsl(var(--primary))" }}
               >
                 "I design products that see the world through users' eyes."
               </p>
 
-              <p className="text-lg leading-relaxed mb-8 max-w-xl" style={{ color: "#4a4a6a" }}>
+              <p className="text-lg leading-relaxed mb-8 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
                 Designer with 8 years of experience in the design industry.
                 Experienced in designing intuitive integrations, communities, and mobile apps.
                 No-code/low-code development for user-centric solutions.
@@ -104,8 +104,8 @@ export default function Home() {
               <blockquote
                 className="pl-5 mb-10 text-sm font-medium leading-relaxed max-w-md"
                 style={{
-                  borderLeft: "3px solid rgba(107, 107, 219, 0.4)",
-                  color: "#5a5a80",
+                  borderLeft: "3px solid hsl(var(--primary) / 0.4)",
+                  color: "hsl(var(--foreground-subtle))",
                 }}
               >
                 "Great design isn't about making things look good. It's about making things work for the people who use them."
@@ -117,7 +117,7 @@ export default function Home() {
                     whileHover={{ scale: 1.03 }}
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm cursor-pointer"
                     style={{
-                      background: "#141420",
+                      background: "hsl(var(--foreground))",
                       color: "#fff",
                       boxShadow: "0 4px 16px rgba(20,20,40,0.2)",
                     }}
@@ -131,7 +131,7 @@ export default function Home() {
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium text-sm cursor-pointer"
                     style={{
                       border: "1px solid rgba(20,20,40,0.25)",
-                      color: "#141420",
+                      color: "hsl(var(--foreground))",
                       background: "rgba(255,255,255,0.5)",
                       backdropFilter: "blur(8px)",
                     }}
@@ -145,7 +145,7 @@ export default function Home() {
         </section>
 
         {/* ── Stats Strip ── */}
-        <section className="bg-white py-16 px-6 md:px-16 lg:px-24" style={{ borderTop: "1px solid rgba(200,200,230,0.4)" }}>
+        <section className="bg-white py-16 px-6 md:px-16 lg:px-24" style={{ borderTop: "1px solid hsl(var(--border) / 0.5)" }}>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -158,13 +158,13 @@ export default function Home() {
                 <div className="flex flex-col items-center text-center flex-1">
                   <span
                     className="text-5xl lg:text-6xl font-semibold leading-none mb-3"
-                    style={{ color: "#141420", letterSpacing: "-0.02em" }}
+                    style={{ color: "hsl(var(--foreground))", letterSpacing: "-0.02em" }}
                   >
                     {stat.value}
                   </span>
                   <span
                     className="text-xs uppercase tracking-widest font-semibold leading-relaxed"
-                    style={{ color: "#9090b0", whiteSpace: "pre-line" }}
+                    style={{ color: "hsl(var(--muted-foreground))", whiteSpace: "pre-line" }}
                   >
                     {stat.label}
                   </span>
@@ -172,7 +172,7 @@ export default function Home() {
                 {i < stats.length - 1 && (
                   <div
                     className="h-14 w-px mx-4"
-                    style={{ background: "rgba(200,200,230,0.5)" }}
+                    style={{ background: "hsl(var(--border) / 0.5)" }}
                   />
                 )}
               </React.Fragment>
@@ -184,7 +184,7 @@ export default function Home() {
         <section
           id="work"
           className="py-24 lg:py-36 px-6 md:px-16 lg:px-24"
-          style={{ background: "#f9f9fc" }}
+          style={{ background: "hsl(var(--surface-alt))" }}
         >
           <div className="max-w-7xl mx-auto">
 
@@ -198,7 +198,7 @@ export default function Home() {
               >
                 <p
                   className="text-xs uppercase tracking-[0.25em] font-semibold mb-3"
-                  style={{ color: "#9090b0" }}
+                  style={{ color: "hsl(var(--muted-foreground))" }}
                 >
                   Selected Work
                 </p>
@@ -208,7 +208,7 @@ export default function Home() {
                     fontFamily: "'Playfair Display', serif",
                     fontStyle: "italic",
                     fontSize: "clamp(4rem, 8vw, 7rem)",
-                    color: "#141420",
+                    color: "hsl(var(--foreground))",
                     letterSpacing: "-0.03em",
                   }}
                 >
@@ -226,14 +226,14 @@ export default function Home() {
                 <Link
                   href="/work"
                   className="flex items-center gap-2 text-sm font-semibold transition-opacity hover:opacity-60"
-                  style={{ color: "#6b6bdb" }}
+                  style={{ color: "hsl(var(--primary))" }}
                   data-testid="link-view-all-work"
                 >
                   View all projects <ArrowRight size={14} />
                 </Link>
                 <span
                   className="text-xs font-mono"
-                  style={{ color: "#c0c0d8" }}
+                  style={{ color: "hsl(var(--border))" }}
                 >
                   2022 — 2024
                 </span>
@@ -331,20 +331,20 @@ export default function Home() {
                       <div className="p-7 lg:p-8 flex flex-col flex-1">
                         <h3
                           className="text-xl lg:text-2xl font-semibold mb-2 leading-snug group-hover:text-indigo-600 transition-colors duration-300"
-                          style={{ color: "#141420" }}
+                          style={{ color: "hsl(var(--foreground))" }}
                         >
                           {project.title}
                         </h3>
                         <p
                           className="text-sm leading-relaxed mb-5 flex-1"
-                          style={{ color: "#777790" }}
+                          style={{ color: "hsl(var(--foreground-xfaint))" }}
                         >
                           {project.description}
                         </p>
                         <div className="flex items-center gap-2">
                           <span
                             className="text-xs font-semibold"
-                            style={{ color: "#6b6bdb" }}
+                            style={{ color: "hsl(var(--primary))" }}
                           >
                             {project.impact}
                           </span>
@@ -361,7 +361,7 @@ export default function Home() {
               <Link
                 href="/work"
                 className="flex items-center gap-2 text-sm font-semibold"
-                style={{ color: "#6b6bdb" }}
+                style={{ color: "hsl(var(--primary))" }}
               >
                 View all projects <ArrowRight size={14} />
               </Link>
@@ -373,7 +373,7 @@ export default function Home() {
         <section
           id="contact"
           className="py-32 lg:py-44 px-6 md:px-16 lg:px-24 text-center"
-          style={{ background: "#0b0c14" }}
+          style={{ background: "hsl(var(--surface-dark))" }}
         >
           <div className="max-w-3xl mx-auto flex flex-col items-center">
             <motion.h2
@@ -385,20 +385,20 @@ export default function Home() {
             >
               Let's work together.
             </motion.h2>
-            <p className="text-xl lg:text-2xl mb-16" style={{ color: "#7070a0" }}>
+            <p className="text-xl lg:text-2xl mb-16" style={{ color: "hsl(var(--foreground-subtle))" }}>
               Open to senior design roles and select advisory projects.
             </p>
             <Link href="/contact" data-testid="footer-cta-contact">
               <motion.span
                 whileHover={{ scale: 1.05 }}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-lg mb-20 cursor-pointer"
-                style={{ background: "#fff", color: "#141420" }}
+                style={{ background: "#fff", color: "hsl(var(--foreground))" }}
               >
                 Send a message <ArrowRight size={20} />
               </motion.span>
             </Link>
 
-            <div className="flex gap-10" style={{ color: "#4a4a70" }}>
+            <div className="flex gap-10" style={{ color: "hsl(var(--surface-dark-subtle))" }}>
               <a href="#" aria-label="LinkedIn" className="hover:text-white transition-colors">
                 <Linkedin size={26} />
               </a>

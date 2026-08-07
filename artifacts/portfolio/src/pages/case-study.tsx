@@ -19,11 +19,11 @@ export default function CaseStudy() {
     return (
       <div
         className="min-h-screen flex items-center justify-center"
-        style={{ background: "#f7f6fc", fontFamily: "Inter, sans-serif" }}
+        style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
       >
         <div className="text-center">
-          <h1 className="text-3xl font-semibold mb-4" style={{ color: "#141420" }}>Project not found</h1>
-          <Link href="/work" className="font-medium transition-opacity hover:opacity-60" style={{ color: "#6b6bdb" }}>
+          <h1 className="text-3xl font-semibold mb-4" style={{ color: "hsl(var(--foreground))" }}>Project not found</h1>
+          <Link href="/work" className="font-medium transition-opacity hover:opacity-60" style={{ color: "hsl(var(--primary))" }}>
             Return to work
           </Link>
         </div>
@@ -36,7 +36,7 @@ export default function CaseStudy() {
   return (
     <div
       className="w-full min-h-screen relative"
-      style={{ background: "#f7f6fc", fontFamily: "Inter, sans-serif" }}
+      style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
     >
       {/* Animated Gradient Orbs — fixed behind everything */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -44,7 +44,7 @@ export default function CaseStudy() {
           className="absolute rounded-full"
           style={{
             top: "-10%", left: "20%", width: "80vw", height: "80vw",
-            background: "rgba(107, 107, 219, 0.28)",
+            background: "hsl(var(--orb-primary) / 0.28)",
             filter: "blur(90px)",
             animation: "glass-drift1 40s ease-in-out infinite alternate",
           }}
@@ -53,7 +53,7 @@ export default function CaseStudy() {
           className="absolute rounded-full"
           style={{
             top: "5%", right: "-15%", width: "65vw", height: "65vw",
-            background: "rgba(212, 160, 192, 0.18)",
+            background: "hsl(var(--orb-pink) / 0.18)",
             filter: "blur(90px)",
             animation: "glass-drift2 55s ease-in-out infinite alternate",
           }}
@@ -62,7 +62,7 @@ export default function CaseStudy() {
           className="absolute rounded-full"
           style={{
             bottom: "-20%", left: "5%", width: "70vw", height: "70vw",
-            background: "rgba(160, 196, 184, 0.14)",
+            background: "hsl(var(--orb-teal) / 0.14)",
             filter: "blur(90px)",
             animation: "glass-drift3 70s ease-in-out infinite alternate",
           }}
@@ -139,11 +139,11 @@ export default function CaseStudy() {
               <div key={label} className="flex flex-col gap-1.5">
                 <span
                   className="text-xs uppercase tracking-widest font-semibold"
-                  style={{ color: "#9090b0" }}
+                  style={{ color: "hsl(var(--muted-foreground))" }}
                 >
                   {label}
                 </span>
-                <span className="text-sm font-medium" style={{ color: "#141420" }}>{value}</span>
+                <span className="text-sm font-medium" style={{ color: "hsl(var(--foreground))" }}>{value}</span>
               </div>
             ))}
           </div>
@@ -161,10 +161,10 @@ export default function CaseStudy() {
           className="flex flex-col md:flex-row gap-8 md:gap-16"
         >
           <div className="md:w-1/4 shrink-0">
-            <span className="text-5xl font-semibold" style={{ color: "rgba(107,107,219,0.25)" }}>01</span>
+            <span className="text-5xl font-semibold" style={{ color: "hsl(var(--primary) / 0.25)" }}>01</span>
             <h2
               className="text-xs uppercase tracking-widest font-semibold mt-4"
-              style={{ color: "#9090b0" }}
+              style={{ color: "hsl(var(--muted-foreground))" }}
             >
               Context
             </h2>
@@ -172,12 +172,12 @@ export default function CaseStudy() {
           <div className="md:w-3/4">
             <p
               className="text-2xl md:text-3xl font-medium leading-snug mb-8"
-              style={{ color: "#141420" }}
+              style={{ color: "hsl(var(--foreground))" }}
             >
               {narrative.background}
             </p>
-            <h3 className="text-lg font-semibold mb-3" style={{ color: "#141420" }}>The Problem</h3>
-            <p className="text-lg leading-relaxed" style={{ color: "#4a4a6a" }}>{narrative.problem}</p>
+            <h3 className="text-lg font-semibold mb-3" style={{ color: "hsl(var(--foreground))" }}>The Problem</h3>
+            <p className="text-lg leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>{narrative.problem}</p>
           </div>
         </motion.div>
 
@@ -189,16 +189,16 @@ export default function CaseStudy() {
           className="flex flex-col md:flex-row gap-8 md:gap-16"
         >
           <div className="md:w-1/4 shrink-0">
-            <span className="text-5xl font-semibold" style={{ color: "rgba(107,107,219,0.25)" }}>02</span>
+            <span className="text-5xl font-semibold" style={{ color: "hsl(var(--primary) / 0.25)" }}>02</span>
             <h2
               className="text-xs uppercase tracking-widest font-semibold mt-4"
-              style={{ color: "#9090b0" }}
+              style={{ color: "hsl(var(--muted-foreground))" }}
             >
               Insights
             </h2>
           </div>
           <div className="md:w-3/4">
-            <p className="text-lg leading-relaxed mb-10" style={{ color: "#4a4a6a" }}>{narrative.research}</p>
+            <p className="text-lg leading-relaxed mb-10" style={{ color: "hsl(var(--foreground-subtle))" }}>{narrative.research}</p>
             <div className="flex flex-col gap-4">
               {narrative.insights.map((insight, i) => (
                 <motion.div
@@ -216,8 +216,8 @@ export default function CaseStudy() {
                     boxShadow: "0 4px 20px rgba(80, 80, 160, 0.06)",
                   }}
                 >
-                  <span className="font-mono text-sm mt-0.5" style={{ color: "#6b6bdb" }}>→</span>
-                  <span className="text-base font-medium leading-relaxed" style={{ color: "#141420" }}>{insight}</span>
+                  <span className="font-mono text-sm mt-0.5" style={{ color: "hsl(var(--primary))" }}>→</span>
+                  <span className="text-base font-medium leading-relaxed" style={{ color: "hsl(var(--foreground))" }}>{insight}</span>
                 </motion.div>
               ))}
             </div>
@@ -232,10 +232,10 @@ export default function CaseStudy() {
           className="flex flex-col md:flex-row gap-8 md:gap-16"
         >
           <div className="md:w-1/4 shrink-0">
-            <span className="text-5xl font-semibold" style={{ color: "rgba(107,107,219,0.25)" }}>03</span>
+            <span className="text-5xl font-semibold" style={{ color: "hsl(var(--primary) / 0.25)" }}>03</span>
             <h2
               className="text-xs uppercase tracking-widest font-semibold mt-4"
-              style={{ color: "#9090b0" }}
+              style={{ color: "hsl(var(--muted-foreground))" }}
             >
               Principles
             </h2>
@@ -248,12 +248,12 @@ export default function CaseStudy() {
                 style={{
                   borderBottom:
                     i < narrative.principles.length - 1
-                      ? "1px solid rgba(107,107,219,0.15)"
+                      ? "1px solid hsl(var(--primary) / 0.15)"
                       : "none",
                 }}
               >
-                <h3 className="text-xl font-semibold mb-2" style={{ color: "#141420" }}>{principle.title}</h3>
-                <p className="text-base leading-relaxed" style={{ color: "#4a4a6a" }}>{principle.desc}</p>
+                <h3 className="text-xl font-semibold mb-2" style={{ color: "hsl(var(--foreground))" }}>{principle.title}</h3>
+                <p className="text-base leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>{principle.desc}</p>
               </div>
             ))}
           </div>
@@ -276,15 +276,15 @@ export default function CaseStudy() {
         >
           <div
             className="w-16 h-16 border-2 border-dashed rounded-full flex items-center justify-center mb-6"
-            style={{ borderColor: "rgba(107,107,219,0.30)" }}
+            style={{ borderColor: "hsl(var(--primary) / 0.30)" }}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: "rgba(107,107,219,0.45)" }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: "hsl(var(--primary) / 0.45)" }}>
               <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
               <polyline points="14 2 14 8 20 8" />
             </svg>
           </div>
-          <h3 className="text-xl font-semibold mb-2" style={{ color: "#141420" }}>Interactive Prototype Placeholder</h3>
-          <p className="text-sm" style={{ color: "#9090b0" }}>In a real portfolio, an embedded Figma or Framer prototype goes here.</p>
+          <h3 className="text-xl font-semibold mb-2" style={{ color: "hsl(var(--foreground))" }}>Interactive Prototype Placeholder</h3>
+          <p className="text-sm" style={{ color: "hsl(var(--muted-foreground))" }}>In a real portfolio, an embedded Figma or Framer prototype goes here.</p>
         </motion.div>
 
         {/* 04 — Impact */}
@@ -295,10 +295,10 @@ export default function CaseStudy() {
           className="flex flex-col md:flex-row gap-8 md:gap-16"
         >
           <div className="md:w-1/4 shrink-0">
-            <span className="text-5xl font-semibold" style={{ color: "rgba(107,107,219,0.25)" }}>04</span>
+            <span className="text-5xl font-semibold" style={{ color: "hsl(var(--primary) / 0.25)" }}>04</span>
             <h2
               className="text-xs uppercase tracking-widest font-semibold mt-4"
-              style={{ color: "#9090b0" }}
+              style={{ color: "hsl(var(--muted-foreground))" }}
             >
               Impact
             </h2>
@@ -321,10 +321,10 @@ export default function CaseStudy() {
                     boxShadow: "0 4px 20px rgba(80, 80, 160, 0.06)",
                   }}
                 >
-                  <div className="text-4xl md:text-5xl font-semibold mb-3" style={{ color: "#6b6bdb" }}>
+                  <div className="text-4xl md:text-5xl font-semibold mb-3" style={{ color: "hsl(var(--primary))" }}>
                     {stat.metric}
                   </div>
-                  <div className="text-sm leading-snug" style={{ color: "#4a4a6a" }}>{stat.label}</div>
+                  <div className="text-sm leading-snug" style={{ color: "hsl(var(--foreground-subtle))" }}>{stat.label}</div>
                 </motion.div>
               ))}
             </div>
@@ -339,10 +339,10 @@ export default function CaseStudy() {
           className="flex flex-col md:flex-row gap-8 md:gap-16"
         >
           <div className="md:w-1/4 shrink-0">
-            <span className="text-5xl font-semibold" style={{ color: "rgba(107,107,219,0.25)" }}>05</span>
+            <span className="text-5xl font-semibold" style={{ color: "hsl(var(--primary) / 0.25)" }}>05</span>
             <h2
               className="text-xs uppercase tracking-widest font-semibold mt-4"
-              style={{ color: "#9090b0" }}
+              style={{ color: "hsl(var(--muted-foreground))" }}
             >
               Learnings
             </h2>
@@ -358,10 +358,10 @@ export default function CaseStudy() {
                   transition={{ delay: i * 0.1 }}
                   className="flex gap-5 items-start"
                 >
-                  <span className="font-mono text-sm font-semibold mt-0.5" style={{ color: "#c8c8e0" }}>
+                  <span className="font-mono text-sm font-semibold mt-0.5" style={{ color: "hsl(var(--border))" }}>
                     {`0${i + 1}`}
                   </span>
-                  <span className="text-lg leading-relaxed" style={{ color: "#4a4a6a" }}>{learning}</span>
+                  <span className="text-lg leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>{learning}</span>
                 </motion.li>
               ))}
             </ul>
@@ -371,7 +371,7 @@ export default function CaseStudy() {
       </main>
 
       {/* Back to Work — dark footer */}
-      <section className="relative z-10" style={{ background: "#0b0c14" }}>
+      <section className="relative z-10" style={{ background: "hsl(var(--surface-dark))" }}>
         <Link
           href="/work"
           className="block max-w-6xl mx-auto px-6 md:px-16 lg:px-24 py-24 text-center group"
@@ -379,7 +379,7 @@ export default function CaseStudy() {
         >
           <span
             className="text-xs uppercase tracking-widest font-semibold block mb-4"
-            style={{ color: "#4a4a70" }}
+            style={{ color: "hsl(var(--surface-dark-subtle))" }}
           >
             Up Next
           </span>

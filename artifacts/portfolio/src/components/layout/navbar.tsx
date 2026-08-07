@@ -27,10 +27,10 @@ export function Navbar() {
       <motion.header
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-16 lg:px-24 py-5"
         style={{
-          background: isScrolled ? "rgba(247,246,252,0.75)" : "rgba(255,255,255,0.1)",
+          background: isScrolled ? "hsl(var(--background) / 0.75)" : "rgba(255,255,255,0.1)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          borderBottom: isScrolled ? "1px solid rgba(200,200,230,0.4)" : "1px solid rgba(255,255,255,0.2)",
+          borderBottom: isScrolled ? "1px solid hsl(var(--border) / 0.5)" : "1px solid rgba(255,255,255,0.2)",
           transition: "background 0.4s, border-color 0.4s",
         }}
         initial={{ y: -80, opacity: 0 }}
@@ -40,7 +40,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center" data-testid="nav-logo">
           <span
             className="text-sm font-semibold tracking-widest uppercase"
-            style={{ color: "#141420", fontFamily: "Inter, sans-serif" }}
+            style={{ color: "hsl(var(--foreground))", fontFamily: "Inter, sans-serif" }}
           >
             Sachin
           </span>
@@ -55,8 +55,8 @@ export function Navbar() {
               className="text-sm font-medium transition-opacity hover:opacity-50"
               style={{
                 color: (link.href === "/" ? location === "/" : location.startsWith(link.href))
-                  ? "#6b6bdb"
-                  : "#141420",
+                  ? "hsl(var(--primary))"
+                  : "hsl(var(--foreground))",
                 fontFamily: "Inter, sans-serif",
               }}
               data-testid={`nav-link-${link.label.toLowerCase()}`}

@@ -52,8 +52,8 @@ const skills = [
 export default function About() {
   return (
     <div
-      className="min-h-screen text-gray-900 relative"
-      style={{ background: "#f7f6fc", fontFamily: "Inter, sans-serif" }}
+      className="min-h-screen relative"
+      style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
     >
       {/* Subtle static gradient backdrop */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -61,7 +61,7 @@ export default function About() {
           className="absolute rounded-full"
           style={{
             top: "-20%", left: "30%", width: "60vw", height: "60vw",
-            background: "rgba(107, 107, 219, 0.12)",
+            background: "hsl(var(--orb-primary) / 0.12)",
             filter: "blur(100px)",
           }}
         />
@@ -78,22 +78,22 @@ export default function About() {
           >
             <p
               className="text-xs uppercase tracking-widest font-semibold mb-6"
-              style={{ color: "#9090b0" }}
+              style={{ color: "hsl(var(--muted-foreground))" }}
             >
               About
             </p>
             <h1
               className="text-5xl lg:text-7xl font-semibold leading-[1.05] tracking-tight mb-10"
-              style={{ color: "#141420" }}
+              style={{ color: "hsl(var(--foreground))" }}
             >
               Designer who sees<br />
-              <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "#6b6bdb" }}>
+              <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "hsl(var(--primary))" }}>
                 through users' eyes.
               </span>
             </h1>
             <div
               className="max-w-2xl space-y-5 text-xl leading-relaxed"
-              style={{ color: "#555570" }}
+              style={{ color: "hsl(var(--foreground-subtle))" }}
             >
               <p>
                 I'm Sachin — a Product Designer with 8 years of experience building
@@ -117,7 +117,7 @@ export default function About() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="text-xs uppercase tracking-widest font-semibold mb-8"
-            style={{ color: "#9090b0" }}
+            style={{ color: "hsl(var(--muted-foreground))" }}
           >
             Disciplines
           </motion.p>
@@ -130,9 +130,9 @@ export default function About() {
                 viewport={{ once: true }}
                 className="px-4 py-2 rounded-full text-sm font-medium"
                 style={{
-                  background: "rgba(107,107,219,0.08)",
-                  border: "1px solid rgba(107,107,219,0.2)",
-                  color: "#4a4a90",
+                  background: "hsl(var(--primary) / 0.08)",
+                  border: "1px solid hsl(var(--primary) / 0.2)",
+                  color: "hsl(var(--primary))",
                 }}
               >
                 {skill}
@@ -148,7 +148,7 @@ export default function About() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="text-xs uppercase tracking-widest font-semibold mb-10"
-            style={{ color: "#9090b0" }}
+            style={{ color: "hsl(var(--muted-foreground))" }}
           >
             Operating Principles
           </motion.p>
@@ -161,15 +161,15 @@ export default function About() {
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{ delay: i * 0.08 }}
                 className="flex flex-col md:flex-row gap-6 md:gap-16 pt-8"
-                style={{ borderTop: "1px solid #e8e8f0" }}
+                style={{ borderTop: "1px solid hsl(var(--border))" }}
               >
                 <h3
                   className="text-xl font-semibold md:w-1/3 shrink-0"
-                  style={{ color: "#141420" }}
+                  style={{ color: "hsl(var(--foreground))" }}
                 >
                   {p.title}
                 </h3>
-                <p className="text-lg leading-relaxed" style={{ color: "#555570" }}>
+                <p className="text-lg leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>
                   {p.desc}
                 </p>
               </motion.div>
@@ -184,7 +184,7 @@ export default function About() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             className="text-xs uppercase tracking-widest font-semibold mb-10"
-            style={{ color: "#9090b0" }}
+            style={{ color: "hsl(var(--muted-foreground))" }}
           >
             Experience
           </motion.p>
@@ -199,25 +199,25 @@ export default function About() {
               >
                 <div
                   className="flex justify-between items-baseline mb-2 pb-2"
-                  style={{ borderBottom: "1px solid #e8e8f0" }}
+                  style={{ borderBottom: "1px solid hsl(var(--border))" }}
                 >
-                  <h3 className="font-semibold text-lg" style={{ color: "#141420" }}>
+                  <h3 className="font-semibold text-lg" style={{ color: "hsl(var(--foreground))" }}>
                     {job.company}
                   </h3>
                   <span
                     className="text-xs font-mono"
-                    style={{ color: "#9090b0" }}
+                    style={{ color: "hsl(var(--muted-foreground))" }}
                   >
                     {job.year}
                   </span>
                 </div>
                 <span
                   className="text-sm font-semibold block mb-2"
-                  style={{ color: "#6b6bdb" }}
+                  style={{ color: "hsl(var(--primary))" }}
                 >
                   {job.role}
                 </span>
-                <p className="text-sm leading-relaxed" style={{ color: "#6a6a8a" }}>
+                <p className="text-sm leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>
                   {job.desc}
                 </p>
               </motion.div>

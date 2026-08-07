@@ -46,38 +46,49 @@
 }
 
 :root {
-  /* Warm Ivory Background */
-  --background: 40 20% 97%;
-  /* Charcoal Text */
-  --foreground: 24 10% 15%;
+  /* Indigo/Pearl Background */
+  --background: 245 40% 97%;
+  /* Near-black with indigo tint */
+  --foreground: 240 23% 10%;
 
-  --card: 40 15% 99%;
-  --card-foreground: 24 10% 15%;
-  --card-border: 30 10% 88%;
+  --card: 240 30% 99%;
+  --card-foreground: 240 23% 10%;
+  --card-border: 240 20% 88%;
 
-  --popover: 40 20% 97%;
-  --popover-foreground: 24 10% 15%;
-  --popover-border: 30 10% 88%;
+  --popover: 245 40% 97%;
+  --popover-foreground: 240 23% 10%;
+  --popover-border: 240 20% 88%;
 
-  /* Terracotta Accent */
-  --primary: 14 53% 51%;
-  --primary-foreground: 40 20% 97%;
+  /* Indigo Accent */
+  --primary: 240 61% 64%;
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: 30 10% 90%;
-  --secondary-foreground: 24 10% 15%;
+  --secondary: 240 30% 93%;
+  --secondary-foreground: 240 23% 10%;
 
-  --muted: 30 15% 92%;
-  --muted-foreground: 24 5% 45%;
+  --muted: 240 25% 95%;
+  --muted-foreground: 240 17% 63%;
 
-  --accent: 30 15% 92%;
-  --accent-foreground: 24 10% 15%;
+  --accent: 240 25% 95%;
+  --accent-foreground: 240 23% 10%;
 
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 30 15% 85%;
-  --input: 30 15% 85%;
-  --ring: 14 53% 51%;
+  --border: 240 20% 88%;
+  --input: 240 20% 88%;
+  --ring: 240 61% 64%;
+
+  /* Extended palette tokens */
+  --foreground-subtle: 240 18% 35%;   /* mid-tone body text  — #4a4a6a */
+  --foreground-faint: 240 14% 41%;    /* lighter body text   — #606080  */
+  --foreground-xfaint: 240 12% 52%;   /* even lighter text   — #777790 */
+  --surface-alt: 240 40% 98%;         /* alternate section bg — #f9f9fc */
+  --surface-dark: 238 29% 6%;         /* dark footer/section  — #0b0c14 */
+  --surface-dark-subtle: 240 18% 35%; /* muted text on dark   — #4a4a70 */
+  --orb-primary: 240 60% 64%;         /* indigo gradient orb  — #6b6bdb */
+  --orb-pink: 325 40% 73%;            /* pink gradient orb    — #d4a0c0  */
+  --orb-teal: 160 20% 70%;            /* teal gradient orb    — #a0c4b8  */
 
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Playfair Display', serif;
@@ -87,36 +98,46 @@
 }
 
 .dark {
-  /* No dark mode needed per requirements, but providing fallback */
-  --background: 24 10% 15%;
-  --foreground: 40 20% 97%;
+  /* Dark mode fallback — mirrors the dark section palette */
+  --background: 238 29% 6%;
+  --foreground: 245 40% 97%;
 
-  --card: 24 8% 12%;
-  --card-foreground: 40 20% 97%;
-  --card-border: 24 10% 25%;
+  --card: 240 23% 10%;
+  --card-foreground: 245 40% 97%;
+  --card-border: 240 18% 20%;
 
-  --popover: 24 10% 15%;
-  --popover-foreground: 40 20% 97%;
-  --popover-border: 24 10% 25%;
+  --popover: 238 29% 6%;
+  --popover-foreground: 245 40% 97%;
+  --popover-border: 240 18% 20%;
 
-  --primary: 14 53% 51%;
-  --primary-foreground: 40 20% 97%;
+  --primary: 240 61% 64%;
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: 24 10% 20%;
-  --secondary-foreground: 40 20% 97%;
+  --secondary: 240 18% 15%;
+  --secondary-foreground: 245 40% 97%;
 
-  --muted: 24 10% 20%;
-  --muted-foreground: 30 10% 65%;
+  --muted: 240 18% 15%;
+  --muted-foreground: 240 17% 63%;
 
-  --accent: 24 10% 20%;
-  --accent-foreground: 40 20% 97%;
+  --accent: 240 18% 15%;
+  --accent-foreground: 245 40% 97%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 24 10% 25%;
-  --input: 24 10% 25%;
-  --ring: 14 53% 51%;
+  --border: 240 18% 20%;
+  --input: 240 18% 20%;
+  --ring: 240 61% 64%;
+
+  --foreground-subtle: 240 17% 63%;
+  --foreground-faint: 240 14% 55%;
+  --foreground-xfaint: 240 12% 52%;
+  --surface-alt: 240 23% 10%;
+  --surface-dark: 238 29% 6%;
+  --surface-dark-subtle: 240 18% 35%;
+  --orb-primary: 240 60% 64%;
+  --orb-pink: 325 40% 73%;
+  --orb-teal: 160 20% 70%;
 }
 
 @layer base {
@@ -126,10 +147,6 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-normal;
   }
 }
 

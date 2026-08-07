@@ -8,7 +8,7 @@ export default function Work() {
   return (
     <div
       className="min-h-screen relative"
-      style={{ background: "#f7f6fc", fontFamily: "Inter, sans-serif" }}
+      style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
     >
       {/* Animated Gradient Orbs */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -16,7 +16,7 @@ export default function Work() {
           className="absolute rounded-full"
           style={{
             top: "-10%", left: "20%", width: "80vw", height: "80vw",
-            background: "rgba(107, 107, 219, 0.28)",
+            background: "hsl(var(--orb-primary) / 0.28)",
             filter: "blur(90px)",
             animation: "glass-drift1 40s ease-in-out infinite alternate",
           }}
@@ -25,7 +25,7 @@ export default function Work() {
           className="absolute rounded-full"
           style={{
             top: "5%", right: "-15%", width: "65vw", height: "65vw",
-            background: "rgba(212, 160, 192, 0.18)",
+            background: "hsl(var(--orb-pink) / 0.18)",
             filter: "blur(90px)",
             animation: "glass-drift2 55s ease-in-out infinite alternate",
           }}
@@ -34,7 +34,7 @@ export default function Work() {
           className="absolute rounded-full"
           style={{
             bottom: "-20%", left: "5%", width: "70vw", height: "70vw",
-            background: "rgba(160, 196, 184, 0.14)",
+            background: "hsl(var(--orb-teal) / 0.14)",
             filter: "blur(90px)",
             animation: "glass-drift3 70s ease-in-out infinite alternate",
           }}
@@ -53,17 +53,17 @@ export default function Work() {
           >
             <div
               className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
-              style={{ border: "1px solid rgba(30,30,60,0.18)", color: "#3a3a6a" }}
+              style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
             >
               Portfolio
             </div>
             <h1
               className="text-5xl lg:text-7xl font-semibold tracking-tight leading-[1.05] mb-6"
-              style={{ color: "#141420" }}
+              style={{ color: "hsl(var(--foreground))" }}
             >
               Selected Work
             </h1>
-            <p className="text-xl max-w-2xl" style={{ color: "#4a4a6a" }}>
+            <p className="text-xl max-w-2xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
               A curation of projects spanning complex B2B platforms, AI integrations, and design systems.
             </p>
           </motion.div>
@@ -90,7 +90,7 @@ export default function Work() {
                   <div className="flex flex-col md:flex-row md:items-center gap-8 lg:gap-14">
                     <span
                       className="font-mono text-xl md:text-2xl"
-                      style={{ color: "#c8c8e0" }}
+                      style={{ color: "hsl(var(--border))" }}
                     >
                       0{i + 1}
                     </span>
@@ -98,32 +98,32 @@ export default function Work() {
                       <div className="flex items-center gap-4 mb-2">
                         <h3
                           className="text-2xl md:text-3xl font-semibold"
-                          style={{ color: "#141420" }}
+                          style={{ color: "hsl(var(--foreground))" }}
                         >
                           {project.title}
                         </h3>
                         <span
                           className="text-xs px-2 py-1 rounded font-medium"
                           style={{
-                            background: "rgba(107,107,219,0.10)",
-                            color: "#7070a0",
-                            border: "1px solid rgba(107,107,219,0.18)",
+                            background: "hsl(var(--primary) / 0.10)",
+                            color: "hsl(var(--foreground-subtle))",
+                            border: "1px solid hsl(var(--primary) / 0.18)",
                           }}
                         >
                           {project.year}
                         </span>
                       </div>
-                      <p className="text-lg mb-1.5" style={{ color: "#606080" }}>{project.description}</p>
-                      <p className="text-sm font-semibold" style={{ color: "#6b6bdb" }}>
+                      <p className="text-lg mb-1.5" style={{ color: "hsl(var(--foreground-faint))" }}>{project.description}</p>
+                      <p className="text-sm font-semibold" style={{ color: "hsl(var(--primary))" }}>
                         {project.impact}
                       </p>
                     </div>
                   </div>
                   <motion.div
-                    variants={{ hover: { x: 8, color: "#6b6bdb" } }}
+                    variants={{ hover: { x: 8, color: "hsl(var(--primary))" } }}
                     transition={{ duration: 0.2 }}
                     className="mt-6 md:mt-0"
-                    style={{ color: "#d8d8ec" }}
+                    style={{ color: "hsl(var(--border))" }}
                   >
                     <ArrowRight size={36} strokeWidth={1.5} />
                   </motion.div>
