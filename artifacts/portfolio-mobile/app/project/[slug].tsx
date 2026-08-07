@@ -1,0 +1,481 @@
+import React from 'react';
+import {
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useColors } from '@/hooks/useColors';
+import { projects } from '@/data/projects';
+
+// ------------------------------------------------------------------
+// Section components
+// ------------------------------------------------------------------
+function SectionLabel({ text }: { text: string }) {
+  const colors = useColors();
+  return (
+    <Text style={[sectionStyles.label, { color: colors.mutedForeground }]}>
+      {text.toUpperCase()}
+    </Text>
+  );
+}
+
+function BodyText({ text }: { text: string }) {
+  const colors = useColors();
+  return (
+    <Text style={[sectionStyles.body, { color: colors.foreground }]}>
+      {text}
+    </Text>
+  );
+}
+
+function InsightItem({ text }: { text: string }) {
+  const colors = useColors();
+  return (
+    <View style={sectionStyles.insightRow}>
+      <View style={[sectionStyles.dot, { backgroundColor: colors.primary }]} />
+      <Text style={[sectionStyles.insightText, { color: colors.foreground }]}>
+        {text}
+      </Text>
+    </View>
+  );
+}
+
+function PrincipleCard({ title, desc }: { title: string; desc: string }) {
+  const colors = useColors();
+  return (
+    <View
+      style={[
+        sectionStyles.principleCard,
+        { backgroundColor: colors.secondary, borderColor: colors.border },
+      ]}
+    >
+      <Text style={[sectionStyles.principleTitle, { color: colors.primary }]}>
+        {title}
+      </Text>
+      <Text style={[sectionStyles.principleDesc, { color: colors.mutedForeground }]}>
+        {desc}
+      </Text>
+    </View>
+  );
+}
+
+function ImpactStat({ metric, label }: { metric: string; label: string }) {
+  const colors = useColors();
+  return (
+    <View style={[sectionStyles.impactCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      <Text style={[sectionStyles.impactMetric, { color: colors.primary }]}>
+        {metric}
+      </Text>
+      <Text style={[sectionStyles.impactLabel, { color: colors.mutedForeground }]}>
+        {label}
+      </Text>
+    </View>
+  );
+}
+
+const sectionStyles = StyleSheet.create({
+  label: {
+    fontSize: 10,
+    fontFamily: 'Inter_600SemiBold',
+    letterSpacing: 2,
+    marginBottom: 10,
+  },
+  body: {
+    fontSize: 15,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 24,
+  },
+  insightRow: {
+    flexDirection: 'row',
+    gap: 12,
+    alignItems: 'flex-start',
+    marginBottom: 10,
+  },
+  dot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    marginTop: 8,
+    flexShrink: 0,
+  },
+  insightText: {
+    fontSize: 14,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 22,
+    flex: 1,
+  },
+  principleCard: {
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 16,
+    marginBottom: 10,
+    gap: 6,
+  },
+  principleTitle: {
+    fontSize: 14,
+    fontFamily: 'Inter_600SemiBold',
+  },
+  principleDesc: {
+    fontSize: 13,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 20,
+  },
+  impactCard: {
+    flex: 1,
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 16,
+    alignItems: 'center',
+    gap: 6,
+    minWidth: 90,
+  },
+  impactMetric: {
+    fontSize: 22,
+    fontFamily: 'Inter_700Bold',
+    letterSpacing: -0.5,
+    textAlign: 'center',
+  },
+  impactLabel: {
+    fontSize: 11,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 16,
+    textAlign: 'center',
+  },
+});
+
+// ------------------------------------------------------------------
+// Main screen
+// ------------------------------------------------------------------
+export default function ProjectDetailScreen() {
+  const { slug } = useLocalSearchParams<{ slug: string }>();
+  const router = useRouter();
+  const colors = useColors();
+  const insets = useSafeAreaInsets();
+
+  const project = projects.find((p) => p.slug === slug);
+
+  const topPad = Platform.OS === 'web' ? 67 : insets.top;
+  const bottomPad = Platform.OS === 'web' ? 34 : insets.bottom;
+
+  if (!project) {
+    return (
+      <View style={[styles.notFound, { backgroundColor: colors.background }]}>
+        <Feather name="alert-circle" size={32} color={colors.mutedForeground} />
+        <Text style={[styles.notFoundText, { color: colors.mutedForeground }]}>
+          Project not found
+        </Text>
+      </View>
+    );
+  }
+
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      {/* Floating header */}
+      <View
+        style={[
+          styles.header,
+          {
+            top: topPad,
+            borderColor: colors.border,
+          },
+        ]}
+      >
+        <TouchableOpacity
+          testID="btn-back"
+          onPress={() => router.back()}
+          activeOpacity={0.7}
+          style={[styles.backBtn, { backgroundColor: colors.card, borderColor: colors.border }]}
+        >
+          <Feather name="arrow-left" size={18} color={colors.foreground} />
+        </TouchableOpacity>
+        <Text style={[styles.headerTitle, { color: colors.foreground }]} numberOfLines={1}>
+          {project.title.split('—')[0].trim()}
+        </Text>
+      </View>
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: topPad + 72, paddingBottom: bottomPad + 40 },
+        ]}
+      >
+        {/* Hero thumbnail */}
+        <View style={[styles.heroThumb, { backgroundColor: project.gradient }]}>
+          <View
+            style={[styles.heroGlow, { backgroundColor: project.accent + '40' }]}
+          />
+          <View style={styles.heroMeta}>
+            <View style={styles.metaChip}>
+              <Text style={styles.metaChipText}>{project.category.toUpperCase()}</Text>
+            </View>
+            <Text style={styles.heroYear}>{project.year}</Text>
+          </View>
+          <View style={styles.heroInfo}>
+            <Text style={styles.heroImpact}>{project.impact}</Text>
+          </View>
+        </View>
+
+        {/* Title & meta */}
+        <View style={styles.titleBlock}>
+          <Text style={[styles.projectTitle, { color: colors.foreground }]}>
+            {project.title}
+          </Text>
+          <Text style={[styles.projectDesc, { color: colors.mutedForeground }]}>
+            {project.description}
+          </Text>
+
+          {/* Meta row */}
+          <View style={[styles.metaRow, { borderTopColor: colors.border, borderBottomColor: colors.border }]}>
+            <View style={styles.metaItem}>
+              <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>ROLE</Text>
+              <Text style={[styles.metaValue, { color: colors.foreground }]}>{project.role}</Text>
+            </View>
+            <View style={[styles.metaDivider, { backgroundColor: colors.border }]} />
+            <View style={styles.metaItem}>
+              <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>TIMELINE</Text>
+              <Text style={[styles.metaValue, { color: colors.foreground }]}>{project.timeline}</Text>
+            </View>
+            <View style={[styles.metaDivider, { backgroundColor: colors.border }]} />
+            <View style={styles.metaItem}>
+              <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>TEAM</Text>
+              <Text style={[styles.metaValue, { color: colors.foreground }]} numberOfLines={1}>
+                {project.teamSize}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Background */}
+        <View style={styles.section}>
+          <SectionLabel text="Background" />
+          <BodyText text={project.narrative.background} />
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Problem */}
+        <View style={styles.section}>
+          <SectionLabel text="The Problem" />
+          <BodyText text={project.narrative.problem} />
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Research */}
+        <View style={styles.section}>
+          <SectionLabel text="Research" />
+          <BodyText text={project.narrative.research} />
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Key Insights */}
+        <View style={styles.section}>
+          <SectionLabel text="Key Insights" />
+          {project.narrative.insights.map((insight, i) => (
+            <InsightItem key={i} text={insight} />
+          ))}
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Design Principles */}
+        <View style={styles.section}>
+          <SectionLabel text="Design Principles" />
+          {project.narrative.principles.map((p, i) => (
+            <PrincipleCard key={i} title={p.title} desc={p.desc} />
+          ))}
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Iterations */}
+        <View style={styles.section}>
+          <SectionLabel text="Iterations" />
+          <BodyText text={project.narrative.iterations} />
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Tradeoffs */}
+        <View style={styles.section}>
+          <SectionLabel text="Tradeoffs" />
+          <BodyText text={project.narrative.tradeoffs} />
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Business Impact */}
+        <View style={styles.section}>
+          <SectionLabel text="Business Impact" />
+          <View style={styles.impactRow}>
+            {project.narrative.businessImpact.map((impact, i) => (
+              <ImpactStat key={i} metric={impact.metric} label={impact.label} />
+            ))}
+          </View>
+        </View>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Learnings */}
+        <View style={styles.section}>
+          <SectionLabel text="Learnings" />
+          {project.narrative.learnings.map((l, i) => (
+            <InsightItem key={i} text={l} />
+          ))}
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  notFound: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+  },
+  notFoundText: {
+    fontSize: 15,
+    fontFamily: 'Inter_400Regular',
+  },
+  header: {
+    position: 'absolute',
+    left: 20,
+    right: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    zIndex: 10,
+  },
+  backBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 100,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  headerTitle: {
+    fontSize: 15,
+    fontFamily: 'Inter_600SemiBold',
+    flex: 1,
+  },
+  content: {
+    paddingHorizontal: 20,
+    gap: 0,
+  },
+  heroThumb: {
+    height: 220,
+    borderRadius: 20,
+    overflow: 'hidden',
+    position: 'relative',
+    marginBottom: 24,
+    justifyContent: 'space-between',
+    padding: 20,
+  },
+  heroGlow: {
+    position: 'absolute',
+    width: 200,
+    height: 200,
+    borderRadius: 9999,
+    top: '0%',
+    left: '30%',
+  },
+  heroMeta: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  metaChip: {
+    backgroundColor: 'rgba(255,255,255,0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.22)',
+    borderRadius: 100,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+  },
+  metaChipText: {
+    color: 'rgba(255,255,255,0.8)',
+    fontSize: 9,
+    fontFamily: 'Inter_600SemiBold',
+    letterSpacing: 1.5,
+  },
+  heroYear: {
+    color: 'rgba(255,255,255,0.4)',
+    fontSize: 11,
+    fontFamily: 'Inter_400Regular',
+  },
+  heroInfo: {
+    gap: 4,
+  },
+  heroImpact: {
+    color: 'rgba(255,255,255,0.9)',
+    fontSize: 13,
+    fontFamily: 'Inter_500Medium',
+  },
+  titleBlock: {
+    marginBottom: 32,
+    gap: 10,
+  },
+  projectTitle: {
+    fontSize: 26,
+    fontFamily: 'Inter_700Bold',
+    letterSpacing: -0.5,
+    lineHeight: 32,
+  },
+  projectDesc: {
+    fontSize: 14,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 22,
+  },
+  metaRow: {
+    flexDirection: 'row',
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    paddingVertical: 14,
+    marginTop: 8,
+  },
+  metaItem: {
+    flex: 1,
+    gap: 3,
+  },
+  metaLabel: {
+    fontSize: 9,
+    fontFamily: 'Inter_600SemiBold',
+    letterSpacing: 1.5,
+  },
+  metaValue: {
+    fontSize: 12,
+    fontFamily: 'Inter_500Medium',
+  },
+  metaDivider: {
+    width: 1,
+    marginHorizontal: 12,
+    opacity: 0.5,
+  },
+  section: {
+    paddingVertical: 24,
+  },
+  divider: {
+    height: 1,
+    opacity: 0.5,
+  },
+  impactRow: {
+    flexDirection: 'row',
+    gap: 10,
+    flexWrap: 'wrap',
+  },
+});

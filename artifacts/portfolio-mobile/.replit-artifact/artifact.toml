@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/mobile/"
+title = "Sachin's Portfolio — Mobile"
+description = "A native mobile companion to Sachin's product design portfolio. Shows a hero intro, stats, skills, and the full project list with per-project case study views. Mirrors the glass gradient aesthetic of the web portfolio with animated gradient backgrounds and glassmorphism card components."
+version = "1.0.0"
+id = "artifacts/portfolio-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/mobile/" ]
+localPort = 21133
+
+[services.development]
+run = "pnpm --filter @workspace/portfolio-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/portfolio-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/portfolio-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "21133"
+BASE_PATH = "/mobile/"
