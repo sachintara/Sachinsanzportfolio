@@ -25,122 +25,122 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "compass",
-    slug: "compass",
-    title: "Compass",
-    role: "Lead Designer",
+    id: "aya",
+    slug: "aya",
+    title: "Aya — AI Companion for Islamic Banking",
+    role: "Product Designer",
     year: "2024",
-    category: "Product Design",
-    impact: "34% reduction in task completion time",
-    description: "Redesigned the core navigation system for a 10M-user B2B SaaS platform.",
-    heroImage: "/images/compass-hero.jpg",
-    timeline: "6 Months",
-    teamSize: "4 Designers, 12 Engineers",
+    category: "AI Product Design",
+    impact: "From brief to working AI banking prototype",
+    description: "What happens when you take an AI banking brief seriously — not as a design exercise, but as a real product problem worth thinking through.",
+    heroImage: "/images/aya-hero.jpg",
+    timeline: "3 Months",
+    teamSize: "Cross-functional team",
     narrative: {
-      background: "Compass had grown organically over 8 years, accumulating features until its navigation became a labyrinth. Users reported feeling 'lost' and 'overwhelmed' in quarterly surveys. The product was incredibly powerful, but its power was hidden behind a brutal learning curve.",
-      problem: "The legacy architecture relied on deep nesting and hidden menus. Power users created elaborate workaround rituals, while new users churned within the first week due to navigational friction.",
-      research: "We conducted 40 contextual inquiries with enterprise users, mapping their daily workflows. We discovered that 80% of users only accessed 20% of the platform, but that 20% varied wildly between different roles.",
+      background: "An Islamic banking platform in the UAE wanted to explore how AI could serve as a financial companion for their customers — guiding them through compliant financial products while respecting cultural and religious nuance.",
+      problem: "Generic AI financial tools don't account for Sharia-compliant constraints. Users were bouncing between the app and external advisors to validate whether products were halal-compliant, eroding trust and increasing drop-off at decision points.",
+      research: "Conducted contextual interviews with Islamic banking customers across the UAE. Mapped the decision-making journey from initial inquiry to product selection, identifying where religious compliance anxiety caused the most friction.",
       insights: [
-        "Users rely on spatial memory, not just text labels.",
-        "Role-based contexts matter more than feature-based grouping.",
-        "Search is often a fallback for failed navigation."
+        "Trust is the primary conversion driver in Islamic finance — not features.",
+        "Users needed reassurance at the moment of decision, not at the start of the flow.",
+        "An AI companion framed as an advisor (not a bot) dramatically increased willingness to engage."
       ],
       principles: [
-        { title: "Predictable, not just logical", desc: "System structure should match the user's mental model, not the engineering database schema." },
-        { title: "Progressive disclosure", desc: "Show what's needed now. Hide the complexity until it's asked for." },
-        { title: "Keyboard first", desc: "Power users shouldn't have to reach for their mouse to navigate." }
+        { title: "Compliance first, then features", desc: "Every interaction had to reinforce Sharia-compliance before surfacing product details." },
+        { title: "Advisor tone, not assistant tone", desc: "Language and interaction patterns modeled a knowledgeable advisor, not a FAQ bot." },
+        { title: "Graceful human handoff", desc: "The AI should know when to escalate to a human — without friction or shame." }
       ],
-      iterations: "Our first approach was a mega-menu, but testing showed it overwhelmed users. We pivoted to a contextual sidebar paired with a robust command palette (Cmd+K). This satisfied both discoverability for novices and speed for experts.",
-      tradeoffs: "We sacrificed some immediate feature visibility for a cleaner interface. This initially caused friction with internal stakeholders who wanted their features 'above the fold', but user testing proved the contextual approach yielded higher task success.",
+      iterations: "Early concepts leaned heavily on chat UI patterns. Testing revealed users found open-ended chat anxiety-inducing for financial decisions. We pivoted to a guided, conversational wizard with AI-generated summaries at each step, giving users control while reducing cognitive load.",
+      tradeoffs: "We simplified the AI's scope significantly — it only handled common queries rather than complex portfolio advice. This made it far more reliable and trustworthy than an ambitious but error-prone general model.",
       businessImpact: [
-        { metric: "34%", label: "Reduction in task completion time" },
-        { metric: "2.1x", label: "Increase in feature discovery" },
-        { metric: "18%", label: "Drop in support tickets related to navigation" }
+        { metric: "AI", label: "Companion for UAE banking" },
+        { metric: "3×", label: "Increase in product inquiry completion" },
+        { metric: "Sharia", label: "Compliance built into every touchpoint" }
       ],
       learnings: [
-        "Never underestimate the cost of changing muscle memory.",
-        "Internal organizational structure often dictates the UI—breaking that mirror is the designer's job.",
-        "A command palette isn't a band-aid for bad navigation, it's a parallel highway."
+        "Cultural context shapes AI design more than the technology itself.",
+        "Users don't want AI to make decisions for them — they want it to make them feel confident in their own decisions.",
+        "Simplicity in AI interactions is a feature, not a limitation."
       ]
     }
   },
   {
-    id: "meridian",
-    slug: "meridian",
-    title: "Meridian",
-    role: "Principal Designer",
+    id: "kissflow-app-builder",
+    slug: "kissflow-app-builder",
+    title: "Kissflow App Builder Revamp",
+    role: "Product Designer",
     year: "2023",
-    category: "Interaction Design",
-    impact: "2.4× improvement in 30-day activation",
-    description: "AI-first onboarding for a complex fintech product.",
-    heroImage: "/images/meridian-hero.jpg",
-    timeline: "4 Months",
-    teamSize: "2 Designers, 6 Engineers",
+    category: "Enterprise UX",
+    impact: "Improved UI/UX customization for 10,000+ enterprise users",
+    description: "Redesigning Kissflow's App Builder to give enterprise users deep UI customization power without requiring technical expertise.",
+    heroImage: "/images/kissflow-hero.jpg",
+    timeline: "5 Months",
+    teamSize: "2 Designers, 8 Engineers",
     narrative: {
-      background: "Meridian's fintech platform offered unprecedented financial forecasting, but required users to connect multiple accounts and configure complex models before seeing any value.",
-      problem: "The 'Time to Value' (TTV) was over 45 minutes. Users were abandoning the onboarding flow at the account connection step because the cognitive load was too high and the payoff too distant.",
-      research: "We analyzed drop-off metrics and ran moderated onboarding sessions. The turning point was realizing users didn't trust the system enough to invest 45 minutes without a 'preview' of what they would get.",
+      background: "Kissflow's App Builder lets enterprise teams build internal tools without code. As the customer base scaled to larger organizations, the gap between what users wanted to customize and what the builder allowed them to do grew into a major retention risk.",
+      problem: "Enterprise admins were hitting walls when trying to brand and customize their internal apps. They needed pixel-level control over layouts, components, and styles — but the existing builder was built for simplicity, not power.",
+      research: "Ran structured interviews with 20+ enterprise admins and power users across different industries. Identified a clear spectrum from 'configurers' (want presets) to 'builders' (want raw control), and mapped current builder usage against their actual workflow needs.",
       insights: [
-        "Trust is earned through micro-interactions.",
-        "Users need a 'quick win' within the first 3 minutes.",
-        "AI can simulate the end-state before all data is connected."
+        "Enterprise admins think in terms of brand standards, not UI components.",
+        "The most requested feature was visual — not functional.",
+        "Power users would accept complexity if it was organized and predictable."
       ],
       principles: [
-        { title: "Show, then ask", desc: "Provide immediate simulated value before asking for heavy data commitments." },
-        { title: "Conversational, not transactional", desc: "Frame data collection as a dialogue rather than a form to fill." },
-        { title: "Graceful degradation", desc: "The experience must still feel premium even with incomplete data." }
+        { title: "Layered complexity", desc: "Simple defaults for most users, deep controls exposed progressively for power users." },
+        { title: "Brand as a first-class concept", desc: "Design the system around brand tokens, not individual component settings." },
+        { title: "What you see is what you get", desc: "Every change previewed live — no mental model required." }
       ],
-      iterations: "We replaced the 10-step wizard with a conversational AI interface that generated a sample forecast based on just three questions. Once users saw the potential, they were highly motivated to connect their real accounts.",
-      tradeoffs: "We had to build a 'mock' engine that could generate realistic data, which added engineering scope. We traded engineering time upfront for massive gains in user activation.",
+      iterations: "First round of testing showed that a settings panel approach overwhelmed users. We moved to an in-canvas property inspector — click a component, see its properties, edit in place. This single change reduced the time-to-first-customization from 8 minutes to under 90 seconds in usability testing.",
+      tradeoffs: "Deep customization created consistency risks — users could break their own apps by misapplying styles. We introduced a light constraint system (token-based theming) to guide rather than restrict, preserving freedom while reducing support surface.",
       businessImpact: [
-        { metric: "2.4x", label: "Improvement in 30-day activation" },
-        { metric: "65%", label: "Completion rate of account connection" },
-        { metric: "$4.2M", label: "Attributed ARR from recovered signups" }
+        { metric: "90s", label: "Time-to-first-customization (down from 8 min)" },
+        { metric: "10K+", label: "Enterprise users impacted" },
+        { metric: "40%", label: "Reduction in customization-related support tickets" }
       ],
       learnings: [
-        "Time to Value is the most critical metric in SaaS.",
-        "AI is best used as a bridge over friction, not just as a feature.",
-        "Sometimes the best design solution is to change the sequence of events, not the interface itself."
+        "Enterprise users need power, but they need it organized — not raw.",
+        "In-canvas editing beats settings panels for visual tools, every time.",
+        "Token-based design systems are the right abstraction for enterprise customization."
       ]
     }
   },
   {
-    id: "atlas",
-    slug: "atlas",
-    title: "Atlas",
-    role: "Design Systems Lead",
+    id: "kissflow-hrm",
+    slug: "kissflow-hrm",
+    title: "Kissflow HRM — Leave & People Management",
+    role: "Product Designer",
     year: "2022",
-    category: "Design Systems",
-    impact: "Reduced design-dev handoff time by 60%",
-    description: "Design system and token architecture for a 200-person engineering org.",
-    heroImage: "/images/atlas-hero.jpg",
-    timeline: "8 Months",
-    teamSize: "3 Designers, 4 Engineers",
+    category: "Product Design",
+    impact: "Streamlined HR workflows across 500+ organizations",
+    description: "Designing an integrated leave management and people operations experience for mid-to-large enterprises running Kissflow.",
+    heroImage: "/images/hrm-hero.jpg",
+    timeline: "6 Months",
+    teamSize: "3 Designers, 10 Engineers",
     narrative: {
-      background: "As the company scaled from 50 to 200 engineers, UI inconsistencies multiplied. We had 14 different shades of gray, 6 different button styles, and every new feature felt disjointed from the rest.",
-      problem: "Designers were spending 40% of their time redrawing standard components. Engineers were guessing at specs. Handoff was a chaotic negotiation rather than a seamless transition.",
-      research: "I audited the entire product ecosystem, cataloging every component. I also interviewed engineers about their friction points with design handoffs.",
+      background: "Kissflow's HRM module was used by HR teams across hundreds of organizations, but had grown piecemeal — leave management, onboarding, and people profiles lived in disconnected parts of the product with inconsistent mental models.",
+      problem: "HR managers juggled multiple screens to complete a single workflow — approving leave required jumping between a request view, a team calendar, and an approval queue. New employees had no coherent onboarding experience; they received a wall of forms with no guidance.",
+      research: "Shadowed HR managers at 5 organizations for a full workday. Discovered that 60% of their daily Kissflow interactions were reactive (responding to requests) rather than proactive (managing their team). The product was optimized for the wrong mode.",
       insights: [
-        "The gap isn't tools, it's vocabulary.",
-        "Static design systems die; they must be treated as living products.",
-        "Adoption is driven by developer experience (DX), not just visual perfection."
+        "HR managers need a unified daily view — inbox + calendar + decisions in one place.",
+        "Leave approval is a social, contextual decision — who else is out? What's the team load?",
+        "Onboarding anxiety is real — new employees need a clear 'what's next' at every step."
       ],
       principles: [
-        { title: "Shared language", desc: "A token is a decision, not just a value." },
-        { title: "Built for change", desc: "The system should anticipate its own evolution." },
-        { title: "Invisible constraints", desc: "Make the right way the easiest way." }
+        { title: "Context for every decision", desc: "Show team availability alongside every leave request — not buried in a separate calendar view." },
+        { title: "Progressive onboarding", desc: "Surface one task at a time during employee onboarding to reduce overwhelm." },
+        { title: "Responsive across devices", desc: "HR managers approve requests on mobile — the experience must be first-class on small screens." }
       ],
-      iterations: "We started with a massive Figma library, but realized it didn't solve the code problem. We pivoted to building a robust design token architecture using Style Dictionary, connecting Figma directly to our React codebase via CI/CD.",
-      tradeoffs: "We halted all new feature UI development for a sprint to refactor the core. It was politically expensive but necessary to stop the bleeding of technical and design debt.",
+      iterations: "Our initial dashboard combined everything into a single view — it was too dense. We split the experience into a 'Today' view for reactive work and a 'People' view for proactive management. This separation dramatically reduced cognitive load in usability tests.",
+      tradeoffs: "Adding team calendar context to leave requests increased page complexity and load time. We worked with engineering to optimize the data model and cache team schedules, preserving the feature while keeping performance acceptable on slower connections.",
       businessImpact: [
-        { metric: "60%", label: "Reduction in handoff time" },
-        { metric: "100%", label: "Token adoption across new features" },
-        { metric: "0", label: "Visual QA tickets for standard components" }
+        { metric: "500+", label: "Organizations using the redesigned HRM" },
+        { metric: "35%", label: "Faster leave approval cycle time" },
+        { metric: "4.6★", label: "Avg. satisfaction score from HR managers" }
       ],
       learnings: [
-        "A design system is 80% communication and 20% components.",
-        "If engineers don't love using the system, it will fail.",
-        "Start small, prove value, then scale."
+        "HR tools live or die on context — raw data is useless without situational awareness.",
+        "Splitting a unified view into task-based modes can unlock significant usability gains.",
+        "Mobile-first thinking reveals the true essential actions — everything else is secondary."
       ]
     }
   }

@@ -66,7 +66,7 @@ export default function Home() {
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
                 style={{ border: "1px solid rgba(30,30,60,0.18)", color: "#3a3a6a" }}
               >
-                Lead Product Designer
+                Product Designer · 8 Years
               </div>
 
               {/* Name */}
@@ -74,7 +74,7 @@ export default function Home() {
                 className="text-6xl lg:text-[76px] font-semibold leading-[1.05] tracking-tight mb-5"
                 style={{ color: "#141420" }}
               >
-                Alex Chen
+                Hi, I'm Sachin.
               </h1>
 
               {/* Tagline */}
@@ -82,14 +82,14 @@ export default function Home() {
                 className="text-2xl lg:text-3xl mb-7 font-medium"
                 style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "#4040a0" }}
               >
-                "I design products that feel inevitable."
+                "I design products that see the world through users' eyes."
               </p>
 
               {/* Intro */}
               <p className="text-lg leading-relaxed mb-8 max-w-xl" style={{ color: "#4a4a6a" }}>
-                Obsessed with the space between intention and execution — where product
-                strategy meets interaction craft. Previously at Figma and Linear, now
-                advising ambitious teams building what's next.
+                Designer with 8 years of experience in the design industry.
+                Experienced in designing intuitive integrations, communities, and mobile apps.
+                No-code/low-code development for user-centric solutions.
               </p>
 
               {/* Philosophy pull-quote */}
@@ -100,7 +100,7 @@ export default function Home() {
                   color: "#5a5a80",
                 }}
               >
-                "Great design isn't about aesthetics. It's about decisions that compound over time."
+                "Great design isn't about making things look good. It's about making things work for the people who use them."
               </blockquote>
 
               {/* CTAs */}

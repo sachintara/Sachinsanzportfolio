@@ -42,7 +42,7 @@ export function Navbar() {
             className="text-sm font-semibold tracking-widest uppercase"
             style={{ color: "#141420", fontFamily: "Inter, sans-serif" }}
           >
-            Alex Chen
+            Sachin
           </span>
         </Link>
 

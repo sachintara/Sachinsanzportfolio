@@ -1,116 +1,225 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { UnderlineAnnotation, CircleAnnotation } from "@/components/ui/annotations";
+
+const principles = [
+  {
+    title: "Human-centered above all",
+    desc: "Every decision starts with the user. Not the stakeholder, not the metric — the person trying to get something done."
+  },
+  {
+    title: "Reduce cognitive load",
+    desc: "Every element on screen demands a fraction of the user's attention. Make sure it's earning its place."
+  },
+  {
+    title: "Intuition is earned, not assumed",
+    desc: "Something only feels obvious after you've done the research. Intuitive design is the result of understanding, not guessing."
+  }
+];
+
+const experience = [
+  {
+    role: "Product Designer",
+    company: "AI Banking (Aya Project)",
+    year: "2024",
+    desc: "Designed an AI companion experience for Islamic banking in the UAE — from brief to working prototype, with Sharia-compliance woven into every interaction."
+  },
+  {
+    role: "Product Designer",
+    company: "Kissflow",
+    year: "2022 — 2024",
+    desc: "Led product design across the App Builder revamp and HRM suite. Shipped to 10,000+ enterprise users across 500+ organizations globally."
+  },
+  {
+    role: "Product Designer",
+    company: "Integrations & Communities",
+    year: "2019 — 2022",
+    desc: "Designed intuitive integration flows and community-facing products, focused on reducing friction for non-technical users."
+  },
+  {
+    role: "UX Designer",
+    company: "Mobile & No-Code Products",
+    year: "2016 — 2019",
+    desc: "Built early career experience on mobile-first, no-code/low-code platforms — developing a deep appreciation for user-centric constraint."
+  }
+];
+
+const skills = [
+  "User Research", "Cross-functional Collaboration", "Human-centered Design",
+  "Interaction Design", "Responsive Design", "Design Systems",
+  "Prototyping", "No-code / Low-code", "Mobile App Design", "Enterprise UX"
+];
 
 export default function About() {
   return (
-    <div className="w-full min-h-[100dvh] pt-32 pb-20 px-6 md:px-12 flex flex-col items-center">
-      <main className="w-full max-w-5xl mt-12">
-        
-        {/* Header Section */}
-        <section className="flex flex-col md:flex-row gap-12 md:gap-24 mb-32 items-start">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+    <div
+      className="min-h-screen text-gray-900 relative"
+      style={{ background: "#f7f6fc", fontFamily: "Inter, sans-serif" }}
+    >
+      {/* Subtle static gradient backdrop */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div
+          className="absolute rounded-full"
+          style={{
+            top: "-20%", left: "30%", width: "60vw", height: "60vw",
+            background: "rgba(107, 107, 219, 0.12)",
+            filter: "blur(100px)",
+          }}
+        />
+      </div>
+
+      <main className="relative z-10 px-6 md:px-16 lg:px-24 pt-36 pb-32 max-w-6xl mx-auto">
+
+        {/* ── Header ── */}
+        <section className="mb-28">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="md:w-1/2"
           >
-            <h1 className="font-serif text-5xl md:text-7xl mb-8 leading-tight">
-              Design is how it <span className="italic relative inline-block text-primary">works.<UnderlineAnnotation className="-bottom-2 left-0 text-primary opacity-60" delay={0.6}/></span>
+            <p
+              className="text-xs uppercase tracking-widest font-semibold mb-6"
+              style={{ color: "#9090b0" }}
+            >
+              About
+            </p>
+            <h1
+              className="text-5xl lg:text-7xl font-semibold leading-[1.05] tracking-tight mb-10"
+              style={{ color: "#141420" }}
+            >
+              Designer who sees<br />
+              <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "#6b6bdb" }}>
+                through users' eyes.
+              </span>
             </h1>
-            <div className="prose prose-lg prose-p:text-muted-foreground prose-p:leading-relaxed font-sans">
+            <div
+              className="max-w-2xl space-y-5 text-xl leading-relaxed"
+              style={{ color: "#555570" }}
+            >
               <p>
-                For the past decade, I've been designing complex digital products for teams at scale. My approach is rooted in the belief that software should feel like a natural extension of the human mind—not a barrier to overcome.
+                I'm Sachin — a Product Designer with 8 years of experience building
+                digital products that feel right to the people who use them. I've worked
+                across integrations, communities, mobile apps, enterprise platforms,
+                and AI products.
               </p>
               <p>
-                I thrive in ambiguity. Whether it's mapping out a messy legacy architecture, establishing a new design token system, or figuring out how AI can actually be useful instead of a gimmick, I build clarity out of chaos.
+                My approach is rooted in human-centered design — understanding context
+                deeply before touching a single pixel. I believe intuitive design is
+                earned through research, not assumed through aesthetics.
               </p>
-            </div>
-          </motion.div>
-          
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:w-1/2 w-full"
-          >
-            <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-              <img 
-                src="/images/portrait.jpg" 
-                alt="Alex Chen Portrait" 
-                className="w-full h-full object-cover grayscale-[30%] hover:grayscale-0 transition-all duration-1000"
-              />
             </div>
           </motion.div>
         </section>
 
-        {/* Philosophy Strip */}
-        <section className="mb-32 max-w-3xl">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10%" }}
-            className="text-xs uppercase tracking-widest text-muted-foreground font-mono mb-8"
+        {/* ── Skills ── */}
+        <section className="mb-28">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-xs uppercase tracking-widest font-semibold mb-8"
+            style={{ color: "#9090b0" }}
+          >
+            Disciplines
+          </motion.p>
+          <div className="flex flex-wrap gap-3">
+            {skills.map((skill) => (
+              <motion.span
+                key={skill}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                className="px-4 py-2 rounded-full text-sm font-medium"
+                style={{
+                  background: "rgba(107,107,219,0.08)",
+                  border: "1px solid rgba(107,107,219,0.2)",
+                  color: "#4a4a90",
+                }}
+              >
+                {skill}
+              </motion.span>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Principles ── */}
+        <section className="mb-28">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-xs uppercase tracking-widest font-semibold mb-10"
+            style={{ color: "#9090b0" }}
           >
             Operating Principles
-          </motion.h2>
-          
-          <div className="space-y-12">
-            {[
-              { title: "Reduce cognitive load", desc: "Every pixel on the screen asks for a fraction of the user's attention. Make sure it's earning its keep." },
-              { title: "Systems over pages", desc: "I don't design screens; I design components, rules, and constraints that can generate infinite screens." },
-              { title: "Words are design", desc: "If the interface needs a tooltip to explain what a button does, the design has failed. The copy is the UI." }
-            ].map((principle, i) => (
-              <motion.div 
+          </motion.p>
+          <div className="space-y-10">
+            {principles.map((p, i) => (
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
-                transition={{ delay: i * 0.1 }}
-                className="border-t border-border pt-6"
+                transition={{ delay: i * 0.08 }}
+                className="flex flex-col md:flex-row gap-6 md:gap-16 pt-8"
+                style={{ borderTop: "1px solid #e8e8f0" }}
               >
-                <h3 className="font-serif text-2xl mb-3 relative inline-block">
-                  {principle.title}
-                  {i === 1 && <CircleAnnotation className="-inset-2 text-muted-foreground/30" delay={0.5} />}
+                <h3
+                  className="text-xl font-semibold md:w-1/3 shrink-0"
+                  style={{ color: "#141420" }}
+                >
+                  {p.title}
                 </h3>
-                <p className="text-muted-foreground text-lg">{principle.desc}</p>
+                <p className="text-lg leading-relaxed" style={{ color: "#555570" }}>
+                  {p.desc}
+                </p>
               </motion.div>
             ))}
           </div>
         </section>
 
-        {/* Experience Grid */}
-        <section className="mb-24">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10%" }}
-            className="text-xs uppercase tracking-widest text-muted-foreground font-mono mb-8"
+        {/* ── Experience ── */}
+        <section>
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-xs uppercase tracking-widest font-semibold mb-10"
+            style={{ color: "#9090b0" }}
           >
             Experience
-          </motion.h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
-            {[
-              { role: "Independent Advisor", company: "Various Startups", year: "2023 — Present", desc: "Advising seed to Series B companies on product strategy, design hiring, and establishing initial design systems." },
-              { role: "Principal Designer", company: "Figma", year: "2020 — 2023", desc: "Led the core editor experience team. Focused on interaction paradigms and performance at scale." },
-              { role: "Senior Product Designer", company: "Linear", year: "2018 — 2020", desc: "Designed the initial issue tracking models and command palette architecture." },
-              { role: "Product Designer", company: "Stripe", year: "2015 — 2018", desc: "Worked on merchant dashboard analytics and the initial version of Stripe Terminal." }
-            ].map((job, i) => (
-              <motion.div 
+          </motion.p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+            {experience.map((job, i) => (
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
-                transition={{ delay: i * 0.1 }}
-                className="flex flex-col"
+                transition={{ delay: i * 0.08 }}
               >
-                <div className="flex justify-between items-baseline mb-2 border-b border-border pb-2">
-                  <h3 className="font-serif text-xl">{job.company}</h3>
-                  <span className="font-mono text-xs text-muted-foreground">{job.year}</span>
+                <div
+                  className="flex justify-between items-baseline mb-2 pb-2"
+                  style={{ borderBottom: "1px solid #e8e8f0" }}
+                >
+                  <h3 className="font-semibold text-lg" style={{ color: "#141420" }}>
+                    {job.company}
+                  </h3>
+                  <span
+                    className="text-xs font-mono"
+                    style={{ color: "#9090b0" }}
+                  >
+                    {job.year}
+                  </span>
                 </div>
-                <span className="text-sm font-medium mb-3">{job.role}</span>
-                <p className="text-sm text-muted-foreground">{job.desc}</p>
+                <span
+                  className="text-sm font-semibold block mb-2"
+                  style={{ color: "#6b6bdb" }}
+                >
+                  {job.role}
+                </span>
+                <p className="text-sm leading-relaxed" style={{ color: "#6a6a8a" }}>
+                  {job.desc}
+                </p>
               </motion.div>
             ))}
           </div>
