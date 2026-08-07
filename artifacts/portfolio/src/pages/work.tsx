@@ -78,7 +78,7 @@ export default function Work() {
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{ duration: 0.6, delay: i * 0.08 }}
                   whileHover="hover"
-                  className="rounded-3xl p-8 lg:p-12 flex flex-col md:flex-row md:items-center justify-between group cursor-pointer"
+                  className="rounded-3xl overflow-hidden flex flex-col group cursor-pointer"
                   style={{
                     backdropFilter: "blur(20px)",
                     WebkitBackdropFilter: "blur(20px)",
@@ -87,15 +87,40 @@ export default function Work() {
                     boxShadow: "0 4px 32px rgba(80, 80, 160, 0.07), 0 1px 6px rgba(0,0,0,0.03)",
                   }}
                 >
-                  <div className="flex flex-col md:flex-row md:items-center gap-8 lg:gap-14">
-                    <span
-                      className="font-mono text-xl md:text-2xl"
-                      style={{ color: "hsl(var(--border))" }}
+                  {/* Thumbnail */}
+                  <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16 / 7" }}>
+                    <motion.img
+                      src={project.heroImage}
+                      alt={project.title}
+                      className="w-full h-full object-cover"
+                      variants={{ hover: { scale: 1.04 } }}
+                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                    />
+                    {/* Subtle gradient overlay at the bottom of the image */}
+                    <div
+                      className="absolute inset-x-0 bottom-0 h-16 pointer-events-none"
+                      style={{
+                        background: "linear-gradient(to bottom, transparent, rgba(255,255,255,0.18))",
+                      }}
+                    />
+                    {/* Index number badge */}
+                    <div
+                      className="absolute top-4 left-4 font-mono text-sm font-semibold px-2.5 py-1 rounded-full"
+                      style={{
+                        background: "rgba(255,255,255,0.75)",
+                        backdropFilter: "blur(8px)",
+                        color: "hsl(var(--foreground-subtle))",
+                        border: "1px solid rgba(255,255,255,0.9)",
+                      }}
                     >
                       0{i + 1}
-                    </span>
+                    </div>
+                  </div>
+
+                  {/* Card content */}
+                  <div className="p-8 lg:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
-                      <div className="flex items-center gap-4 mb-2">
+                      <div className="flex items-center gap-3 mb-2 flex-wrap">
                         <h3
                           className="text-2xl md:text-3xl font-semibold"
                           style={{ color: "hsl(var(--foreground))" }}
@@ -118,15 +143,15 @@ export default function Work() {
                         {project.impact}
                       </p>
                     </div>
+                    <motion.div
+                      variants={{ hover: { x: 8, color: "hsl(var(--primary))" } }}
+                      transition={{ duration: 0.2 }}
+                      className="shrink-0"
+                      style={{ color: "hsl(var(--border))" }}
+                    >
+                      <ArrowRight size={36} strokeWidth={1.5} />
+                    </motion.div>
                   </div>
-                  <motion.div
-                    variants={{ hover: { x: 8, color: "hsl(var(--primary))" } }}
-                    transition={{ duration: 0.2 }}
-                    className="mt-6 md:mt-0"
-                    style={{ color: "hsl(var(--border))" }}
-                  >
-                    <ArrowRight size={36} strokeWidth={1.5} />
-                  </motion.div>
                 </motion.div>
               </Link>
             ))}
