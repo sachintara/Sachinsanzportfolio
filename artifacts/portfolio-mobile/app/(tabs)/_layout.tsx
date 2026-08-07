@@ -19,6 +19,10 @@ function NativeTabLayout() {
         <Icon sf={{ default: 'square.grid.2x2', selected: 'square.grid.2x2.fill' }} />
         <Label>Work</Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="connect">
+        <Icon sf={{ default: 'envelope', selected: 'envelope.fill' }} />
+        <Label>Connect</Label>
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }
@@ -82,6 +86,18 @@ function ClassicTabLayout() {
               <SymbolView name="square.grid.2x2" tintColor={color} size={24} />
             ) : (
               <Feather name="grid" size={22} color={color} />
+            ),
+        }}
+      />
+      <Tabs.Screen
+        name="connect"
+        options={{
+          title: 'Connect',
+          tabBarIcon: ({ color }) =>
+            isIOS ? (
+              <SymbolView name="envelope" tintColor={color} size={24} />
+            ) : (
+              <Feather name="mail" size={22} color={color} />
             ),
         }}
       />
