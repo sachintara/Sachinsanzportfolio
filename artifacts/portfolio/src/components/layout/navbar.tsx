@@ -25,15 +25,23 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 flex items-center justify-between px-6 md:px-12 ${
-          isScrolled ? "h-20 bg-background/80 backdrop-blur-md" : "h-32 bg-transparent"
-        }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-16 lg:px-24 py-5"
+        style={{
+          background: isScrolled ? "rgba(247,246,252,0.75)" : "rgba(255,255,255,0.1)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          borderBottom: isScrolled ? "1px solid rgba(200,200,230,0.4)" : "1px solid rgba(255,255,255,0.2)",
+          transition: "background 0.4s, border-color 0.4s",
+        }}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <Link href="/" className="group flex items-center" data-testid="nav-logo">
-          <span className="font-serif text-xl md:text-2xl tracking-wide group-hover:text-primary transition-colors">
+        <Link href="/" className="flex items-center" data-testid="nav-logo">
+          <span
+            className="text-sm font-semibold tracking-widest uppercase"
+            style={{ color: "#141420", fontFamily: "Inter, sans-serif" }}
+          >
             Alex Chen
           </span>
         </Link>
@@ -44,11 +52,13 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm tracking-wide hover:text-primary transition-colors ${
-                (link.href === "/" ? location === "/" : location.startsWith(link.href)) 
-                  ? "text-primary" 
-                  : "text-muted-foreground"
-              }`}
+              className="text-sm font-medium transition-opacity hover:opacity-50"
+              style={{
+                color: (link.href === "/" ? location === "/" : location.startsWith(link.href))
+                  ? "#6b6bdb"
+                  : "#141420",
+                fontFamily: "Inter, sans-serif",
+              }}
               data-testid={`nav-link-${link.label.toLowerCase()}`}
             >
               {link.label}

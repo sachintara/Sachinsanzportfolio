@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -79,7 +79,7 @@
   --input: 30 15% 85%;
   --ring: 14 53% 51%;
 
-  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Playfair Display', serif;
   --app-font-mono: Menlo, monospace;
   
@@ -155,4 +155,19 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
+}
+
+@keyframes glass-drift1 {
+  0%   { transform: translate(0vw, 0vh) scale(1); }
+  100% { transform: translate(8vw, 6vh) scale(1.05); }
+}
+
+@keyframes glass-drift2 {
+  0%   { transform: translate(0vw, 0vh) scale(1); }
+  100% { transform: translate(-6vw, 10vh) scale(1.1); }
+}
+
+@keyframes glass-drift3 {
+  0%   { transform: translate(0vw, 0vh) scale(1); }
+  100% { transform: translate(12vw, -8vh) scale(0.95); }
 }
