@@ -4,6 +4,20 @@ import { motion } from "framer-motion";
 import { ArrowRight, Linkedin, Dribbble, Twitter } from "lucide-react";
 import { projects } from "@/data/projects";
 
+// Per-project visual identity: gradient + accent used in the card thumbnail
+const projectVisuals: Record<string, { gradient: string; accent: string }> = {
+  aya:                  { gradient: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)", accent: "#a0a0ff" },
+  "kissflow-app-builder": { gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)", accent: "#6b9fff" },
+  "kissflow-onboarding":  { gradient: "linear-gradient(135deg, #2d1b69 0%, #11998e 100%)", accent: "#7fffd4" },
+  "kissflow-hrm":         { gradient: "linear-gradient(135deg, #4b2354 0%, #c94b4b 100%)", accent: "#ffb3b3" },
+};
+
+const stats = [
+  { value: "8+",  label: "Years of\nExperience" },
+  { value: "20+", label: "Products\nDesigned"   },
+  { value: "3",   label: "Companies\nWorked At" },
+];
+
 export default function Home() {
   return (
     <div
@@ -41,7 +55,6 @@ export default function Home() {
         />
       </div>
 
-      {/* Main Content */}
       <main className="relative z-10">
 
         {/* ── Hero ── */}
@@ -61,7 +74,6 @@ export default function Home() {
                 boxShadow: "0 8px 40px rgba(80, 80, 160, 0.08), 0 2px 8px rgba(0,0,0,0.04)",
               }}
             >
-              {/* Role pill */}
               <div
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
                 style={{ border: "1px solid rgba(30,30,60,0.18)", color: "#3a3a6a" }}
@@ -69,7 +81,6 @@ export default function Home() {
                 Product Designer · 8 Years
               </div>
 
-              {/* Name */}
               <h1
                 className="text-6xl lg:text-[76px] font-semibold leading-[1.05] tracking-tight mb-5"
                 style={{ color: "#141420" }}
@@ -77,7 +88,6 @@ export default function Home() {
                 Hi, I'm Sachin.
               </h1>
 
-              {/* Tagline */}
               <p
                 className="text-2xl lg:text-3xl mb-7 font-medium"
                 style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "#4040a0" }}
@@ -85,14 +95,12 @@ export default function Home() {
                 "I design products that see the world through users' eyes."
               </p>
 
-              {/* Intro */}
               <p className="text-lg leading-relaxed mb-8 max-w-xl" style={{ color: "#4a4a6a" }}>
                 Designer with 8 years of experience in the design industry.
                 Experienced in designing intuitive integrations, communities, and mobile apps.
                 No-code/low-code development for user-centric solutions.
               </p>
 
-              {/* Philosophy pull-quote */}
               <blockquote
                 className="pl-5 mb-10 text-sm font-medium leading-relaxed max-w-md"
                 style={{
@@ -103,7 +111,6 @@ export default function Home() {
                 "Great design isn't about making things look good. It's about making things work for the people who use them."
               </blockquote>
 
-              {/* CTAs */}
               <div className="flex flex-wrap gap-4">
                 <Link href="/work" data-testid="hero-cta-work">
                   <motion.span
@@ -137,154 +144,227 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── About ── */}
-        <section id="about" className="bg-white py-28 lg:py-36 px-6 md:px-16 lg:px-24">
-          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24">
-            <div className="lg:w-1/3">
-              <motion.h2
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.6 }}
-                className="text-5xl lg:text-6xl font-semibold tracking-tight"
-                style={{ color: "#141420" }}
-              >
-                About
-              </motion.h2>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.7 }}
-              className="lg:w-2/3"
-            >
-              <div className="space-y-6 text-xl leading-relaxed mb-16" style={{ color: "#555570" }}>
-                <p>
-                  I believe the best tools get out of the way. They empower users to do
-                  their best work without friction, almost anticipating their needs before
-                  they arise.
-                </p>
-                <p>
-                  My approach is rooted in systems thinking — I look at the macro patterns
-                  of how software is built and used, then drill into the micro-interactions
-                  that make it feel alive.
-                </p>
-                <p>
-                  Whether defining the core architecture of a new product or refining the
-                  haptic feedback on a single mobile interaction, I bring the same rigor to
-                  every level of resolution.
-                </p>
-              </div>
-              <div
-                className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12"
-                style={{ borderTop: "1px solid #e8e8f0" }}
-              >
-                {[
-                  { val: "8+", label: "Years" },
-                  { val: "20+", label: "Products" },
-                  { val: "3", label: "Companies" },
-                  { val: "2", label: "Patents" },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <div className="text-4xl font-semibold mb-2" style={{ color: "#141420" }}>
-                      {stat.val}
-                    </div>
-                    <div
-                      className="text-xs uppercase tracking-widest font-semibold"
-                      style={{ color: "#9090b0" }}
-                    >
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
+        {/* ── Stats Strip ── */}
+        <section className="bg-white py-16 px-6 md:px-16 lg:px-24" style={{ borderTop: "1px solid rgba(200,200,230,0.4)" }}>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-10%" }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl mx-auto flex items-center justify-between"
+          >
+            {stats.map((stat, i) => (
+              <React.Fragment key={stat.value}>
+                <div className="flex flex-col items-center text-center flex-1">
+                  <span
+                    className="text-5xl lg:text-6xl font-semibold leading-none mb-3"
+                    style={{ color: "#141420", letterSpacing: "-0.02em" }}
+                  >
+                    {stat.value}
+                  </span>
+                  <span
+                    className="text-xs uppercase tracking-widest font-semibold leading-relaxed"
+                    style={{ color: "#9090b0", whiteSpace: "pre-line" }}
+                  >
+                    {stat.label}
+                  </span>
+                </div>
+                {i < stats.length - 1 && (
+                  <div
+                    className="h-14 w-px mx-4"
+                    style={{ background: "rgba(200,200,230,0.5)" }}
+                  />
+                )}
+              </React.Fragment>
+            ))}
+          </motion.div>
         </section>
 
         {/* ── Selected Work ── */}
-        <section id="work" className="py-28 lg:py-36 px-6 md:px-16 lg:px-24" style={{ background: "#f9f9fc" }}>
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-baseline justify-between mb-20">
-              <motion.h2
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+        <section
+          id="work"
+          className="py-24 lg:py-36 px-6 md:px-16 lg:px-24"
+          style={{ background: "#f9f9fc" }}
+        >
+          <div className="max-w-7xl mx-auto">
+
+            {/* Editorial heading */}
+            <div className="flex items-end justify-between mb-16">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{ duration: 0.6 }}
-                className="text-4xl lg:text-5xl font-semibold tracking-tight"
-                style={{ color: "#141420" }}
               >
-                Selected Work
-              </motion.h2>
-              <Link
-                href="/work"
-                className="text-sm font-medium flex items-center gap-2 transition-opacity hover:opacity-60"
-                style={{ color: "#6b6bdb" }}
-                data-testid="link-view-all-work"
+                <p
+                  className="text-xs uppercase tracking-[0.25em] font-semibold mb-3"
+                  style={{ color: "#9090b0" }}
+                >
+                  Selected Work
+                </p>
+                <h2
+                  className="leading-none tracking-tight"
+                  style={{
+                    fontFamily: "'Playfair Display', serif",
+                    fontStyle: "italic",
+                    fontSize: "clamp(4rem, 8vw, 7rem)",
+                    color: "#141420",
+                    letterSpacing: "-0.03em",
+                  }}
+                >
+                  Work.
+                </h2>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="hidden md:flex flex-col items-end gap-1 pb-2"
               >
-                View all <ArrowRight size={14} />
-              </Link>
+                <Link
+                  href="/work"
+                  className="flex items-center gap-2 text-sm font-semibold transition-opacity hover:opacity-60"
+                  style={{ color: "#6b6bdb" }}
+                  data-testid="link-view-all-work"
+                >
+                  View all projects <ArrowRight size={14} />
+                </Link>
+                <span
+                  className="text-xs font-mono"
+                  style={{ color: "#c0c0d8" }}
+                >
+                  2022 — 2024
+                </span>
+              </motion.div>
             </div>
 
-            <div className="flex flex-col gap-6">
-              {projects.map((project, i) => (
-                <Link key={project.id} href={`/work/${project.slug}`} data-testid={`link-project-${project.slug}`}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-80px" }}
-                    transition={{ duration: 0.6, delay: i * 0.08 }}
-                    whileHover="hover"
-                    className="bg-white rounded-3xl p-8 lg:p-12 flex flex-col md:flex-row md:items-center justify-between group cursor-pointer"
-                    style={{
-                      boxShadow: "0 2px 20px rgba(80,80,160,0.04)",
-                      border: "1px solid rgba(200,200,230,0.6)",
-                    }}
-                  >
-                    <div className="flex flex-col md:flex-row md:items-center gap-8 lg:gap-14">
-                      <span
-                        className="font-mono text-xl md:text-2xl"
-                        style={{ color: "#c8c8e0" }}
+            {/* 2 × 2 card grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {projects.slice(0, 4).map((project, i) => {
+                const vis = projectVisuals[project.id] ?? {
+                  gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
+                  accent: "#a0a0ff",
+                };
+                return (
+                  <Link key={project.id} href={`/work/${project.slug}`} data-testid={`link-project-${project.slug}`}>
+                    <motion.article
+                      initial={{ opacity: 0, y: 40 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-60px" }}
+                      transition={{ duration: 0.65, delay: i * 0.1 }}
+                      whileHover={{ y: -6, transition: { duration: 0.3, ease: "easeOut" } }}
+                      className="group cursor-pointer flex flex-col overflow-hidden bg-white"
+                      style={{
+                        borderRadius: "20px",
+                        boxShadow: "0 4px 28px rgba(80,80,160,0.06), 0 1px 4px rgba(0,0,0,0.04)",
+                        border: "1px solid rgba(200,200,230,0.5)",
+                      }}
+                    >
+                      {/* Thumbnail */}
+                      <div
+                        className="relative overflow-hidden"
+                        style={{ aspectRatio: "16/9", background: vis.gradient }}
                       >
-                        0{i + 1}
-                      </span>
-                      <div>
-                        <div className="flex items-center gap-4 mb-2">
-                          <h3
-                            className="text-2xl md:text-3xl font-semibold"
-                            style={{ color: "#141420" }}
+                        {/* Decorative grid lines — editorial texture */}
+                        <div
+                          className="absolute inset-0 opacity-10"
+                          style={{
+                            backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px)`,
+                          }}
+                        />
+                        {/* Glow orb */}
+                        <div
+                          className="absolute rounded-full"
+                          style={{
+                            width: "60%", height: "60%",
+                            top: "20%", left: "30%",
+                            background: `radial-gradient(circle, ${vis.accent}33 0%, transparent 70%)`,
+                            filter: "blur(30px)",
+                          }}
+                        />
+                        {/* Project index number */}
+                        <div
+                          className="absolute top-5 left-6 font-mono text-xs font-medium tracking-widest"
+                          style={{ color: "rgba(255,255,255,0.35)" }}
+                        >
+                          0{i + 1}
+                        </div>
+                        {/* Category pill */}
+                        <div
+                          className="absolute bottom-5 left-6 px-3 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase"
+                          style={{
+                            background: "rgba(255,255,255,0.12)",
+                            border: "1px solid rgba(255,255,255,0.25)",
+                            color: "rgba(255,255,255,0.8)",
+                            backdropFilter: "blur(8px)",
+                          }}
+                        >
+                          {project.category}
+                        </div>
+                        {/* Year */}
+                        <div
+                          className="absolute bottom-5 right-6 font-mono text-xs"
+                          style={{ color: "rgba(255,255,255,0.4)" }}
+                        >
+                          {project.year}
+                        </div>
+
+                        {/* Arrow reveal on hover */}
+                        <motion.div
+                          className="absolute top-5 right-6"
+                          initial={{ opacity: 0, x: -4 }}
+                          whileHover={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <div
+                            className="w-8 h-8 rounded-full flex items-center justify-center"
+                            style={{ background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)" }}
                           >
-                            {project.title}
-                          </h3>
+                            <ArrowRight size={14} color="white" />
+                          </div>
+                        </motion.div>
+                      </div>
+
+                      {/* Card body */}
+                      <div className="p-7 lg:p-8 flex flex-col flex-1">
+                        <h3
+                          className="text-xl lg:text-2xl font-semibold mb-2 leading-snug group-hover:text-indigo-600 transition-colors duration-300"
+                          style={{ color: "#141420" }}
+                        >
+                          {project.title}
+                        </h3>
+                        <p
+                          className="text-sm leading-relaxed mb-5 flex-1"
+                          style={{ color: "#777790" }}
+                        >
+                          {project.description}
+                        </p>
+                        <div className="flex items-center gap-2">
                           <span
-                            className="text-xs px-2 py-1 rounded font-medium"
-                            style={{
-                              background: "#f0f0f8",
-                              color: "#7070a0",
-                              border: "1px solid #e0e0f0",
-                            }}
+                            className="text-xs font-semibold"
+                            style={{ color: "#6b6bdb" }}
                           >
-                            {project.year}
+                            {project.impact}
                           </span>
                         </div>
-                        <p className="text-lg mb-1.5" style={{ color: "#6060808" }}>{project.description}</p>
-                        <p className="text-sm font-semibold" style={{ color: "#6b6bdb" }}>
-                          {project.impact}
-                        </p>
                       </div>
-                    </div>
-                    <motion.div
-                      variants={{ hover: { x: 8, color: "#6b6bdb" } }}
-                      transition={{ duration: 0.2 }}
-                      className="mt-6 md:mt-0"
-                      style={{ color: "#d8d8ec" }}
-                    >
-                      <ArrowRight size={36} strokeWidth={1.5} />
-                    </motion.div>
-                  </motion.div>
-                </Link>
-              ))}
+                    </motion.article>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Mobile view-all link */}
+            <div className="mt-10 flex md:hidden justify-center">
+              <Link
+                href="/work"
+                className="flex items-center gap-2 text-sm font-semibold"
+                style={{ color: "#6b6bdb" }}
+              >
+                View all projects <ArrowRight size={14} />
+              </Link>
             </div>
           </div>
         </section>

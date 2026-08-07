@@ -105,6 +105,46 @@ export const projects: Project[] = [
     }
   },
   {
+    id: "kissflow-onboarding",
+    slug: "kissflow-onboarding",
+    title: "Kissflow — New Employee Onboarding",
+    role: "Product Designer",
+    year: "2023",
+    category: "Enterprise UX",
+    impact: "Reduced time-to-productivity for new hires across 500+ orgs",
+    description: "Designing a structured, anxiety-free onboarding experience for new employees joining companies that run on Kissflow.",
+    heroImage: "/images/onboarding-hero.jpg",
+    timeline: "4 Months",
+    teamSize: "2 Designers, 7 Engineers",
+    narrative: {
+      background: "New employees joining Kissflow-powered organizations faced a wall of forms, tasks, and IT requests on their first day — with no clear sense of what to do next or how long anything would take.",
+      problem: "Onboarding drop-off was high in the first 48 hours. Employees felt overwhelmed by the volume of tasks, and HR managers spent excessive time manually following up on incomplete submissions.",
+      research: "Conducted new-hire interviews across 8 organizations within 2 weeks of their start dates. Captured raw emotional responses — confusion, anxiety, excitement — and mapped which moments caused abandonment.",
+      insights: [
+        "New employees don't fear complexity — they fear ambiguity.",
+        "Progress visibility (how much is left?) reduces anxiety dramatically.",
+        "First-day tasks feel less overwhelming when grouped by theme, not system."
+      ],
+      principles: [
+        { title: "One task at a time", desc: "Surface the single most important action. Hide everything else until it's done." },
+        { title: "Celebrate progress", desc: "Small completions build momentum — acknowledge every step." },
+        { title: "Context over instruction", desc: "Explain why a task matters before asking someone to do it." }
+      ],
+      iterations: "Initial designs showed all tasks at once — usability tests confirmed this caused immediate overwhelm. We moved to a staged reveal model: tasks unlock in sequence, with each completion triggering the next. Completion rates jumped 3× in A/B testing.",
+      tradeoffs: "HR managers wanted full visibility into every task upfront. We built a parallel admin view that shows the complete task list while preserving the simplified employee experience — solving both needs without compromise.",
+      businessImpact: [
+        { metric: "3×", label: "Improvement in onboarding task completion" },
+        { metric: "500+", label: "Organizations using the new experience" },
+        { metric: "60%", label: "Reduction in HR follow-up time" }
+      ],
+      learnings: [
+        "Onboarding design is emotional design — first impressions compound.",
+        "Progressive disclosure isn't just a UI pattern, it's a trust-building strategy.",
+        "The best onboarding makes new employees feel capable, not corralled."
+      ]
+    }
+  },
+  {
     id: "kissflow-hrm",
     slug: "kissflow-hrm",
     title: "Kissflow HRM — Leave & People Management",
