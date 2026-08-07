@@ -55,14 +55,33 @@ export default function About() {
       className="min-h-screen relative"
       style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
     >
-      {/* Subtle static gradient backdrop */}
+      {/* Animated Gradient Orbs */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div
           className="absolute rounded-full"
           style={{
-            top: "-20%", left: "30%", width: "60vw", height: "60vw",
-            background: "hsl(var(--orb-primary) / 0.12)",
-            filter: "blur(100px)",
+            top: "-10%", left: "20%", width: "80vw", height: "80vw",
+            background: "hsl(var(--orb-primary) / 0.28)",
+            filter: "blur(90px)",
+            animation: "glass-drift1 40s ease-in-out infinite alternate",
+          }}
+        />
+        <div
+          className="absolute rounded-full"
+          style={{
+            top: "5%", right: "-15%", width: "65vw", height: "65vw",
+            background: "hsl(var(--orb-pink) / 0.18)",
+            filter: "blur(90px)",
+            animation: "glass-drift2 55s ease-in-out infinite alternate",
+          }}
+        />
+        <div
+          className="absolute rounded-full"
+          style={{
+            bottom: "-20%", left: "5%", width: "70vw", height: "70vw",
+            background: "hsl(var(--orb-teal) / 0.14)",
+            filter: "blur(90px)",
+            animation: "glass-drift3 70s ease-in-out infinite alternate",
           }}
         />
       </div>
@@ -76,18 +95,18 @@ export default function About() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p
-              className="text-xs uppercase tracking-widest font-semibold mb-6"
-              style={{ color: "hsl(var(--muted-foreground))" }}
+            <div
+              className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
+              style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
             >
               About
-            </p>
+            </div>
             <h1
               className="text-5xl lg:text-7xl font-semibold leading-[1.05] tracking-tight mb-10"
               style={{ color: "hsl(var(--foreground))" }}
             >
               Designer who sees<br />
-              <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "hsl(var(--primary))" }}>
+              <span style={{ color: "hsl(var(--primary))" }}>
                 through users' eyes.
               </span>
             </h1>
@@ -130,8 +149,11 @@ export default function About() {
                 viewport={{ once: true }}
                 className="px-4 py-2 rounded-full text-sm font-medium"
                 style={{
-                  background: "hsl(var(--primary) / 0.08)",
-                  border: "1px solid hsl(var(--primary) / 0.2)",
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
+                  background: "rgba(255, 255, 255, 0.55)",
+                  border: "1px solid rgba(255, 255, 255, 0.75)",
+                  boxShadow: "0 4px 32px rgba(80, 80, 160, 0.07), 0 1px 6px rgba(0,0,0,0.03)",
                   color: "hsl(var(--primary))",
                 }}
               >
@@ -152,7 +174,7 @@ export default function About() {
           >
             Operating Principles
           </motion.p>
-          <div className="space-y-10">
+          <div className="space-y-6">
             {principles.map((p, i) => (
               <motion.div
                 key={i}
@@ -160,8 +182,14 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{ delay: i * 0.08 }}
-                className="flex flex-col md:flex-row gap-6 md:gap-16 pt-8"
-                style={{ borderTop: "1px solid hsl(var(--border))" }}
+                className="rounded-3xl p-8 lg:p-10 flex flex-col md:flex-row gap-6 md:gap-16"
+                style={{
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
+                  background: "rgba(255, 255, 255, 0.55)",
+                  border: "1px solid rgba(255, 255, 255, 0.75)",
+                  boxShadow: "0 4px 32px rgba(80, 80, 160, 0.07), 0 1px 6px rgba(0,0,0,0.03)",
+                }}
               >
                 <h3
                   className="text-xl font-semibold md:w-1/3 shrink-0"
@@ -188,7 +216,7 @@ export default function About() {
           >
             Experience
           </motion.p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {experience.map((job, i) => (
               <motion.div
                 key={i}
@@ -196,11 +224,16 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{ delay: i * 0.08 }}
+                className="rounded-3xl p-8"
+                style={{
+                  backdropFilter: "blur(20px)",
+                  WebkitBackdropFilter: "blur(20px)",
+                  background: "rgba(255, 255, 255, 0.55)",
+                  border: "1px solid rgba(255, 255, 255, 0.75)",
+                  boxShadow: "0 4px 32px rgba(80, 80, 160, 0.07), 0 1px 6px rgba(0,0,0,0.03)",
+                }}
               >
-                <div
-                  className="flex justify-between items-baseline mb-2 pb-2"
-                  style={{ borderBottom: "1px solid hsl(var(--border))" }}
-                >
+                <div className="flex justify-between items-baseline mb-3">
                   <h3 className="font-semibold text-lg" style={{ color: "hsl(var(--foreground))" }}>
                     {job.company}
                   </h3>
@@ -212,7 +245,7 @@ export default function About() {
                   </span>
                 </div>
                 <span
-                  className="text-sm font-semibold block mb-2"
+                  className="text-sm font-semibold block mb-3"
                   style={{ color: "hsl(var(--primary))" }}
                 >
                   {job.role}
