@@ -522,6 +522,9 @@ importers:
       '@workspace/api-client-react':
         specifier: workspace:*
         version: link:../../lib/api-client-react
+      '@workspace/content':
+        specifier: workspace:*
+        version: link:../../lib/content
       '@workspace/portfolio-data':
         specifier: workspace:*
         version: link:../../lib/portfolio-data
@@ -636,6 +639,9 @@ importers:
       '@workspace/api-client-react':
         specifier: workspace:*
         version: link:../../lib/api-client-react
+      '@workspace/content':
+        specifier: workspace:*
+        version: link:../../lib/content
       '@workspace/portfolio-data':
         specifier: workspace:*
         version: link:../../lib/portfolio-data
@@ -753,6 +759,8 @@ importers:
       zod:
         specifier: 'catalog:'
         version: 3.25.76
+
+  lib/content: {}
 
   lib/db:
     dependencies:

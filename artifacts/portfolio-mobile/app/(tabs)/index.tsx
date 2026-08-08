@@ -15,6 +15,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { GlassCard } from '@/components/GlassCard';
 import { AnimatedOrb } from '@/components/AnimatedOrb';
+import {
+  SACHIN_EMAIL,
+  SACHIN_LINKEDIN,
+  SACHIN_DRIBBBLE,
+  SACHIN_TWITTER,
+} from '@workspace/content';
 
 const disciplines = [
   'User Research',
@@ -168,7 +174,7 @@ export default function HomeScreen() {
                   backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.5)',
                 },
               ]}
-              onPress={() => Linking.openURL('mailto:sachin@example.com')}
+              onPress={() => Linking.openURL(`mailto:${SACHIN_EMAIL}`)}
             >
               <Feather name="mail" size={15} color={colors.foreground} />
             </TouchableOpacity>
@@ -246,7 +252,7 @@ export default function HomeScreen() {
               styles.socialBtn,
               { backgroundColor: colors.secondary, borderColor: colors.border },
             ]}
-            onPress={() => Linking.openURL('https://linkedin.com')}
+            onPress={() => Linking.openURL(SACHIN_LINKEDIN)}
           >
             <Ionicons name="logo-linkedin" size={20} color={colors.mutedForeground} />
           </TouchableOpacity>
@@ -257,7 +263,7 @@ export default function HomeScreen() {
               styles.socialBtn,
               { backgroundColor: colors.secondary, borderColor: colors.border },
             ]}
-            onPress={() => Linking.openURL('https://dribbble.com')}
+            onPress={() => Linking.openURL(SACHIN_DRIBBBLE)}
           >
             <Ionicons name="logo-dribbble" size={20} color={colors.mutedForeground} />
           </TouchableOpacity>
@@ -268,7 +274,7 @@ export default function HomeScreen() {
               styles.socialBtn,
               { backgroundColor: colors.secondary, borderColor: colors.border },
             ]}
-            onPress={() => Linking.openURL('https://twitter.com')}
+            onPress={() => Linking.openURL(SACHIN_TWITTER)}
           >
             <Ionicons name="logo-twitter" size={20} color={colors.mutedForeground} />
           </TouchableOpacity>

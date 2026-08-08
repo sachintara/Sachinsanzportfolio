@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Linkedin, ArrowUpRight, Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
-
-const SACHIN_EMAIL = "hello@sachin.design";
-const SACHIN_LINKEDIN = "https://linkedin.com/in/sachindesigner";
+import { SACHIN_EMAIL, SACHIN_LINKEDIN } from "@workspace/content";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 

@@ -13,11 +13,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { GlassCard } from '@/components/GlassCard';
 import { AnimatedOrb } from '@/components/AnimatedOrb';
-
-const SACHIN_EMAIL = 'hello@sachin.design';
-const SACHIN_LINKEDIN = 'https://linkedin.com/in/sachindesigner';
-const SACHIN_DRIBBBLE = 'https://dribbble.com';
-const SACHIN_TWITTER = 'https://twitter.com';
+import {
+  SACHIN_EMAIL,
+  SACHIN_LINKEDIN,
+  SACHIN_DRIBBBLE,
+  SACHIN_TWITTER,
+} from '@workspace/content';
 
 const socialLinks = [
   {

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { SACHIN_EMAIL, SACHIN_LINKEDIN, SACHIN_DRIBBBLE, SACHIN_TWITTER } from "@workspace/content";
 
 export function Footer() {
   return (
@@ -11,11 +12,11 @@ export function Footer() {
             Currently advising early-stage startups and taking on select freelance projects.
           </p>
           <a
-            href="mailto:hello@alexchen.design"
+            href={`mailto:${SACHIN_EMAIL}`}
             className="group inline-flex items-center gap-2 text-sm font-medium hover:text-primary transition-colors"
             data-testid="footer-email-link"
           >
-            hello@alexchen.design
+            {SACHIN_EMAIL}
             <motion.span
               className="inline-block"
               whileHover={{ x: 4 }}
@@ -29,9 +30,9 @@ export function Footer() {
         <div className="flex gap-8 text-sm">
           <div className="flex flex-col gap-3">
             <span className="text-muted-foreground mb-1">Elsewhere</span>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
-            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Dribbble</a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Twitter</a>
+            <a href={SACHIN_LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
+            <a href={SACHIN_DRIBBBLE} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Dribbble</a>
+            <a href={SACHIN_TWITTER} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Twitter</a>
           </div>
           <div className="flex flex-col gap-3">
             <span className="text-muted-foreground mb-1">Navigation</span>
