@@ -46,6 +46,12 @@
 }
 
 :root {
+  /* Glass card tokens */
+  --glass-blur: 24px;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-shadow: 0 8px 40px rgba(80, 80, 160, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+
   /* Indigo/Pearl Background */
   --background: 245 40% 97%;
   /* Near-black with indigo tint */
@@ -99,6 +105,10 @@
 
 .dark {
   /* Dark mode fallback — mirrors the dark section palette */
+  --glass-bg: rgba(20, 20, 45, 0.60);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.20);
+
   --background: 238 29% 6%;
   --foreground: 245 40% 97%;
 
@@ -172,6 +182,15 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
+}
+
+/* ── Glass card utility ── */
+.glass-card {
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
 }
 
 @keyframes glass-drift1 {

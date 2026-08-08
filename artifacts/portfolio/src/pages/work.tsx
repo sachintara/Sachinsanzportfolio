@@ -78,14 +78,7 @@ export default function Work() {
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{ duration: 0.6, delay: i * 0.08 }}
                   whileHover="hover"
-                  className="rounded-3xl overflow-hidden flex flex-col group cursor-pointer"
-                  style={{
-                    backdropFilter: "blur(20px)",
-                    WebkitBackdropFilter: "blur(20px)",
-                    background: "rgba(255, 255, 255, 0.55)",
-                    border: "1px solid rgba(255, 255, 255, 0.75)",
-                    boxShadow: "0 4px 32px rgba(80, 80, 160, 0.07), 0 1px 6px rgba(0,0,0,0.03)",
-                  }}
+                  className="glass-card rounded-3xl overflow-hidden flex flex-col group cursor-pointer"
                 >
                   {/* Thumbnail */}
                   <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16 / 7" }}>

@@ -78,15 +78,8 @@ export default function Contact() {
                 href={`mailto:${SACHIN_EMAIL}`}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.2 }}
-                className="flex items-center gap-5 p-7 rounded-3xl flex-1"
-                style={{
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  background: "rgba(255, 255, 255, 0.55)",
-                  border: "1px solid rgba(255, 255, 255, 0.80)",
-                  boxShadow: "0 8px 32px rgba(80, 80, 160, 0.08), 0 2px 8px rgba(0,0,0,0.04)",
-                  textDecoration: "none",
-                }}
+                className="glass-card flex items-center gap-5 p-7 rounded-3xl flex-1"
+                style={{ textDecoration: "none" }}
                 data-testid="contact-email"
               >
                 <div
@@ -119,15 +112,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.2 }}
-                className="flex items-center gap-5 p-7 rounded-3xl flex-1"
-                style={{
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  background: "rgba(255, 255, 255, 0.55)",
-                  border: "1px solid rgba(255, 255, 255, 0.80)",
-                  boxShadow: "0 8px 32px rgba(80, 80, 160, 0.08), 0 2px 8px rgba(0,0,0,0.04)",
-                  textDecoration: "none",
-                }}
+                className="glass-card flex items-center gap-5 p-7 rounded-3xl flex-1"
+                style={{ textDecoration: "none" }}
                 data-testid="contact-linkedin"
               >
                 <div

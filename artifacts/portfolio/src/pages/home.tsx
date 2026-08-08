@@ -64,15 +64,8 @@ export default function Home() {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="p-10 lg:p-14"
-              style={{
-                backdropFilter: "blur(24px)",
-                WebkitBackdropFilter: "blur(24px)",
-                background: "rgba(255, 255, 255, 0.50)",
-                border: "1px solid rgba(255, 255, 255, 0.75)",
-                borderRadius: "28px",
-                boxShadow: "0 8px 40px rgba(80, 80, 160, 0.08), 0 2px 8px rgba(0,0,0,0.04)",
-              }}
+              className="glass-card p-10 lg:p-14"
+              style={{ borderRadius: "28px" }}
             >
               <div
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"

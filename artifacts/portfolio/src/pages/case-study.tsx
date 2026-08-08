@@ -122,12 +122,12 @@ export default function CaseStudy() {
           <div
             className="px-6 md:px-16 py-10 grid grid-cols-2 md:grid-cols-4 gap-8"
             style={{
-              backdropFilter: "blur(24px)",
-              WebkitBackdropFilter: "blur(24px)",
-              background: "rgba(255, 255, 255, 0.60)",
-              borderBottom: "1px solid rgba(255, 255, 255, 0.70)",
-              borderLeft: "1px solid rgba(255, 255, 255, 0.70)",
-              borderRight: "1px solid rgba(255, 255, 255, 0.70)",
+              backdropFilter: "blur(var(--glass-blur))",
+              WebkitBackdropFilter: "blur(var(--glass-blur))",
+              background: "var(--glass-bg)",
+              borderBottom: "1px solid var(--glass-border)",
+              borderLeft: "1px solid var(--glass-border)",
+              borderRight: "1px solid var(--glass-border)",
             }}
           >
             {[
@@ -207,14 +207,7 @@ export default function CaseStudy() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 rounded-2xl flex items-start gap-4"
-                  style={{
-                    backdropFilter: "blur(20px)",
-                    WebkitBackdropFilter: "blur(20px)",
-                    background: "rgba(255, 255, 255, 0.55)",
-                    border: "1px solid rgba(255, 255, 255, 0.75)",
-                    boxShadow: "0 4px 20px rgba(80, 80, 160, 0.06)",
-                  }}
+                  className="glass-card p-6 rounded-2xl flex items-start gap-4"
                 >
                   <span className="font-mono text-sm mt-0.5" style={{ color: "hsl(var(--primary))" }}>→</span>
                   <span className="text-base font-medium leading-relaxed" style={{ color: "hsl(var(--foreground))" }}>{insight}</span>
@@ -265,14 +258,7 @@ export default function CaseStudy() {
           whileInView={{ clipPath: "inset(0 0% 0 0)" }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full aspect-video rounded-3xl flex flex-col items-center justify-center p-12 text-center relative overflow-hidden"
-          style={{
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            background: "rgba(255, 255, 255, 0.50)",
-            border: "1px solid rgba(255, 255, 255, 0.75)",
-            boxShadow: "0 8px 40px rgba(80, 80, 160, 0.08)",
-          }}
+          className="glass-card w-full aspect-video rounded-3xl flex flex-col items-center justify-center p-12 text-center relative overflow-hidden"
         >
           <div
             className="w-16 h-16 border-2 border-dashed rounded-full flex items-center justify-center mb-6"
@@ -312,14 +298,7 @@ export default function CaseStudy() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="p-6 rounded-2xl"
-                  style={{
-                    backdropFilter: "blur(20px)",
-                    WebkitBackdropFilter: "blur(20px)",
-                    background: "rgba(255, 255, 255, 0.55)",
-                    border: "1px solid rgba(255, 255, 255, 0.75)",
-                    boxShadow: "0 4px 20px rgba(80, 80, 160, 0.06)",
-                  }}
+                  className="glass-card p-6 rounded-2xl"
                 >
                   <div className="text-4xl md:text-5xl font-semibold mb-3" style={{ color: "hsl(var(--primary))" }}>
                     {stat.metric}

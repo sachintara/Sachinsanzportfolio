@@ -147,15 +147,8 @@ export default function About() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="px-4 py-2 rounded-full text-sm font-medium"
-                style={{
-                  backdropFilter: "blur(20px)",
-                  WebkitBackdropFilter: "blur(20px)",
-                  background: "rgba(255, 255, 255, 0.55)",
-                  border: "1px solid rgba(255, 255, 255, 0.75)",
-                  boxShadow: "0 4px 32px rgba(80, 80, 160, 0.07), 0 1px 6px rgba(0,0,0,0.03)",
-                  color: "hsl(var(--primary))",
-                }}
+                className="glass-card px-4 py-2 rounded-full text-sm font-medium"
+                style={{ color: "hsl(var(--primary))" }}
               >
                 {skill}
               </motion.span>
@@ -182,14 +175,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{ delay: i * 0.08 }}
-                className="rounded-3xl p-8 lg:p-10 flex flex-col md:flex-row gap-6 md:gap-16"
-                style={{
-                  backdropFilter: "blur(20px)",
-                  WebkitBackdropFilter: "blur(20px)",
-                  background: "rgba(255, 255, 255, 0.55)",
-                  border: "1px solid rgba(255, 255, 255, 0.75)",
-                  boxShadow: "0 4px 32px rgba(80, 80, 160, 0.07), 0 1px 6px rgba(0,0,0,0.03)",
-                }}
+                className="glass-card rounded-3xl p-8 lg:p-10 flex flex-col md:flex-row gap-6 md:gap-16"
               >
                 <h3
                   className="text-xl font-semibold md:w-1/3 shrink-0"
@@ -224,14 +210,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{ delay: i * 0.08 }}
-                className="rounded-3xl p-8"
-                style={{
-                  backdropFilter: "blur(20px)",
-                  WebkitBackdropFilter: "blur(20px)",
-                  background: "rgba(255, 255, 255, 0.55)",
-                  border: "1px solid rgba(255, 255, 255, 0.75)",
-                  boxShadow: "0 4px 32px rgba(80, 80, 160, 0.07), 0 1px 6px rgba(0,0,0,0.03)",
-                }}
+                className="glass-card rounded-3xl p-8"
               >
                 <div className="flex justify-between items-baseline mb-3">
                   <h3 className="font-semibold text-lg" style={{ color: "hsl(var(--foreground))" }}>
