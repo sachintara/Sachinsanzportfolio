@@ -7,11 +7,13 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { projects, type Project } from '@/data/projects';
+import { getProjectImage } from '@/utils/projectImages';
 
 // -------------------------------------------------------------------
 // Extracted component so useAnimatedStyle is NOT called inside a map
@@ -32,16 +34,18 @@ function ProjectCard({ project, index, onPress }: {
     >
       {/* Thumbnail */}
       <View style={[styles.thumbnail, { backgroundColor: project.gradient }]}>
-        {/* Decorative grid overlay */}
-        <View style={styles.gridOverlay} />
+        {/* Hero image */}
+        {getProjectImage(project.heroImage) && (
+          <Image
+            source={getProjectImage(project.heroImage)}
+            style={styles.heroImage}
+            contentFit="cover"
+            transition={200}
+          />
+        )}
 
-        {/* Glow orb */}
-        <View
-          style={[
-            styles.glowOrb,
-            { backgroundColor: project.accent + '33' },
-          ]}
-        />
+        {/* Darkening scrim so text overlays remain legible */}
+        <View style={styles.scrim} />
 
         {/* Index */}
         <Text style={styles.indexText}>0{index + 1}</Text>
@@ -162,26 +166,20 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
   },
-  gridOverlay: {
+  heroImage: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     bottom: 0,
-    opacity: 0.07,
-    backgroundColor: 'transparent',
-    borderWidth: 0,
-    // Simulated grid via nested dividers isn't possible cleanly in RN,
-    // but the dark gradient + orb glow gives enough texture.
   },
-  glowOrb: {
+  scrim: {
     position: 'absolute',
-    width: 180,
-    height: 180,
-    borderRadius: 9999,
-    top: '10%',
-    left: '30%',
-    filter: Platform.OS === 'web' ? ('blur(40px)' as any) : undefined,
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0,0,0,0.38)',
   },
   indexText: {
     position: 'absolute',
