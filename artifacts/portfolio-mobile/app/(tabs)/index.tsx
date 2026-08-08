@@ -7,6 +7,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  useColorScheme,
 } from 'react-native';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -15,23 +16,65 @@ import { useColors } from '@/hooks/useColors';
 import { GlassCard } from '@/components/GlassCard';
 import { AnimatedOrb } from '@/components/AnimatedOrb';
 
-const stats = [
-  { value: '8+', label: 'Years' },
-  { value: '20+', label: 'Products' },
-  { value: '2', label: 'Companies' },
-];
-
-const skills = [
-  'Product Design',
-  'UX Research',
+const disciplines = [
+  'User Research',
+  'Cross-functional Collaboration',
+  'Human-centered Design',
+  'Interaction Design',
+  'Responsive Design',
   'Design Systems',
   'Prototyping',
-  'No-code Dev',
-  'User Testing',
+  'No-code / Low-code',
+  'Mobile App Design',
+  'Enterprise UX',
+];
+
+const principles = [
+  {
+    title: 'Human-centered above all',
+    desc: 'Every decision starts with the user. Not the stakeholder, not the metric — the person trying to get something done.',
+  },
+  {
+    title: 'Reduce cognitive load',
+    desc: "Every element on screen demands a fraction of the user's attention. Make sure it's earning its place.",
+  },
+  {
+    title: 'Intuition is earned, not assumed',
+    desc: "Something only feels obvious after you've done the research. Intuitive design is the result of understanding, not guessing.",
+  },
+];
+
+const experience = [
+  {
+    role: 'Product Designer',
+    company: 'AI Banking (Aya Project)',
+    year: '2024',
+    desc: 'Designed an AI companion experience for Islamic banking in the UAE — from brief to working prototype, with Sharia-compliance woven into every interaction.',
+  },
+  {
+    role: 'Product Designer',
+    company: 'Kissflow',
+    year: '2022 — 2024',
+    desc: 'Led product design across the App Builder revamp and HRM suite. Shipped to 10,000+ enterprise users across 500+ organizations globally.',
+  },
+  {
+    role: 'Product Designer',
+    company: 'Integrations & Communities',
+    year: '2019 — 2022',
+    desc: 'Designed intuitive integration flows and community-facing products, focused on reducing friction for non-technical users.',
+  },
+  {
+    role: 'UX Designer',
+    company: 'Mobile & No-Code Products',
+    year: '2016 — 2019',
+    desc: 'Built early career experience on mobile-first, no-code/low-code platforms — developing a deep appreciation for user-centric constraint.',
+  },
 ];
 
 export default function HomeScreen() {
   const colors = useColors();
+  const colorScheme = useColorScheme();
+  const isDark = colorScheme === 'dark';
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -43,7 +86,7 @@ export default function HomeScreen() {
       {/* Animated gradient orbs */}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         <AnimatedOrb
-          color="rgba(107,107,219,0.22)"
+          color={isDark ? 'rgba(107,107,219,0.18)' : 'rgba(107,107,219,0.22)'}
           size={360}
           top={-60}
           left={-40}
@@ -51,7 +94,7 @@ export default function HomeScreen() {
           range={30}
         />
         <AnimatedOrb
-          color="rgba(212,160,192,0.15)"
+          color={isDark ? 'rgba(212,160,192,0.12)' : 'rgba(212,160,192,0.15)'}
           size={280}
           top={80}
           right={-80}
@@ -59,7 +102,7 @@ export default function HomeScreen() {
           range={24}
         />
         <AnimatedOrb
-          color="rgba(160,196,184,0.12)"
+          color={isDark ? 'rgba(160,196,184,0.10)' : 'rgba(160,196,184,0.12)'}
           size={320}
           bottom={120}
           left={20}
@@ -75,32 +118,30 @@ export default function HomeScreen() {
           { paddingTop: topPad + 24, paddingBottom: bottomPad + 100 },
         ]}
       >
-        {/* Hero card */}
-        <GlassCard style={styles.heroCard} intensity={70}>
+        {/* ── Header ── */}
+        <View style={styles.section}>
           {/* Badge */}
-          <View
-            style={[
-              styles.badge,
-              { borderColor: colors.border },
-            ]}
-          >
-            <Text style={[styles.badgeText, { color: '#3a3a6a' }]}>
-              PRODUCT DESIGNER · 8 YEARS
+          <View style={[styles.badge, { borderColor: colors.border }]}>
+            <Text style={[styles.badgeText, { color: colors.mutedForeground }]}>
+              ABOUT
             </Text>
           </View>
 
           <Text style={[styles.heroName, { color: colors.foreground }]}>
-            Hi, I'm Sachin.
+            Designer who sees{'\n'}
+            <Text style={{ color: colors.primary }}>through users' eyes.</Text>
           </Text>
 
-          <Text style={[styles.heroTagline, { color: '#4040a0' }]}>
-            "I design products that see the world through users' eyes."
+          <Text style={[styles.heroBio, { color: colors.mutedForeground }]}>
+            I'm Sachin — a Product Designer with 8 years of experience building
+            digital products that feel right to the people who use them. I've
+            worked across integrations, communities, mobile apps, enterprise
+            platforms, and AI products.
           </Text>
-
-          <Text style={[styles.heroBio, { color: '#4a4a6a' }]}>
-            Designer with 8 years of experience building intuitive integrations,
-            communities, and mobile apps. No-code/low-code development for
-            user-centric solutions.
+          <Text style={[styles.heroBio, { color: colors.mutedForeground, marginTop: 10 }]}>
+            My approach is rooted in human-centered design — understanding
+            context deeply before touching a single pixel. I believe intuitive
+            design is earned through research, not assumed through aesthetics.
           </Text>
 
           {/* CTA buttons */}
@@ -111,74 +152,100 @@ export default function HomeScreen() {
               style={[styles.btnPrimary, { backgroundColor: colors.foreground }]}
               onPress={() => router.push('/(tabs)/work')}
             >
-              <Text style={[styles.btnPrimaryText, { color: '#fff' }]}>
+              <Text style={[styles.btnPrimaryText, { color: colors.primaryForeground }]}>
                 View My Work
               </Text>
-              <Feather name="arrow-right" size={15} color="#fff" />
+              <Feather name="arrow-right" size={15} color={colors.primaryForeground} />
             </TouchableOpacity>
 
             <TouchableOpacity
               testID="btn-connect"
               activeOpacity={0.8}
-              style={[styles.btnSecondary, { borderColor: 'rgba(20,20,40,0.2)' }]}
+              style={[
+                styles.btnSecondary,
+                {
+                  borderColor: colors.border,
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.5)',
+                },
+              ]}
               onPress={() => Linking.openURL('mailto:sachin@example.com')}
             >
               <Feather name="mail" size={15} color={colors.foreground} />
             </TouchableOpacity>
           </View>
-        </GlassCard>
-
-        {/* Stats strip */}
-        <View style={[styles.statsCard, { backgroundColor: 'rgba(255,255,255,0.7)', borderColor: colors.border }]}>
-          {stats.map((s, i) => (
-            <React.Fragment key={s.value}>
-              <View style={styles.statItem}>
-                <Text style={[styles.statValue, { color: colors.foreground }]}>
-                  {s.value}
-                </Text>
-                <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>
-                  {s.label}
-                </Text>
-              </View>
-              {i < stats.length - 1 && (
-                <View style={[styles.statDivider, { backgroundColor: colors.border }]} />
-              )}
-            </React.Fragment>
-          ))}
         </View>
 
-        {/* Skills */}
+        {/* ── Disciplines ── */}
         <View style={styles.section}>
           <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-            EXPERTISE
+            DISCIPLINES
           </Text>
-          <View style={styles.skillsWrap}>
-            {skills.map((skill) => (
-              <View
-                key={skill}
-                style={[styles.skillPill, { backgroundColor: colors.secondary, borderColor: colors.border }]}
-              >
-                <Text style={[styles.skillText, { color: colors.primary }]}>
-                  {skill}
+          <View style={styles.pillsWrap}>
+            {disciplines.map((d) => (
+              <GlassCard key={d} style={styles.pill} intensity={50}>
+                <Text style={[styles.pillText, { color: colors.primary }]}>
+                  {d}
                 </Text>
-              </View>
+              </GlassCard>
             ))}
           </View>
         </View>
 
-        {/* Quote */}
-        <View style={[styles.quoteCard, { borderLeftColor: 'rgba(107,107,219,0.4)', backgroundColor: 'rgba(107,107,219,0.04)' }]}>
-          <Text style={[styles.quoteText, { color: '#5a5a80' }]}>
-            "Great design isn't about making things look good. It's about making things work for the people who use them."
+        {/* ── Operating Principles ── */}
+        <View style={styles.section}>
+          <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
+            OPERATING PRINCIPLES
           </Text>
+          <View style={styles.cardStack}>
+            {principles.map((p, i) => (
+              <GlassCard key={i} style={styles.principleCard} intensity={60}>
+                <Text style={[styles.principleTitle, { color: colors.foreground }]}>
+                  {p.title}
+                </Text>
+                <Text style={[styles.principleDesc, { color: colors.mutedForeground }]}>
+                  {p.desc}
+                </Text>
+              </GlassCard>
+            ))}
+          </View>
         </View>
 
-        {/* Social links */}
+        {/* ── Experience ── */}
+        <View style={styles.section}>
+          <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
+            EXPERIENCE
+          </Text>
+          <View style={styles.cardStack}>
+            {experience.map((job, i) => (
+              <GlassCard key={i} style={styles.expCard} intensity={60}>
+                <View style={styles.expHeader}>
+                  <Text style={[styles.expCompany, { color: colors.foreground }]}>
+                    {job.company}
+                  </Text>
+                  <Text style={[styles.expYear, { color: colors.mutedForeground }]}>
+                    {job.year}
+                  </Text>
+                </View>
+                <Text style={[styles.expRole, { color: colors.primary }]}>
+                  {job.role}
+                </Text>
+                <Text style={[styles.expDesc, { color: colors.mutedForeground }]}>
+                  {job.desc}
+                </Text>
+              </GlassCard>
+            ))}
+          </View>
+        </View>
+
+        {/* ── Social links ── */}
         <View style={styles.socialRow}>
           <TouchableOpacity
             testID="btn-linkedin"
             activeOpacity={0.6}
-            style={[styles.socialBtn, { backgroundColor: colors.secondary, borderColor: colors.border }]}
+            style={[
+              styles.socialBtn,
+              { backgroundColor: colors.secondary, borderColor: colors.border },
+            ]}
             onPress={() => Linking.openURL('https://linkedin.com')}
           >
             <Ionicons name="logo-linkedin" size={20} color={colors.mutedForeground} />
@@ -186,7 +253,10 @@ export default function HomeScreen() {
           <TouchableOpacity
             testID="btn-dribbble"
             activeOpacity={0.6}
-            style={[styles.socialBtn, { backgroundColor: colors.secondary, borderColor: colors.border }]}
+            style={[
+              styles.socialBtn,
+              { backgroundColor: colors.secondary, borderColor: colors.border },
+            ]}
             onPress={() => Linking.openURL('https://dribbble.com')}
           >
             <Ionicons name="logo-dribbble" size={20} color={colors.mutedForeground} />
@@ -194,7 +264,10 @@ export default function HomeScreen() {
           <TouchableOpacity
             testID="btn-twitter"
             activeOpacity={0.6}
-            style={[styles.socialBtn, { backgroundColor: colors.secondary, borderColor: colors.border }]}
+            style={[
+              styles.socialBtn,
+              { backgroundColor: colors.secondary, borderColor: colors.border },
+            ]}
             onPress={() => Linking.openURL('https://twitter.com')}
           >
             <Ionicons name="logo-twitter" size={20} color={colors.mutedForeground} />
@@ -211,48 +284,43 @@ const styles = StyleSheet.create({
   },
   scroll: {
     paddingHorizontal: 20,
-    gap: 16,
+    gap: 32,
   },
-  heroCard: {
-    padding: 28,
+
+  // Header
+  section: {
+    gap: 0,
   },
   badge: {
     alignSelf: 'flex-start',
     borderWidth: 1,
     borderRadius: 100,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    marginBottom: 20,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    marginBottom: 24,
   },
   badgeText: {
     fontSize: 9,
     fontFamily: 'Inter_600SemiBold',
-    letterSpacing: 1.5,
+    letterSpacing: 2,
   },
   heroName: {
-    fontSize: 42,
-    fontFamily: 'Inter_700Bold',
-    letterSpacing: -1,
-    lineHeight: 48,
-    marginBottom: 12,
-  },
-  heroTagline: {
-    fontSize: 17,
-    fontFamily: 'Inter_400Regular',
-    fontStyle: 'italic',
-    lineHeight: 26,
-    marginBottom: 14,
+    fontSize: 36,
+    fontFamily: 'Inter_600SemiBold',
+    letterSpacing: -0.8,
+    lineHeight: 44,
+    marginBottom: 16,
   },
   heroBio: {
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: 'Inter_400Regular',
-    lineHeight: 22,
-    marginBottom: 24,
+    lineHeight: 24,
   },
   ctaRow: {
     flexDirection: 'row',
     gap: 12,
     alignItems: 'center',
+    marginTop: 24,
   },
   btnPrimary: {
     flexDirection: 'row',
@@ -273,74 +341,84 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.5)',
   },
-  statsCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    borderRadius: 20,
-    borderWidth: 1,
-    paddingVertical: 20,
-    paddingHorizontal: 16,
-  },
-  statItem: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 4,
-  },
-  statValue: {
-    fontSize: 32,
-    fontFamily: 'Inter_700Bold',
-    letterSpacing: -1,
-  },
-  statLabel: {
-    fontSize: 10,
-    fontFamily: 'Inter_500Medium',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-  },
-  statDivider: {
-    width: 1,
-    height: 36,
-    opacity: 0.5,
-  },
-  section: {
-    gap: 12,
-  },
+
+  // Disciplines
   sectionLabel: {
     fontSize: 10,
     fontFamily: 'Inter_600SemiBold',
     letterSpacing: 2,
+    marginBottom: 14,
   },
-  skillsWrap: {
+  pillsWrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
   },
-  skillPill: {
+  pill: {
     borderRadius: 100,
-    borderWidth: 1,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
   },
-  skillText: {
+  pillText: {
     fontSize: 13,
     fontFamily: 'Inter_500Medium',
   },
-  quoteCard: {
-    borderLeftWidth: 3,
-    borderRadius: 8,
-    paddingLeft: 16,
-    paddingVertical: 14,
-    paddingRight: 16,
+
+  // Shared card stack
+  cardStack: {
+    gap: 12,
   },
-  quoteText: {
+
+  // Principles
+  principleCard: {
+    padding: 24,
+    gap: 10,
+  },
+  principleTitle: {
+    fontSize: 16,
+    fontFamily: 'Inter_600SemiBold',
+    lineHeight: 22,
+  },
+  principleDesc: {
+    fontSize: 14,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 22,
+  },
+
+  // Experience
+  expCard: {
+    padding: 24,
+    gap: 6,
+  },
+  expHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'baseline',
+    marginBottom: 2,
+  },
+  expCompany: {
+    fontSize: 15,
+    fontFamily: 'Inter_600SemiBold',
+    flex: 1,
+  },
+  expYear: {
+    fontSize: 11,
+    fontFamily: 'Inter_400Regular',
+    letterSpacing: 0.2,
+  },
+  expRole: {
+    fontSize: 13,
+    fontFamily: 'Inter_600SemiBold',
+    marginBottom: 6,
+  },
+  expDesc: {
     fontSize: 13,
     fontFamily: 'Inter_400Regular',
     lineHeight: 20,
-    fontStyle: 'italic',
   },
+
+  // Social
   socialRow: {
     flexDirection: 'row',
     gap: 12,
