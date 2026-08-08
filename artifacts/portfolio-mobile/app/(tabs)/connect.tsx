@@ -45,7 +45,8 @@ export default function ConnectScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
 
-  const topPad = Platform.OS === 'web' ? 67 : insets.top;
+  // Header now handles the top safe area; only add a small content gap.
+  const topPad = 0;
   const bottomPad = Platform.OS === 'web' ? 34 : insets.bottom;
 
   const handleEmail = () => {

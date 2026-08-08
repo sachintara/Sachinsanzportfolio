@@ -88,7 +88,8 @@ export default function WorkScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
-  const topPad = Platform.OS === 'web' ? 67 : insets.top;
+  // Header now handles the top safe area; only add a small content gap.
+  const topPad = 0;
   const bottomPad = Platform.OS === 'web' ? 34 : insets.bottom;
 
   return (
