@@ -7,11 +7,13 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { projects } from '@/data/projects';
+import { getProjectImage } from '@/utils/projectImages';
 
 // ------------------------------------------------------------------
 // Section components
@@ -208,9 +210,24 @@ export default function ProjectDetailScreen() {
       >
         {/* Hero thumbnail */}
         <View style={[styles.heroThumb, { backgroundColor: project.gradient }]}>
-          <View
-            style={[styles.heroGlow, { backgroundColor: project.accent + '40' }]}
-          />
+          {/* Hero image — shown when available */}
+          {getProjectImage(project.heroImage) ? (
+            <Image
+              source={getProjectImage(project.heroImage)}
+              style={styles.heroImage}
+              contentFit="cover"
+              transition={300}
+            />
+          ) : (
+            /* Gradient-only fallback glow */
+            <View
+              style={[styles.heroGlow, { backgroundColor: project.accent + '40' }]}
+            />
+          )}
+
+          {/* Scrim keeps text legible over the image */}
+          <View style={styles.heroScrim} />
+
           <View style={styles.heroMeta}>
             <View style={styles.metaChip}>
               <Text style={styles.metaChipText}>{project.category.toUpperCase()}</Text>
@@ -385,6 +402,21 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     justifyContent: 'space-between',
     padding: 20,
+  },
+  heroImage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  heroScrim: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0,0,0,0.45)',
   },
   heroGlow: {
     position: 'absolute',
