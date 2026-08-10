@@ -5,6 +5,82 @@ import { ArrowRight, Linkedin, Twitter } from "lucide-react";
 import { projects } from "@/data/projects";
 import { SACHIN_LINKEDIN, SACHIN_TWITTER } from "@workspace/content";
 
+// ─── Premium hero background ──────────────────────────────────────────────────
+function PremiumHeroBg() {
+  const [mouse, setMouse] = React.useState({ x: 0, y: 0 });
+
+  React.useEffect(() => {
+    const onMove = (e: MouseEvent) => {
+      setMouse({
+        x: (e.clientX / window.innerWidth  - 0.5) * 14,
+        y: (e.clientY / window.innerHeight - 0.5) * 14,
+      });
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, []);
+
+  const parallax = (scale: number): React.CSSProperties => ({
+    transform: `translate(${mouse.x * scale}px, ${mouse.y * scale}px)`,
+    transition: "transform 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    width: "100%", height: "100%",
+  });
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: "absolute", inset: 0, overflow: "hidden", zIndex: 0,
+        background: "linear-gradient(145deg, #1b1f72 0%, #23278a 30%, #2c30a2 60%, #191b60 100%)",
+      }}
+    >
+      {/* Wave 1 — large upper-right atmospheric sweep */}
+      <div style={{ position: "absolute", top: "-25%", right: "-20%", width: "82%", height: "86%", animation: "heroDrift1 55s ease-in-out infinite alternate" }}>
+        <div style={{
+          ...parallax(0.55),
+          background: "radial-gradient(ellipse at 55% 45%, rgba(155,165,255,0.55) 0%, rgba(100,120,255,0.22) 45%, transparent 72%)",
+          filter: "blur(62px)", borderRadius: "50%",
+        }} />
+      </div>
+
+      {/* Wave 2 — diagonal white-lavender streak */}
+      <div style={{ position: "absolute", top: "0%", right: "-12%", width: "64%", height: "62%", animation: "heroDrift2 68s ease-in-out infinite alternate" }}>
+        <div style={{
+          ...parallax(0.9),
+          background: "radial-gradient(ellipse at 65% 35%, rgba(228,234,255,0.50) 0%, rgba(200,212,255,0.18) 42%, transparent 68%)",
+          filter: "blur(46px)", borderRadius: "42% 58% 52% 48% / 48% 42% 58% 52%",
+        }} />
+      </div>
+
+      {/* Wave 3 — tight corner bloom */}
+      <div style={{ position: "absolute", top: "-15%", right: "-15%", width: "50%", height: "50%", animation: "heroDrift3 40s ease-in-out infinite alternate" }}>
+        <div style={{
+          ...parallax(1.3),
+          background: "radial-gradient(circle at 60% 40%, rgba(255,255,255,0.24) 0%, rgba(220,228,255,0.08) 50%, transparent 72%)",
+          filter: "blur(32px)", borderRadius: "50%",
+        }} />
+      </div>
+
+      {/* Wave 4 — lower-left ambient depth */}
+      <div style={{ position: "absolute", bottom: "-5%", left: "-20%", width: "52%", height: "56%", animation: "heroDrift1 80s ease-in-out infinite alternate-reverse" }}>
+        <div style={{
+          ...parallax(0.35),
+          background: "radial-gradient(circle at 40% 60%, rgba(90,120,255,0.22) 0%, transparent 68%)",
+          filter: "blur(58px)", borderRadius: "50%",
+        }} />
+      </div>
+
+      {/* Grain texture */}
+      <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.028, pointerEvents: "none" }}>
+        <filter id="heroGrain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#heroGrain)" />
+      </svg>
+    </div>
+  );
+}
+
 // Per-project visual identity: gradient + accent used in the card thumbnail
 const projectVisuals: Record<string, { gradient: string; accent: string }> = {
   aya:                  { gradient: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)", accent: "#a0a0ff" },
@@ -59,14 +135,22 @@ export default function Home() {
       <main className="relative z-10">
 
         {/* ── Hero ── */}
-        <section className="min-h-[100dvh] flex items-center px-6 md:px-16 lg:px-24 pt-24">
-          <div className="w-full max-w-3xl">
+        <section className="relative min-h-[100dvh] flex items-center px-6 md:px-16 lg:px-24 pt-24 overflow-hidden">
+          <PremiumHeroBg />
+          <div className="relative z-10 w-full max-w-3xl">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-card p-10 lg:p-14"
-              style={{ borderRadius: "28px" }}
+              className="p-10 lg:p-14"
+              style={{
+                borderRadius: "28px",
+                background: "rgba(255,255,255,0.92)",
+                backdropFilter: "blur(28px)",
+                WebkitBackdropFilter: "blur(28px)",
+                border: "1px solid rgba(255,255,255,0.6)",
+                boxShadow: "0 8px 48px rgba(20,25,100,0.22), 0 1px 0 rgba(255,255,255,0.5) inset",
+              }}
             >
               <div
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
