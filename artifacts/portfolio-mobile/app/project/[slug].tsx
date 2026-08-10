@@ -35,9 +35,13 @@ import {
 // ------------------------------------------------------------------
 // Animation constants
 // ------------------------------------------------------------------
+// Duration kept at 320ms — feels deliberate without being slow.
+// translateY is 12px (down from 18) to reduce per-frame GPU pixel movement,
+// which benefits lower-end Android devices.
 const ANIM_CFG = { duration: 320, easing: Easing.out(Easing.cubic) };
 const HERO_DURATION = 320;
 const TITLE_DELAY = HERO_DURATION + 50; // staggered just after hero completes
+const REVEAL_TRANSLATE_Y = 12; // px — smaller distance → less GPU work on low-end Android
 
 // ------------------------------------------------------------------
 // ScrollRevealView — fades + slides up when it enters the viewport
@@ -57,7 +61,7 @@ function ScrollRevealView({
 }) {
   const { height: screenHeight } = useWindowDimensions();
   const opacity = useSharedValue(0);
-  const translateY = useSharedValue(18);
+  const translateY = useSharedValue(REVEAL_TRANSLATE_Y);
   const triggered = useSharedValue(false);
   const layoutY = useSharedValue(-1);
 
@@ -84,6 +88,9 @@ function ScrollRevealView({
   return (
     <Animated.View
       style={[animStyle, style]}
+      // Promotes this layer to a GPU texture during the animation on Android,
+      // preventing per-frame CPU rasterization on lower-end devices.
+      renderToHardwareTextureAndroid
       onLayout={(e) => {
         // layout.y is relative to the scroll content container — exactly what we need
         layoutY.value = e.nativeEvent.layout.y;
@@ -251,7 +258,7 @@ export default function ProjectDetailScreen() {
 
   // Title block — fades + slides up shortly after hero completes
   const titleOpacity = useSharedValue(0);
-  const titleTranslateY = useSharedValue(18);
+  const titleTranslateY = useSharedValue(REVEAL_TRANSLATE_Y);
 
   useEffect(() => {
     // Hero
@@ -320,7 +327,7 @@ export default function ProjectDetailScreen() {
           styles.content,
           { paddingTop: topPad + 72, paddingBottom: bottomPad + 40 },
         ]}
-        scrollEventThrottle={16}
+        scrollEventThrottle={32}
       >
         {/* Hero thumbnail — animates in on mount */}
         <Animated.View style={[styles.heroThumb, { backgroundColor: project.gradient }, heroAnimStyle]}>
