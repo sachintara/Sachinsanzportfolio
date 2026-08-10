@@ -3,6 +3,7 @@ import { useRoute, Link } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { projects } from "@/data/projects";
 import { ArrowRight } from "lucide-react";
+import KissflowCaseStudy from "./kissflow-case-study";
 
 export default function CaseStudy() {
   const [, params] = useRoute("/work/:slug");
@@ -14,6 +15,10 @@ export default function CaseStudy() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [params?.slug]);
+
+  if (params?.slug === "kissflow-app-builder") {
+    return <KissflowCaseStudy />;
+  }
 
   if (!project) {
     return (
