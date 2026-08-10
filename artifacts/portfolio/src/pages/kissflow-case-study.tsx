@@ -669,6 +669,11 @@ export default function KissflowCaseStudy() {
               </div>
             ))}
             <Callout>"The product was organised around the system's technical architecture — not around how people think about building an app."</Callout>
+            <ScreenCapture
+              src="/case-study/customization-challenges.jpg"
+              caption="Diagnostic matrix (Ishikawa analysis) — four root-cause categories converge on a single critical severity: the compound friction of design limitations and UX issues directly constrained market expansion"
+              label="Kissflow App Builder — problem diagnostic"
+            />
           </Section>
 
           {/* 06 — Framework */}
@@ -704,9 +709,9 @@ export default function KissflowCaseStudy() {
             <Callout>"Align the builder's architecture with the user's natural cognitive sequence — not with the system's technical structure."</Callout>
             <P>This became the governing principle. Every design decision that followed was evaluated against it.</P>
             <ScreenCapture
-              src="/case-study/new-build-test-live.png"
-              caption="The Build → Test → Live lifecycle became a first-class mental model surfaced throughout the product — making the path from idea to deployed app explicit for the first time"
-              label="Kissflow App Builder — Product lifecycle framework"
+              src="/case-study/lifecycle-pipeline.png"
+              caption="Three environments, two deploy gates, one feedback loop — Development (build), Testing (prove it works), Production (live for end users) with explicit promotion gates between each stage"
+              label="Kissflow App Builder — application lifecycle"
             />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, margin: "28px 0" }}>
               {[
@@ -721,6 +726,11 @@ export default function KissflowCaseStudy() {
                 </div>
               ))}
             </div>
+            <ScreenCapture
+              src="/case-study/page-creation-concept.jpg"
+              caption="Concept evaluation — six pillars anchored to a Page Creation core hub: Tab Approach, Visual Interface, MVC Framework, Pre-built Templates, Customization Options, and Intuitive Workflow guided the architecture decisions"
+              label="Kissflow App Builder — page creation concept framework"
+            />
           </Section>
 
           {/* 07 — Design Decisions */}
@@ -792,6 +802,16 @@ export default function KissflowCaseStudy() {
                 caption="The new persistent left strip — Quick Create, Data Bucket (forms, boards, processes), Interface Bucket (pages, navigation, components), Logic Bucket (integrations), and App Roles — all accessible from any screen"
                 label="Kissflow App Builder — left strip IA"
               />
+              <ScreenCapture
+                src="/case-study/ux-ia-sitemap.png"
+                caption="The full app map — left navigation (+ Create, Data, Interface, Logic, Roles) and home screen share the same 9 item types, so there are two doors into every action, never a dead end"
+                label="Kissflow App Builder — IA sitemap"
+              />
+              <ScreenCapture
+                src="/case-study/ux-creation-pattern.png"
+                caption="One creation pattern, three item types — Blank / Import CSV / Templates all converge into the same shared structure: Form + Workflow (boards & processes only) + Views + Report"
+                label="Kissflow App Builder — unified creation pattern"
+              />
             </div>
 
             {/* Decision 03 */}
@@ -812,6 +832,11 @@ export default function KissflowCaseStudy() {
               </table>
               <p style={{ fontSize: 15, color: "#555", marginBottom: 12, lineHeight: 1.7 }}>Every component: base state (visible by default) + advanced state (one click away). Same interface. Different depth. No separate products. Design tokens for brand: change the primary color once — it propagates everywhere.</p>
               <TradeOff>Calibrating what's "base" vs "advanced" is ongoing, not a one-time decision. Some features were initially miscalibrated and corrected through post-launch behavioral data.</TradeOff>
+              <ScreenCapture
+                src="/case-study/diagram-challenge-outcome.png"
+                caption="Challenge → approach → outcome: simplicity + flexibility addressed through intuitive builder experience, advanced customization, and a modular design system — enabling progressive disclosure; design consistency addressed through shared tokens and weekly design-system reviews"
+                label="Kissflow App Builder — design challenge matrix"
+              />
               <p style={{ fontSize: 15, color: "#555", lineHeight: 1.7 }}><strong>Result:</strong> Advanced feature adoption went from 20% → 55%.</p>
             </div>
           </Section>
@@ -820,21 +845,79 @@ export default function KissflowCaseStudy() {
           <Section num="08 — Solution">
             <H2>The new App Builder — five modules, one coherent experience</H2>
             <P>Every principle from the framework — tabs, intent-based IA, progressive disclosure — working together as one guided, end-to-end experience.</P>
+            {/* Entry point */}
             <ScreenCapture
               src="/case-study/new-home.png"
               caption="New App Builder home — 'Getting started' tutorial cards replace the blank canvas; Quick Create row puts every artefact type one click away from any screen"
-              label="Kissflow App Builder — new home screen"
+              label="Kissflow App Builder — home screen"
             />
+
+            {/* Creating an app */}
+            <h3 style={{ fontSize: 17, fontWeight: 500, color: "#1a1a1a", margin: "32px 0 8px" }}>Creating an application</h3>
+            <P>The creation flow drops users into a clean modal with a single field — no overwhelming setup wizard, no five-step onboarding. Name it, create it, start building.</P>
+            <ScreenCapture
+              src="/case-study/new-create-app.png"
+              caption="'Create an application' modal — minimal entry: application name + optional description. The complexity comes later; the start is frictionless"
+              label="Kissflow App Builder — app creation"
+            />
+
+            {/* Building a page */}
+            <h3 style={{ fontSize: 17, fontWeight: 500, color: "#1a1a1a", margin: "32px 0 8px" }}>Building pages visually</h3>
+            <P>The page builder puts a component palette on the left, an editable canvas in the centre, and a Settings / Style / Events panel on the right. Builders drag in a component, click a field, and configure it — without ever leaving the canvas.</P>
+            <ScreenCapture
+              src="/case-study/new-page-builder.png"
+              caption="Page builder — General / Container / Button / Icon / Image / Tab / Rich Text components on the left; live canvas with 'Save & preview' in the toolbar; field properties on the right"
+              label="Kissflow App Builder — page builder"
+            />
+
+            {/* Form builder + tab model in action */}
+            <h3 style={{ fontSize: 17, fontWeight: 500, color: "#1a1a1a", margin: "32px 0 8px" }}>Working across multiple artefacts simultaneously</h3>
+            <P>The tab model means a builder can have their home page, Employee Master form, Leave Request, and Sample Board all open at once — each preserving its exact state. Unsaved-change indicators (orange dots) make it clear which tabs still need saving without forcing a decision.</P>
             <SolutionMockup />
             <ScreenCapture
+              src="/case-study/new-tabs-unsaved.png"
+              caption="Five tabs open simultaneously — Home page, Location Master, Leave request, Employee Master (unsaved ●), Sample Board — each preserving canvas position and configuration on switch"
+              label="Kissflow App Builder — multi-tab working model"
+            />
+            <ScreenCapture
               src="/case-study/new-form-builder.png"
-              caption="Redesigned form builder — tab bar at top keeps all open artefacts in context; field palette on left, canvas centre, field properties panel on right"
+              caption="Form builder detail — All fields palette with AI-suggested fields, drag-and-drop canvas, and contextual field properties (Settings / Visibility / Styles / Events) always visible"
               label="Kissflow App Builder — form builder"
             />
-            <ScreenPair
-              left={{ src: "/case-study/new-nav-editor.png", caption: "Visual navigation tree editor — role-specific menus built in a drag-and-drop tree, no code required" }}
-              right={{ src: "/case-study/new-integrations.png", caption: "Integration picker — 15+ native connectors (Email, HTTP, Kissflow Process, Gmail, Quickbooks, Slack) wired up in a few clicks" }}
+
+            {/* Data section */}
+            <h3 style={{ fontSize: 17, fontWeight: 500, color: "#1a1a1a", margin: "32px 0 8px" }}>Managing data at scale</h3>
+            <P>The Data bucket surfaces all dataforms across an enterprise app in one scrollable panel — Employee Master, Location Master, BU Master, Role Master, Leave Form, and 15+ more — each directly accessible without navigating away from the current build context.</P>
+            <ScreenCapture
+              src="/case-study/new-data-section.png"
+              caption="Data section expanded — all dataforms for an enterprise HR app listed in one panel; no page navigation required to switch between data schemas"
+              label="Kissflow App Builder — data section"
             />
+
+            {/* Quick Create */}
+            <h3 style={{ fontSize: 17, fontWeight: 500, color: "#1a1a1a", margin: "32px 0 8px" }}>Unified creation from any context</h3>
+            <P>The Quick Create button is visible from every screen in the builder. One click reveals all ten artefact types — Dataform, Board, Process, Variable, Page, Navigation, Component, Integration, Role — so builders never have to navigate to a creation screen first.</P>
+            <ScreenCapture
+              src="/case-study/new-quick-create.png"
+              caption="Quick Create dropdown — accessible from any screen in the builder; same 9 item types as the home screen, consistent creation entry from wherever the builder is working"
+              label="Kissflow App Builder — Quick Create"
+            />
+
+            {/* Navigation and integrations */}
+            <ScreenPair
+              left={{ src: "/case-study/new-nav-editor.png", caption: "Visual navigation tree — role-specific menus defined in a drag-and-drop tree without code; visibility rules control which roles see which paths" }}
+              right={{ src: "/case-study/new-integrations.png", caption: "Integration picker — 15+ native connectors (Kissflow Process, Dataset, Gmail, Microsoft Outlook, Quickbooks, Slack) wired up in a few clicks" }}
+            />
+
+            {/* Live runtime — the goal */}
+            <h3 style={{ fontSize: 17, fontWeight: 500, color: "#1a1a1a", margin: "32px 0 8px" }}>The end goal — a live app</h3>
+            <P>Everything in the builder exists to produce this: a deployed, role-aware application that business teams can use without engineering help. The runtime view is the first thing end users see — and for a builder, reaching it is the measure of success.</P>
+            <ScreenCapture
+              src="/case-study/new-live-runtime.png"
+              caption="App in live runtime — 'Employee Management' deployed app with app-level navigation and the 'Edit app' button for the builder; this is what success looks like for the person who built it"
+              label="Kissflow App Builder — live runtime"
+            />
+
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
               {[
                 ["Drag-and-drop pages", "Build pages visually. Components are simple by default. Advanced configuration is one click away."],
