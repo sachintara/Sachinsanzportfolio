@@ -50,18 +50,18 @@ function PremiumHeroBg() {
         p.life *= 0.975;
         p.alpha = p.life * 0.4;
         if (p.life < 0.03 || p.r > p.max) { ripples.splice(i, 1); continue; }
-        for (let k = 0; k < 2; k++) {
-          const rr = p.r - k * 22 * dpr;
+        for (let k = 0; k < 3; k++) {
+          const rr = p.r - k * 18 * dpr;
           if (rr <= 0) continue;
           ctx.beginPath();
           ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(90,140,255,${p.alpha * (1 - k * 0.4)})`;
-          ctx.lineWidth   = (2.2 - k * 0.6) * dpr;
+          ctx.strokeStyle = `rgba(255,255,255,${p.alpha * (1 - k * 0.32)})`;
+          ctx.lineWidth   = (1.6 - k * 0.4) * dpr;
           ctx.stroke();
         }
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, `rgba(120,165,255,${p.alpha * 0.25})`);
-        g.addColorStop(1, "rgba(120,165,255,0)");
+        g.addColorStop(0, `rgba(255,255,255,${p.alpha * 0.18})`);
+        g.addColorStop(1, "rgba(255,255,255,0)");
         ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
