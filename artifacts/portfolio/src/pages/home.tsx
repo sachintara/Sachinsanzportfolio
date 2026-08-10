@@ -82,15 +82,8 @@ export default function Home() {
                 Hi, I'm Sachin.
               </h1>
 
-              <p className="text-lg leading-relaxed mb-2 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                I design end-to-end products that balance user needs with business goals.
-              </p>
-              <p className="text-lg leading-relaxed mb-7 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                6+ years turning complex problems into experiences people trust — from first insight to final ship.
-              </p>
-
-              <p className="text-sm mb-10 max-w-xl" style={{ color: "hsl(var(--foreground-xfaint))", letterSpacing: "0.01em" }}>
-                Product design · Design systems · Rapid prototyping · Design-to-dev
+              <p className="text-lg leading-relaxed mb-10 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
+                A product designer with 6+ years designing end-to-end experiences. These days I work closely with AI — it's part of how I design, prototype, and build. I recently challenged myself to take a finance app from just an idea to a working mobile prototype, designing and building it end-to-end with AI tools. I like working this way. It lets me move from thinking to something real, fast.
               </p>
 
               <div className="flex flex-wrap gap-4">
