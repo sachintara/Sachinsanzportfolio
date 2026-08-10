@@ -25,11 +25,6 @@ function SectionLabel({ text }: { text: string }) {
   );
 }
 
-function IntroParagraph({ children }: { children: string }) {
-  const colors = useColors();
-  return <Text style={[s.introParagraph, { color: colors.mutedForeground }]}>{children}</Text>;
-}
-
 // ─── Section A: 5 problem insight cards ──────────────────────────────────────
 
 function InsightCard({ index, text }: { index: number; text: string }) {
@@ -49,11 +44,7 @@ function InsightCard({ index, text }: { index: number; text: string }) {
 export function KissflowInsights({ insights }: { insights: string[] }) {
   return (
     <View style={s.section}>
-      <SectionLabel text="Key Insights — 5 Patterns" />
-      <IntroParagraph>
-        Six weeks of discovery — interviews, shadow sessions, 320 tagged observations in Dovetail
-        — surfaced five structural patterns behind the 95% abandonment rate.
-      </IntroParagraph>
+      <SectionLabel text="Key Insights" />
       {insights.map((text, i) => (
         <InsightCard key={i} index={i} text={text} />
       ))}
@@ -107,10 +98,6 @@ export function KissflowDecisions({
   return (
     <View style={s.section}>
       <SectionLabel text="Design Decisions" />
-      <IntroParagraph>
-        Three structural decisions — not cosmetic ones — rebuilt the product from the ground up.
-        Each targets a root cause, not a symptom.
-      </IntroParagraph>
       {principles.map((p, i) => (
         <DecisionCard
           key={i}
@@ -190,13 +177,6 @@ const s = StyleSheet.create({
     letterSpacing: 2,
     marginBottom: 10,
   },
-  introParagraph: {
-    fontSize: 14,
-    fontFamily: 'Inter_400Regular',
-    lineHeight: 22,
-    marginBottom: 16,
-  },
-
   // Insight cards
   insightCard: {
     borderRadius: 14,
