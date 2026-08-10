@@ -76,58 +76,22 @@ export default function Home() {
               </div>
 
               <h1
-                className="text-6xl lg:text-[76px] font-semibold leading-[1.05] tracking-tight mb-5"
+                className="text-6xl lg:text-[76px] font-semibold leading-[1.05] tracking-tight mb-6"
                 style={{ color: "hsl(var(--foreground))" }}
               >
                 Hi, I'm Sachin.
               </h1>
 
-              <p
-                className="text-2xl lg:text-3xl mb-7 font-medium"
-                style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "hsl(var(--primary))" }}
-              >
-                "I design products that earn trust — and drive the business forward."
+              <p className="text-lg leading-relaxed mb-2 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
+                I design end-to-end products that balance user needs with business goals.
+              </p>
+              <p className="text-lg leading-relaxed mb-7 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
+                6+ years turning complex problems into experiences people trust — from first insight to final ship.
               </p>
 
-              <p className="text-lg leading-relaxed mb-3 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                Lead Product Designer with 6+ years shaping digital products from first insight to shipped experience. I work at the intersection of user needs, systems thinking, and business goals — designing not just screens, but the logic, structure, and decisions behind them.
+              <p className="text-sm mb-10 max-w-xl" style={{ color: "hsl(var(--foreground-xfaint))", letterSpacing: "0.01em" }}>
+                Product design · Design systems · Rapid prototyping · Design-to-dev
               </p>
-
-              <p className="text-base leading-relaxed mb-8 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                I specialize in end-to-end product design — research, systems, interaction, and rapid prototyping — bridging design and engineering through low-code / no-code builds.
-              </p>
-
-              {/* Experience highlights — four-tile strip */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-                {[
-                  { stat: "6+ Years",        line: "in Product Design — from 0→1 to scaled products" },
-                  { stat: "Multidisciplinary", line: "Research, UX, UI, systems & prototyping in one role" },
-                  { stat: "Design Systems",   line: "Scalable, consistent foundations across products" },
-                  { stat: "Design ↔ Dev",     line: "Low-code / no-code fluency that ships ideas faster" },
-                ].map(({ stat, line }) => (
-                  <div
-                    key={stat}
-                    className="flex flex-col gap-1.5 p-4 rounded-2xl"
-                    style={{
-                      background: "hsl(var(--primary) / 0.05)",
-                      border: "1px solid hsl(var(--primary) / 0.12)",
-                    }}
-                  >
-                    <span className="text-sm font-semibold leading-tight" style={{ color: "hsl(var(--foreground))" }}>{stat}</span>
-                    <span className="text-xs leading-snug" style={{ color: "hsl(var(--foreground-subtle))" }}>{line}</span>
-                  </div>
-                ))}
-              </div>
-
-              <blockquote
-                className="pl-5 mb-10 text-sm font-medium leading-relaxed max-w-md"
-                style={{
-                  borderLeft: "3px solid hsl(var(--primary) / 0.4)",
-                  color: "hsl(var(--foreground-subtle))",
-                }}
-              >
-                "Great design isn't about making things look good. It's about making the right decisions — for the user and the business — and making them look effortless."
-              </blockquote>
 
               <div className="flex flex-wrap gap-4">
                 <Link href="/work" data-testid="hero-cta-work">
