@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Platform,
   ScrollView,
@@ -7,6 +7,12 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+  Easing,
+} from 'react-native-reanimated';
 import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -162,6 +168,21 @@ export default function ProjectDetailScreen() {
 
   const project = projects.find((p) => p.slug === slug);
 
+  // Hero entrance animation — scale + fade on mount
+  const heroOpacity = useSharedValue(0);
+  const heroScale = useSharedValue(0.96);
+
+  useEffect(() => {
+    const cfg = { duration: 320, easing: Easing.out(Easing.cubic) };
+    heroOpacity.value = withTiming(1, cfg);
+    heroScale.value = withTiming(1, cfg);
+  }, []);
+
+  const heroAnimStyle = useAnimatedStyle(() => ({
+    opacity: heroOpacity.value,
+    transform: [{ scale: heroScale.value }],
+  }));
+
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
   const bottomPad = Platform.OS === 'web' ? 34 : insets.bottom;
 
@@ -208,8 +229,8 @@ export default function ProjectDetailScreen() {
           { paddingTop: topPad + 72, paddingBottom: bottomPad + 40 },
         ]}
       >
-        {/* Hero thumbnail */}
-        <View style={[styles.heroThumb, { backgroundColor: project.gradient }]}>
+        {/* Hero thumbnail — animates in on mount */}
+        <Animated.View style={[styles.heroThumb, { backgroundColor: project.gradient }, heroAnimStyle]}>
           {/* Hero image — shown when available */}
           {getProjectImage(project.heroImage) ? (
             <Image
@@ -237,7 +258,7 @@ export default function ProjectDetailScreen() {
           <View style={styles.heroInfo}>
             <Text style={styles.heroImpact}>{project.impact}</Text>
           </View>
-        </View>
+        </Animated.View>
 
         {/* Title & meta */}
         <View style={styles.titleBlock}>
