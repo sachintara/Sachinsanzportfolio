@@ -88,14 +88,15 @@ function PremiumHeroBg() {
   ];
 
   return (
-    <div aria-hidden="true" style={{ position:"absolute", inset:0, overflow:"hidden", zIndex:0, background:"#dfe8fb" }}>
+    <div aria-hidden="true" style={{ position:"absolute", inset:0, overflow:"hidden", zIndex:0,
+      background:"linear-gradient(145deg, #2230a8 0%, #2d3dba 35%, #3848cc 65%, #1d2898 100%)" }}>
       {blobs.map((s, i) => (
-        <div key={i} style={{ position:"absolute", borderRadius:"50%", filter:"blur(70px)", opacity:0.75, mixBlendMode:"screen", willChange:"transform", ...s }} />
+        <div key={i} style={{ position:"absolute", borderRadius:"50%", filter:"blur(70px)", opacity:0.82, mixBlendMode:"screen", willChange:"transform", ...s }} />
       ))}
 
-      {/* Light wash for readability */}
+      {/* Subtle top darkening so nav stays readable */}
       <div style={{ position:"absolute", inset:0, pointerEvents:"none",
-        background:"linear-gradient(180deg, rgba(244,247,255,0.35), rgba(244,247,255,0.15) 40%, rgba(232,238,253,0.4))" }} />
+        background:"linear-gradient(180deg, rgba(20,30,100,0.18) 0%, transparent 30%, rgba(20,28,100,0.12) 100%)" }} />
 
       {/* Grain */}
       <div style={{ position:"absolute", inset:0, opacity:0.05, pointerEvents:"none",
@@ -171,11 +172,11 @@ export default function Home() {
               className="p-10 lg:p-14"
               style={{
                 borderRadius: "28px",
-                background: "rgba(255,255,255,0.55)",
-                backdropFilter: "blur(22px) saturate(1.1)",
-                WebkitBackdropFilter: "blur(22px) saturate(1.1)",
-                border: "1px solid rgba(255,255,255,0.7)",
-                boxShadow: "0 30px 80px -30px rgba(30,50,120,0.35), inset 0 1px 0 rgba(255,255,255,0.6)",
+                background: "rgba(255,255,255,0.88)",
+                backdropFilter: "blur(24px) saturate(1.15)",
+                WebkitBackdropFilter: "blur(24px) saturate(1.15)",
+                border: "1px solid rgba(255,255,255,0.75)",
+                boxShadow: "0 32px 80px -24px rgba(20,40,140,0.45), inset 0 1px 0 rgba(255,255,255,0.7)",
               }}
             >
               <div
