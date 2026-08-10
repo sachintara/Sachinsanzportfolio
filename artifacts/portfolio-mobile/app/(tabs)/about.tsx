@@ -18,62 +18,10 @@ import {
   SACHIN_LINKEDIN,
   SACHIN_DRIBBBLE,
   SACHIN_TWITTER,
+  disciplines,
+  principles,
+  experience,
 } from '@workspace/content';
-
-const disciplines = [
-  'User Research',
-  'Cross-functional Collaboration',
-  'Human-centered Design',
-  'Interaction Design',
-  'Responsive Design',
-  'Design Systems',
-  'Prototyping',
-  'No-code / Low-code',
-  'Mobile App Design',
-  'Enterprise UX',
-];
-
-const principles = [
-  {
-    title: 'Human-centered above all',
-    desc: 'Every decision starts with the user. Not the stakeholder, not the metric — the person trying to get something done.',
-  },
-  {
-    title: 'Reduce cognitive load',
-    desc: "Every element on screen demands a fraction of the user's attention. Make sure it's earning its place.",
-  },
-  {
-    title: 'Intuition is earned, not assumed',
-    desc: "Something only feels obvious after you've done the research. Intuitive design is the result of understanding, not guessing.",
-  },
-];
-
-const experience = [
-  {
-    role: 'Product Designer',
-    company: 'AI Banking (Aya Project)',
-    year: '2024',
-    desc: 'Designed an AI companion experience for Islamic banking in the UAE — from brief to working prototype, with Sharia-compliance woven into every interaction.',
-  },
-  {
-    role: 'Product Designer',
-    company: 'Kissflow',
-    year: '2022 — 2024',
-    desc: 'Led product design across the App Builder revamp and HRM suite. Shipped to 10,000+ enterprise users across 500+ organizations globally.',
-  },
-  {
-    role: 'Product Designer',
-    company: 'Integrations & Communities',
-    year: '2019 — 2022',
-    desc: 'Designed intuitive integration flows and community-facing products, focused on reducing friction for non-technical users.',
-  },
-  {
-    role: 'UX Designer',
-    company: 'Mobile & No-Code Products',
-    year: '2016 — 2019',
-    desc: 'Built early career experience on mobile-first, no-code/low-code platforms — developing a deep appreciation for user-centric constraint.',
-  },
-];
 
 export default function AboutScreen() {
   const colors = useColors();
