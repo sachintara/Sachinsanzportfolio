@@ -72,7 +72,7 @@ export default function Home() {
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
                 style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
               >
-                Senior Product Designer · 6+ Years
+                Lead Product Designer · 6+ Years
               </div>
 
               <h1
@@ -90,7 +90,7 @@ export default function Home() {
               </p>
 
               <p className="text-lg leading-relaxed mb-3 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                Senior Product Designer with 6+ years shaping digital products from first insight to shipped experience. I work at the intersection of user needs, systems thinking, and business goals — designing not just screens, but the logic, structure, and decisions behind them.
+                Lead Product Designer with 6+ years shaping digital products from first insight to shipped experience. I work at the intersection of user needs, systems thinking, and business goals — designing not just screens, but the logic, structure, and decisions behind them.
               </p>
 
               <p className="text-base leading-relaxed mb-8 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
