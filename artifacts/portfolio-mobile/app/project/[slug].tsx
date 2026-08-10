@@ -1,17 +1,22 @@
 import React, { useEffect } from 'react';
 import {
   Platform,
-  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
+  useWindowDimensions,
 } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
+  useAnimatedRef,
+  useScrollViewOffset,
+  useAnimatedReaction,
   withTiming,
+  withDelay,
   Easing,
+  SharedValue,
 } from 'react-native-reanimated';
 import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
@@ -26,6 +31,68 @@ import {
   KissflowOutcomes,
   KissflowLearnings,
 } from '@/components/KissflowCaseStudy';
+
+// ------------------------------------------------------------------
+// Animation constants
+// ------------------------------------------------------------------
+const ANIM_CFG = { duration: 320, easing: Easing.out(Easing.cubic) };
+const HERO_DURATION = 320;
+const TITLE_DELAY = HERO_DURATION + 50; // staggered just after hero completes
+
+// ------------------------------------------------------------------
+// ScrollRevealView — fades + slides up when it enters the viewport
+// ------------------------------------------------------------------
+function ScrollRevealView({
+  children,
+  scrollY,
+  delay = 0,
+  threshold = 60,
+  style,
+}: {
+  children: React.ReactNode;
+  scrollY: SharedValue<number>;
+  delay?: number;
+  threshold?: number;
+  style?: object;
+}) {
+  const { height: screenHeight } = useWindowDimensions();
+  const opacity = useSharedValue(0);
+  const translateY = useSharedValue(18);
+  const triggered = useSharedValue(false);
+  const layoutY = useSharedValue(-1);
+
+  useAnimatedReaction(
+    () => scrollY.value,
+    (currentScroll) => {
+      'worklet';
+      if (!triggered.value && layoutY.value >= 0) {
+        const visibleBottom = currentScroll + screenHeight - threshold;
+        if (layoutY.value < visibleBottom) {
+          triggered.value = true;
+          opacity.value = withDelay(delay, withTiming(1, ANIM_CFG));
+          translateY.value = withDelay(delay, withTiming(0, ANIM_CFG));
+        }
+      }
+    },
+  );
+
+  const animStyle = useAnimatedStyle(() => ({
+    opacity: opacity.value,
+    transform: [{ translateY: translateY.value }],
+  }));
+
+  return (
+    <Animated.View
+      style={[animStyle, style]}
+      onLayout={(e) => {
+        // layout.y is relative to the scroll content container — exactly what we need
+        layoutY.value = e.nativeEvent.layout.y;
+      }}
+    >
+      {children}
+    </Animated.View>
+  );
+}
 
 // ------------------------------------------------------------------
 // Section components
@@ -174,19 +241,35 @@ export default function ProjectDetailScreen() {
 
   const project = projects.find((p) => p.slug === slug);
 
+  // Scroll tracking for reveal animations
+  const scrollRef = useAnimatedRef<Animated.ScrollView>();
+  const scrollY = useScrollViewOffset(scrollRef);
+
   // Hero entrance animation — scale + fade on mount
   const heroOpacity = useSharedValue(0);
   const heroScale = useSharedValue(0.96);
 
+  // Title block — fades + slides up shortly after hero completes
+  const titleOpacity = useSharedValue(0);
+  const titleTranslateY = useSharedValue(18);
+
   useEffect(() => {
-    const cfg = { duration: 320, easing: Easing.out(Easing.cubic) };
-    heroOpacity.value = withTiming(1, cfg);
-    heroScale.value = withTiming(1, cfg);
+    // Hero
+    heroOpacity.value = withTiming(1, ANIM_CFG);
+    heroScale.value = withTiming(1, ANIM_CFG);
+    // Title block — staggered 50ms after hero
+    titleOpacity.value = withDelay(TITLE_DELAY, withTiming(1, ANIM_CFG));
+    titleTranslateY.value = withDelay(TITLE_DELAY, withTiming(0, ANIM_CFG));
   }, []);
 
   const heroAnimStyle = useAnimatedStyle(() => ({
     opacity: heroOpacity.value,
     transform: [{ scale: heroScale.value }],
+  }));
+
+  const titleAnimStyle = useAnimatedStyle(() => ({
+    opacity: titleOpacity.value,
+    transform: [{ translateY: titleTranslateY.value }],
   }));
 
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
@@ -230,12 +313,14 @@ export default function ProjectDetailScreen() {
         </Text>
       </View>
 
-      <ScrollView
+      <Animated.ScrollView
+        ref={scrollRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.content,
           { paddingTop: topPad + 72, paddingBottom: bottomPad + 40 },
         ]}
+        scrollEventThrottle={16}
       >
         {/* Hero thumbnail — animates in on mount */}
         <Animated.View style={[styles.heroThumb, { backgroundColor: project.gradient }, heroAnimStyle]}>
@@ -268,8 +353,8 @@ export default function ProjectDetailScreen() {
           </View>
         </Animated.View>
 
-        {/* Title & meta */}
-        <View style={styles.titleBlock}>
+        {/* Title & meta — staggered entrance after hero */}
+        <Animated.View style={[styles.titleBlock, titleAnimStyle]}>
           <Text style={[styles.projectTitle, { color: colors.foreground }]}>
             {project.title}
           </Text>
@@ -296,104 +381,122 @@ export default function ProjectDetailScreen() {
               </Text>
             </View>
           </View>
-        </View>
+        </Animated.View>
 
         {/* Background */}
-        <View style={styles.section}>
-          <SectionLabel text="Background" />
-          <BodyText text={project.narrative.background} />
-        </View>
+        <ScrollRevealView scrollY={scrollY}>
+          <View style={styles.section}>
+            <SectionLabel text="Background" />
+            <BodyText text={project.narrative.background} />
+          </View>
+        </ScrollRevealView>
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
         {/* Problem */}
-        <View style={styles.section}>
-          <SectionLabel text="The Problem" />
-          <BodyText text={project.narrative.problem} />
-        </View>
+        <ScrollRevealView scrollY={scrollY}>
+          <View style={styles.section}>
+            <SectionLabel text="The Problem" />
+            <BodyText text={project.narrative.problem} />
+          </View>
+        </ScrollRevealView>
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
         {/* Research */}
-        <View style={styles.section}>
-          <SectionLabel text="Research" />
-          <BodyText text={project.narrative.research} />
-        </View>
+        <ScrollRevealView scrollY={scrollY}>
+          <View style={styles.section}>
+            <SectionLabel text="Research" />
+            <BodyText text={project.narrative.research} />
+          </View>
+        </ScrollRevealView>
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
-        {/* Key Insights — rich cards for Kissflow, bullet list otherwise */}
-        {isKissflow ? (
-          <KissflowInsights insights={project.narrative.insights} />
-        ) : (
-          <View style={styles.section}>
-            <SectionLabel text="Key Insights" />
-            {project.narrative.insights.map((insight, i) => (
-              <InsightItem key={i} text={insight} />
-            ))}
-          </View>
-        )}
+        {/* Key Insights */}
+        <ScrollRevealView scrollY={scrollY}>
+          {isKissflow ? (
+            <KissflowInsights insights={project.narrative.insights} />
+          ) : (
+            <View style={styles.section}>
+              <SectionLabel text="Key Insights" />
+              {project.narrative.insights.map((insight, i) => (
+                <InsightItem key={i} text={insight} />
+              ))}
+            </View>
+          )}
+        </ScrollRevealView>
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
-        {/* Design Principles — before/after decision cards for Kissflow, plain cards otherwise */}
-        {isKissflow ? (
-          <KissflowDecisions principles={project.narrative.principles} />
-        ) : (
-          <View style={styles.section}>
-            <SectionLabel text="Design Principles" />
-            {project.narrative.principles.map((p, i) => (
-              <PrincipleCard key={i} title={p.title} desc={p.desc} />
-            ))}
-          </View>
-        )}
+        {/* Design Principles */}
+        <ScrollRevealView scrollY={scrollY}>
+          {isKissflow ? (
+            <KissflowDecisions principles={project.narrative.principles} />
+          ) : (
+            <View style={styles.section}>
+              <SectionLabel text="Design Principles" />
+              {project.narrative.principles.map((p, i) => (
+                <PrincipleCard key={i} title={p.title} desc={p.desc} />
+              ))}
+            </View>
+          )}
+        </ScrollRevealView>
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
         {/* Iterations */}
-        <View style={styles.section}>
-          <SectionLabel text="Iterations" />
-          <BodyText text={project.narrative.iterations} />
-        </View>
+        <ScrollRevealView scrollY={scrollY}>
+          <View style={styles.section}>
+            <SectionLabel text="Iterations" />
+            <BodyText text={project.narrative.iterations} />
+          </View>
+        </ScrollRevealView>
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
         {/* Tradeoffs */}
-        <View style={styles.section}>
-          <SectionLabel text="Tradeoffs" />
-          <BodyText text={project.narrative.tradeoffs} />
-        </View>
+        <ScrollRevealView scrollY={scrollY}>
+          <View style={styles.section}>
+            <SectionLabel text="Tradeoffs" />
+            <BodyText text={project.narrative.tradeoffs} />
+          </View>
+        </ScrollRevealView>
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
-        {/* Business Impact — metric tiles for Kissflow, stat cards otherwise */}
-        {isKissflow ? (
-          <KissflowOutcomes businessImpact={project.narrative.businessImpact} />
-        ) : (
-          <View style={styles.section}>
-            <SectionLabel text="Business Impact" />
-            <View style={styles.impactRow}>
-              {project.narrative.businessImpact.map((impact, i) => (
-                <ImpactStat key={i} metric={impact.metric} label={impact.label} />
+        {/* Business Impact */}
+        <ScrollRevealView scrollY={scrollY}>
+          {isKissflow ? (
+            <KissflowOutcomes businessImpact={project.narrative.businessImpact} />
+          ) : (
+            <View style={styles.section}>
+              <SectionLabel text="Business Impact" />
+              <View style={styles.impactRow}>
+                {project.narrative.businessImpact.map((impact, i) => (
+                  <ImpactStat key={i} metric={impact.metric} label={impact.label} />
+                ))}
+              </View>
+            </View>
+          )}
+        </ScrollRevealView>
+
+        <View style={[styles.divider, { backgroundColor: colors.border }]} />
+
+        {/* Learnings */}
+        <ScrollRevealView scrollY={scrollY}>
+          {isKissflow ? (
+            <KissflowLearnings learnings={project.narrative.learnings} />
+          ) : (
+            <View style={styles.section}>
+              <SectionLabel text="Learnings" />
+              {project.narrative.learnings.map((l, i) => (
+                <InsightItem key={i} text={l} />
               ))}
             </View>
-          </View>
-        )}
-
-        <View style={[styles.divider, { backgroundColor: colors.border }]} />
-
-        {/* Learnings — numbered rows for Kissflow, bullet list otherwise */}
-        {isKissflow ? (
-          <KissflowLearnings learnings={project.narrative.learnings} />
-        ) : (
-          <View style={styles.section}>
-            <SectionLabel text="Learnings" />
-            {project.narrative.learnings.map((l, i) => (
-              <InsightItem key={i} text={l} />
-            ))}
-          </View>
-        )}
-      </ScrollView>
+          )}
+        </ScrollRevealView>
+      </Animated.ScrollView>
     </View>
   );
 }
