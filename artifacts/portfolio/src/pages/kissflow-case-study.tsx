@@ -451,7 +451,7 @@ function ScreenPair({ left, right }: { left: { src: string; caption: string }; r
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function KissflowCaseStudy() {
-  const heroImage = "/images/kissflow-hero.jpg";
+  const heroImage = "/case-study/kissflow-hero-bg.png";
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
 
@@ -865,9 +865,9 @@ export default function KissflowCaseStudy() {
             <h3 style={{ fontSize: 17, fontWeight: 500, color: "#1a1a1a", margin: "32px 0 8px" }}>Building pages visually</h3>
             <P>The page builder puts a component palette on the left, an editable canvas in the centre, and a Settings / Style / Events panel on the right. Builders drag in a component, click a field, and configure it — without ever leaving the canvas.</P>
             <ScreenCapture
-              src="/case-study/new-page-builder.png"
-              caption="Page builder — General / Container / Button / Icon / Image / Tab / Rich Text components on the left; live canvas with 'Save & preview' in the toolbar; field properties on the right"
-              label="Kissflow App Builder — page builder"
+              src="/case-study/new-page-builder.jpg"
+              caption="Redesigned page builder — Components panel on the left, live canvas with real data (Candidate pipeline dashboard), and Body container properties on the right; multi-tab bar with unsaved indicators at top"
+              label="Kissflow App Builder — page builder (redesigned)"
             />
 
             {/* Form builder + tab model in action */}
