@@ -14,29 +14,6 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 
-// ─── Static before/after annotations per design decision ─────────────────────
-
-const DECISION_ANNOTATIONS: Array<{ before: string; after: string }> = [
-  {
-    before:
-      'Linear navigation — every module switch destroyed canvas state. Up to 11 context breaks per 2-hour session, each costing ~30 s of re-orientation.',
-    after:
-      'Persistent tabs preserve scroll position, selection, and in-progress work. Navigation failure rate: ~60% → under 10%.',
-  },
-  {
-    before:
-      'Navigation organised around system architecture, not user intent. Users opened support tickets for features that already existed.',
-    after:
-      'Intent-based IA: five modules in the natural build sequence (Data → Pages → Workflows → Preview → Deploy). Features findable without support.',
-  },
-  {
-    before:
-      'Flat UI that served neither expert nor novice — no progressive depth, no way to start simple and access power when ready.',
-    after:
-      'Three-tier component architecture with design tokens. Change primary colour once — it propagates everywhere across the app.',
-  },
-];
-
 // ─── Shared primitives ───────────────────────────────────────────────────────
 
 function SectionLabel({ text }: { text: string }) {
@@ -125,7 +102,7 @@ function DecisionCard({
 export function KissflowDecisions({
   principles,
 }: {
-  principles: Array<{ title: string; desc: string }>;
+  principles: Array<{ title: string; desc: string; before?: string; after?: string }>;
 }) {
   return (
     <View style={s.section}>
@@ -139,8 +116,8 @@ export function KissflowDecisions({
           key={i}
           title={p.title}
           desc={p.desc}
-          before={DECISION_ANNOTATIONS[i]?.before ?? ''}
-          after={DECISION_ANNOTATIONS[i]?.after ?? ''}
+          before={p.before ?? ''}
+          after={p.after ?? ''}
         />
       ))}
     </View>

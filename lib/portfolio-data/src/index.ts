@@ -19,7 +19,7 @@ export interface Project {
     problem: string;
     research: string;
     insights: string[];
-    principles: Array<{ title: string; desc: string }>;
+    principles: Array<{ title: string; desc: string; before?: string; after?: string }>;
     iterations: string;
     tradeoffs: string;
     businessImpact: Array<{ metric: string; label: string }>;
@@ -118,14 +118,26 @@ export const projects: Project[] = [
         {
           title: "Tab-based working model — solving context collapse",
           desc: "Each module as a persistent tab. Switch between Pages, Data, and Workflows freely — your canvas stays exactly where you left it. Scroll position, selection, in-progress work all preserved. The mental model already exists: a developer with multiple VS Code files open, an analyst with a spreadsheet and a doc side-by-side. We translated that natural parallel working pattern into the builder. Navigation failure rate dropped from ~60% to under 10%.",
+          before:
+            "Linear navigation — every module switch destroyed canvas state. Up to 11 context breaks per 2-hour session, each costing ~30 s of re-orientation.",
+          after:
+            "Persistent tabs preserve scroll position, selection, and in-progress work. Navigation failure rate: ~60% → under 10%.",
         },
         {
           title: "Intent-based IA — navigation that matches how users think",
           desc: "Five modules built around the natural building sequence: Data → Pages → Workflows → Preview → Deploy. Plus a persistent left navigation strip — component library, data schema, key settings — always visible across every module. The old navigation was organised around the system's technical architecture. The new one is organised around what you're trying to do. Users could now find features without support tickets.",
+          before:
+            "Navigation organised around system architecture, not user intent. Users opened support tickets for features that already existed.",
+          after:
+            "Intent-based IA: five modules in the natural build sequence (Data → Pages → Workflows → Preview → Deploy). Features findable without support.",
         },
         {
           title: "Modular design system with progressive disclosure",
           desc: "Simple by default. Powerful on demand. Same interface — different depth. A 3-tier component architecture: Foundation (core UI across the entire builder), Module (specialised interfaces per context), and Template (pre-built starting points for citizen developers). Every component has a base state visible upfront and an advanced state one click away. Design tokens for brand: change the primary color once and it propagates everywhere.",
+          before:
+            "Flat UI that served neither expert nor novice — no progressive depth, no way to start simple and access power when ready.",
+          after:
+            "Three-tier component architecture with design tokens. Change primary colour once — it propagates everywhere across the app.",
         },
       ],
       iterations:
