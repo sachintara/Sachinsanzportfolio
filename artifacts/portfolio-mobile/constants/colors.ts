@@ -23,6 +23,11 @@ const colors = {
     destructiveForeground: '#ffffff',
     border: '#c8c8e6',
     input: '#c8c8e6',
+    // Semantic before/after colours
+    errorBackground: '#fef2f2',
+    errorForeground: '#991b1b',
+    successBackground: '#f0fdf4',
+    successForeground: '#15803d',
   },
   dark: {
     text: '#e8e8f0',
@@ -43,6 +48,11 @@ const colors = {
     destructiveForeground: '#ffffff',
     border: '#2a2a4a',
     input: '#2a2a4a',
+    // Semantic before/after colours
+    errorBackground: '#2d1010',
+    errorForeground: '#f87171',
+    successBackground: '#0d2818',
+    successForeground: '#4ade80',
   },
   radius: 20,
 };

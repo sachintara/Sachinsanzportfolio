@@ -85,15 +85,15 @@ function DecisionCard({
       <Text style={[s.decisionDesc, { color: colors.mutedForeground }]}>{desc}</Text>
 
       {/* Before */}
-      <View style={[s.beforeAfterBox, s.beforeBox]}>
-        <Text style={s.beforeAfterLabel}>BEFORE</Text>
-        <Text style={s.beforeText}>{before}</Text>
+      <View style={[s.beforeAfterBox, { backgroundColor: colors.errorBackground }]}>
+        <Text style={[s.beforeAfterLabel, { color: colors.errorForeground }]}>BEFORE</Text>
+        <Text style={[s.beforeAfterText, { color: colors.errorForeground }]}>{before}</Text>
       </View>
 
       {/* After */}
-      <View style={[s.beforeAfterBox, s.afterBox]}>
-        <Text style={s.beforeAfterLabel}>AFTER</Text>
-        <Text style={s.afterText}>{after}</Text>
+      <View style={[s.beforeAfterBox, { backgroundColor: colors.successBackground }]}>
+        <Text style={[s.beforeAfterLabel, { color: colors.successForeground }]}>AFTER</Text>
+        <Text style={[s.beforeAfterText, { color: colors.successForeground }]}>{after}</Text>
       </View>
     </View>
   );
@@ -263,29 +263,16 @@ const s = StyleSheet.create({
     padding: 12,
     gap: 4,
   },
-  beforeBox: {
-    backgroundColor: '#fef2f2',
-  },
-  afterBox: {
-    backgroundColor: '#f0fdf4',
-  },
   beforeAfterLabel: {
     fontSize: 9,
     fontFamily: 'Inter_700Bold',
     letterSpacing: 1.5,
     marginBottom: 2,
   },
-  beforeText: {
+  beforeAfterText: {
     fontSize: 12,
     fontFamily: 'Inter_400Regular',
     lineHeight: 18,
-    color: '#991b1b',
-  },
-  afterText: {
-    fontSize: 12,
-    fontFamily: 'Inter_400Regular',
-    lineHeight: 18,
-    color: '#15803d',
   },
 
   // Metrics grid — 2 columns
