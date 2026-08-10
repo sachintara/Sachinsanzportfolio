@@ -53,7 +53,7 @@ export function CustomCursor() {
     <>
       {/* Small dot */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-primary rounded-full pointer-events-none z-[100] mix-blend-difference"
+        className="fixed top-0 left-0 w-2 h-2 bg-primary rounded-full pointer-events-none z-[300] mix-blend-difference"
         animate={{
           x: position.x - 4,
           y: position.y - 4,
@@ -64,7 +64,7 @@ export function CustomCursor() {
       />
       {/* Large circle */}
       <motion.div
-        className="fixed top-0 left-0 w-10 h-10 border border-primary rounded-full pointer-events-none z-[100] flex items-center justify-center mix-blend-difference"
+        className="fixed top-0 left-0 w-10 h-10 border border-primary rounded-full pointer-events-none z-[300] flex items-center justify-center mix-blend-difference"
         animate={{
           x: position.x - 20,
           y: position.y - 20,
