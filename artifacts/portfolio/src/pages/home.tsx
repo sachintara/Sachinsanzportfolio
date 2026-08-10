@@ -10,8 +10,10 @@ function PremiumHeroBg() {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
   React.useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const canvasEl = canvasRef.current;
+    if (!canvasEl) return;
+    // Capture as a non-null const so TypeScript can narrow it inside nested callbacks.
+    const canvas: HTMLCanvasElement = canvasEl;
     const ctx = canvas.getContext("2d")!;
 
     let W = 0, H = 0, dpr = 1;

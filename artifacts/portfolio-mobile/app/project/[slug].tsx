@@ -5,18 +5,14 @@ import {
   Text,
   TouchableOpacity,
   View,
-  useWindowDimensions,
 } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   useAnimatedRef,
   useScrollViewOffset,
-  useAnimatedReaction,
   withTiming,
   withDelay,
-  Easing,
-  SharedValue,
 } from 'react-native-reanimated';
 import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
@@ -31,6 +27,7 @@ import {
   KissflowOutcomes,
   KissflowLearnings,
 } from '@/components/KissflowCaseStudy';
+import { ScrollRevealView, SCROLL_REVEAL_CFG, REVEAL_TRANSLATE_Y } from '@/components/ScrollRevealView';
 
 // ------------------------------------------------------------------
 // Animation constants
@@ -38,68 +35,9 @@ import {
 // Duration kept at 320ms — feels deliberate without being slow.
 // translateY is 12px (down from 18) to reduce per-frame GPU pixel movement,
 // which benefits lower-end Android devices.
-const ANIM_CFG = { duration: 320, easing: Easing.out(Easing.cubic) };
+const ANIM_CFG = SCROLL_REVEAL_CFG;
 const HERO_DURATION = 320;
 const TITLE_DELAY = HERO_DURATION + 50; // staggered just after hero completes
-const REVEAL_TRANSLATE_Y = 12; // px — smaller distance → less GPU work on low-end Android
-
-// ------------------------------------------------------------------
-// ScrollRevealView — fades + slides up when it enters the viewport
-// ------------------------------------------------------------------
-function ScrollRevealView({
-  children,
-  scrollY,
-  delay = 0,
-  threshold = 60,
-  style,
-}: {
-  children: React.ReactNode;
-  scrollY: SharedValue<number>;
-  delay?: number;
-  threshold?: number;
-  style?: object;
-}) {
-  const { height: screenHeight } = useWindowDimensions();
-  const opacity = useSharedValue(0);
-  const translateY = useSharedValue(REVEAL_TRANSLATE_Y);
-  const triggered = useSharedValue(false);
-  const layoutY = useSharedValue(-1);
-
-  useAnimatedReaction(
-    () => scrollY.value,
-    (currentScroll) => {
-      'worklet';
-      if (!triggered.value && layoutY.value >= 0) {
-        const visibleBottom = currentScroll + screenHeight - threshold;
-        if (layoutY.value < visibleBottom) {
-          triggered.value = true;
-          opacity.value = withDelay(delay, withTiming(1, ANIM_CFG));
-          translateY.value = withDelay(delay, withTiming(0, ANIM_CFG));
-        }
-      }
-    },
-  );
-
-  const animStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-    transform: [{ translateY: translateY.value }],
-  }));
-
-  return (
-    <Animated.View
-      style={[animStyle, style]}
-      // Promotes this layer to a GPU texture during the animation on Android,
-      // preventing per-frame CPU rasterization on lower-end devices.
-      renderToHardwareTextureAndroid
-      onLayout={(e) => {
-        // layout.y is relative to the scroll content container — exactly what we need
-        layoutY.value = e.nativeEvent.layout.y;
-      }}
-    >
-      {children}
-    </Animated.View>
-  );
-}
 
 // ------------------------------------------------------------------
 // Section components
