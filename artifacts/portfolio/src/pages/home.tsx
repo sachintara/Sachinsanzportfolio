@@ -72,7 +72,7 @@ export default function Home() {
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
                 style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
               >
-                Product Designer · 8 Years
+                Senior Product Designer · 6+ Years
               </div>
 
               <h1
@@ -86,14 +86,38 @@ export default function Home() {
                 className="text-2xl lg:text-3xl mb-7 font-medium"
                 style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "hsl(var(--primary))" }}
               >
-                "I design products that see the world through users' eyes."
+                "I design products that earn trust — and drive the business forward."
               </p>
 
-              <p className="text-lg leading-relaxed mb-8 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                Designer with 8 years of experience in the design industry.
-                Experienced in designing intuitive integrations, communities, and mobile apps.
-                No-code/low-code development for user-centric solutions.
+              <p className="text-lg leading-relaxed mb-3 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
+                Senior Product Designer with 6+ years shaping digital products from first insight to shipped experience. I work at the intersection of user needs, systems thinking, and business goals — designing not just screens, but the logic, structure, and decisions behind them.
               </p>
+
+              <p className="text-base leading-relaxed mb-8 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
+                I specialize in end-to-end product design — research, systems, interaction, and rapid prototyping — bridging design and engineering through low-code / no-code builds.
+              </p>
+
+              {/* Experience highlights — four-tile strip */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+                {[
+                  { stat: "6+ Years",        line: "in Product Design — from 0→1 to scaled products" },
+                  { stat: "Multidisciplinary", line: "Research, UX, UI, systems & prototyping in one role" },
+                  { stat: "Design Systems",   line: "Scalable, consistent foundations across products" },
+                  { stat: "Design ↔ Dev",     line: "Low-code / no-code fluency that ships ideas faster" },
+                ].map(({ stat, line }) => (
+                  <div
+                    key={stat}
+                    className="flex flex-col gap-1.5 p-4 rounded-2xl"
+                    style={{
+                      background: "hsl(var(--primary) / 0.05)",
+                      border: "1px solid hsl(var(--primary) / 0.12)",
+                    }}
+                  >
+                    <span className="text-sm font-semibold leading-tight" style={{ color: "hsl(var(--foreground))" }}>{stat}</span>
+                    <span className="text-xs leading-snug" style={{ color: "hsl(var(--foreground-subtle))" }}>{line}</span>
+                  </div>
+                ))}
+              </div>
 
               <blockquote
                 className="pl-5 mb-10 text-sm font-medium leading-relaxed max-w-md"
@@ -102,7 +126,7 @@ export default function Home() {
                   color: "hsl(var(--foreground-subtle))",
                 }}
               >
-                "Great design isn't about making things look good. It's about making things work for the people who use them."
+                "Great design isn't about making things look good. It's about making the right decisions — for the user and the business — and making them look effortless."
               </blockquote>
 
               <div className="flex flex-wrap gap-4">
