@@ -59,8 +59,8 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const { isDark, toggleTheme } = useTheme();
 
-  // "light" mode = over a dark background (top of page, not yet scrolled)
-  const light = !isScrolled;
+  // Always use standard foreground — glass background is always present now
+  const light = false;
 
   React.useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 40);
@@ -93,12 +93,12 @@ export function Navbar() {
         className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-16 lg:px-24 py-5"
         style={{
           background: isScrolled
-            ? "hsl(var(--background) / 0.82)"
-            : "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 100%)",
-          backdropFilter: isScrolled ? "blur(20px)" : "none",
-          WebkitBackdropFilter: isScrolled ? "blur(20px)" : "none",
-          borderBottom: isScrolled ? "1px solid hsl(var(--border) / 0.4)" : "none",
-          transition: "background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease",
+            ? "hsl(var(--background) / 0.88)"
+            : "hsl(var(--background) / 0.65)",
+          backdropFilter: "blur(20px) saturate(1.4)",
+          WebkitBackdropFilter: "blur(20px) saturate(1.4)",
+          borderBottom: "1px solid hsl(var(--border) / 0.35)",
+          transition: "background 0.35s ease",
         }}
         initial={{ y: -72, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
