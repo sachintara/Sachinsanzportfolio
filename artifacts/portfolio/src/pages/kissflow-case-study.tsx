@@ -451,7 +451,7 @@ function ScreenPair({ left, right }: { left: { src: string; caption: string }; r
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function KissflowCaseStudy() {
-  const heroImage = "/case-study/kissflow-hero-bg.png";
+  const heroImage = "/case-study/new-page-builder.jpg";
   const { scrollYProgress } = useScroll();
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
 
