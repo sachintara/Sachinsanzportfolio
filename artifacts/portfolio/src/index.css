@@ -193,6 +193,11 @@
   box-shadow: var(--glass-shadow);
 }
 
+/* Blob drift — light hero field */
+@keyframes heroBlobDrift1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(6vw,4vw) scale(1.1)} }
+@keyframes heroBlobDrift2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-5vw,6vw) scale(1.08)} }
+@keyframes heroBlobDrift3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(4vw,-5vw) scale(1.12)} }
+
 @keyframes heroDrift1 {
   0%   { transform: translate(0px, 0px)   scale(1);    }
   25%  { transform: translate(-3%, 5%)    scale(1.04); }

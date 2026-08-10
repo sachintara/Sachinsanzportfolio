@@ -7,76 +7,100 @@ import { SACHIN_LINKEDIN, SACHIN_TWITTER } from "@workspace/content";
 
 // ─── Premium hero background ──────────────────────────────────────────────────
 function PremiumHeroBg() {
-  const [mouse, setMouse] = React.useState({ x: 0, y: 0 });
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
   React.useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      setMouse({
-        x: (e.clientX / window.innerWidth  - 0.5) * 14,
-        y: (e.clientY / window.innerHeight - 0.5) * 14,
-      });
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d")!;
+
+    let W = 0, H = 0, dpr = 1;
+    const ripples: { x: number; y: number; r: number; max: number; alpha: number; life: number }[] = [];
+    let lastSpawn = 0;
+    let px: number | null = null, py: number | null = null;
+    let animId: number;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.width  = window.innerWidth  * dpr;
+      H = canvas.height = window.innerHeight * dpr;
+      canvas.style.width  = window.innerWidth  + "px";
+      canvas.style.height = window.innerHeight + "px";
+    }
+
+    function addRipple(x: number, y: number, strength: number) {
+      ripples.push({ x: x * dpr, y: y * dpr, r: 0, max: (180 + strength * 120) * dpr, alpha: 0.5, life: 1 });
+    }
+
+    function onPointerMove(e: PointerEvent) {
+      const now = performance.now();
+      const speed = px !== null ? Math.hypot(e.clientX - px, e.clientY - py!) : 0;
+      px = e.clientX; py = e.clientY;
+      if (now - lastSpawn > 60) { addRipple(e.clientX, e.clientY, Math.min(speed / 40, 1.4)); lastSpawn = now; }
+    }
+    function onPointerDown(e: PointerEvent) { addRipple(e.clientX, e.clientY, 1.8); }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const p = ripples[i];
+        p.r    += 3.2 * dpr;
+        p.life *= 0.975;
+        p.alpha = p.life * 0.4;
+        if (p.life < 0.03 || p.r > p.max) { ripples.splice(i, 1); continue; }
+        for (let k = 0; k < 2; k++) {
+          const rr = p.r - k * 22 * dpr;
+          if (rr <= 0) continue;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(90,140,255,${p.alpha * (1 - k * 0.4)})`;
+          ctx.lineWidth   = (2.2 - k * 0.6) * dpr;
+          ctx.stroke();
+        }
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, `rgba(120,165,255,${p.alpha * 0.25})`);
+        g.addColorStop(1, "rgba(120,165,255,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      animId = requestAnimationFrame(draw);
+    }
+
+    resize(); draw();
+    window.addEventListener("resize",       resize,        { passive: true });
+    window.addEventListener("pointermove",  onPointerMove, { passive: true });
+    window.addEventListener("pointerdown",  onPointerDown);
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize",      resize);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
     };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
-  const parallax = (scale: number): React.CSSProperties => ({
-    transform: `translate(${mouse.x * scale}px, ${mouse.y * scale}px)`,
-    transition: "transform 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-    width: "100%", height: "100%",
-  });
+  const blobs: React.CSSProperties[] = [
+    { width:"60vw", height:"60vw", left:"-10vw",  top:"-15vw",   background:"radial-gradient(circle at 30% 30%, #7ea9ff, transparent 70%)", animation:"heroBlobDrift1 22s ease-in-out infinite" },
+    { width:"55vw", height:"55vw", right:"-12vw", top:"-8vw",    background:"radial-gradient(circle at 60% 40%, #4d7cf0, transparent 70%)", animation:"heroBlobDrift2 26s ease-in-out infinite" },
+    { width:"65vw", height:"65vw", left:"5vw",    bottom:"-25vw",background:"radial-gradient(circle at 40% 60%, #9ec2ff, transparent 70%)", animation:"heroBlobDrift3 30s ease-in-out infinite" },
+    { width:"45vw", height:"45vw", right:"0",     bottom:"-15vw",background:"radial-gradient(circle at 50% 50%, #6a63e8, transparent 70%)", animation:"heroBlobDrift1 28s ease-in-out infinite reverse" },
+  ];
 
   return (
-    <div
-      aria-hidden="true"
-      style={{
-        position: "absolute", inset: 0, overflow: "hidden", zIndex: 0,
-        background: "linear-gradient(145deg, #1b1f72 0%, #23278a 30%, #2c30a2 60%, #191b60 100%)",
-      }}
-    >
-      {/* Wave 1 — large upper-right atmospheric sweep */}
-      <div style={{ position: "absolute", top: "-25%", right: "-20%", width: "82%", height: "86%", animation: "heroDrift1 55s ease-in-out infinite alternate" }}>
-        <div style={{
-          ...parallax(0.55),
-          background: "radial-gradient(ellipse at 55% 45%, rgba(155,165,255,0.55) 0%, rgba(100,120,255,0.22) 45%, transparent 72%)",
-          filter: "blur(62px)", borderRadius: "50%",
-        }} />
-      </div>
+    <div aria-hidden="true" style={{ position:"absolute", inset:0, overflow:"hidden", zIndex:0, background:"#dfe8fb" }}>
+      {blobs.map((s, i) => (
+        <div key={i} style={{ position:"absolute", borderRadius:"50%", filter:"blur(70px)", opacity:0.75, mixBlendMode:"screen", willChange:"transform", ...s }} />
+      ))}
 
-      {/* Wave 2 — diagonal white-lavender streak */}
-      <div style={{ position: "absolute", top: "0%", right: "-12%", width: "64%", height: "62%", animation: "heroDrift2 68s ease-in-out infinite alternate" }}>
-        <div style={{
-          ...parallax(0.9),
-          background: "radial-gradient(ellipse at 65% 35%, rgba(228,234,255,0.50) 0%, rgba(200,212,255,0.18) 42%, transparent 68%)",
-          filter: "blur(46px)", borderRadius: "42% 58% 52% 48% / 48% 42% 58% 52%",
-        }} />
-      </div>
+      {/* Light wash for readability */}
+      <div style={{ position:"absolute", inset:0, pointerEvents:"none",
+        background:"linear-gradient(180deg, rgba(244,247,255,0.35), rgba(244,247,255,0.15) 40%, rgba(232,238,253,0.4))" }} />
 
-      {/* Wave 3 — tight corner bloom */}
-      <div style={{ position: "absolute", top: "-15%", right: "-15%", width: "50%", height: "50%", animation: "heroDrift3 40s ease-in-out infinite alternate" }}>
-        <div style={{
-          ...parallax(1.3),
-          background: "radial-gradient(circle at 60% 40%, rgba(255,255,255,0.24) 0%, rgba(220,228,255,0.08) 50%, transparent 72%)",
-          filter: "blur(32px)", borderRadius: "50%",
-        }} />
-      </div>
+      {/* Grain */}
+      <div style={{ position:"absolute", inset:0, opacity:0.05, pointerEvents:"none",
+        backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
 
-      {/* Wave 4 — lower-left ambient depth */}
-      <div style={{ position: "absolute", bottom: "-5%", left: "-20%", width: "52%", height: "56%", animation: "heroDrift1 80s ease-in-out infinite alternate-reverse" }}>
-        <div style={{
-          ...parallax(0.35),
-          background: "radial-gradient(circle at 40% 60%, rgba(90,120,255,0.22) 0%, transparent 68%)",
-          filter: "blur(58px)", borderRadius: "50%",
-        }} />
-      </div>
-
-      {/* Grain texture */}
-      <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.028, pointerEvents: "none" }}>
-        <filter id="heroGrain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#heroGrain)" />
-      </svg>
+      {/* Ripple canvas */}
+      <canvas ref={canvasRef} style={{ position:"absolute", inset:0, pointerEvents:"none", zIndex:3 }} />
     </div>
   );
 }
@@ -145,11 +169,11 @@ export default function Home() {
               className="p-10 lg:p-14"
               style={{
                 borderRadius: "28px",
-                background: "rgba(255,255,255,0.92)",
-                backdropFilter: "blur(28px)",
-                WebkitBackdropFilter: "blur(28px)",
-                border: "1px solid rgba(255,255,255,0.6)",
-                boxShadow: "0 8px 48px rgba(20,25,100,0.22), 0 1px 0 rgba(255,255,255,0.5) inset",
+                background: "rgba(255,255,255,0.55)",
+                backdropFilter: "blur(22px) saturate(1.1)",
+                WebkitBackdropFilter: "blur(22px) saturate(1.1)",
+                border: "1px solid rgba(255,255,255,0.7)",
+                boxShadow: "0 30px 80px -30px rgba(30,50,120,0.35), inset 0 1px 0 rgba(255,255,255,0.6)",
               }}
             >
               <div
