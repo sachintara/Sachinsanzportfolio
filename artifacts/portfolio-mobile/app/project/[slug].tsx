@@ -20,6 +20,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { projects } from '@/data/projects';
 import { getProjectImage } from '@/utils/projectImages';
+import {
+  KissflowInsights,
+  KissflowDecisions,
+  KissflowOutcomes,
+  KissflowLearnings,
+} from '@/components/KissflowCaseStudy';
 
 // ------------------------------------------------------------------
 // Section components
@@ -186,6 +192,8 @@ export default function ProjectDetailScreen() {
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
   const bottomPad = Platform.OS === 'web' ? 34 : insets.bottom;
 
+  const isKissflow = project?.slug === 'kissflow-app-builder';
+
   if (!project) {
     return (
       <View style={[styles.notFound, { backgroundColor: colors.background }]}>
@@ -314,23 +322,31 @@ export default function ProjectDetailScreen() {
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
-        {/* Key Insights */}
-        <View style={styles.section}>
-          <SectionLabel text="Key Insights" />
-          {project.narrative.insights.map((insight, i) => (
-            <InsightItem key={i} text={insight} />
-          ))}
-        </View>
+        {/* Key Insights — rich cards for Kissflow, bullet list otherwise */}
+        {isKissflow ? (
+          <KissflowInsights insights={project.narrative.insights} />
+        ) : (
+          <View style={styles.section}>
+            <SectionLabel text="Key Insights" />
+            {project.narrative.insights.map((insight, i) => (
+              <InsightItem key={i} text={insight} />
+            ))}
+          </View>
+        )}
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
-        {/* Design Principles */}
-        <View style={styles.section}>
-          <SectionLabel text="Design Principles" />
-          {project.narrative.principles.map((p, i) => (
-            <PrincipleCard key={i} title={p.title} desc={p.desc} />
-          ))}
-        </View>
+        {/* Design Principles — before/after decision cards for Kissflow, plain cards otherwise */}
+        {isKissflow ? (
+          <KissflowDecisions principles={project.narrative.principles} />
+        ) : (
+          <View style={styles.section}>
+            <SectionLabel text="Design Principles" />
+            {project.narrative.principles.map((p, i) => (
+              <PrincipleCard key={i} title={p.title} desc={p.desc} />
+            ))}
+          </View>
+        )}
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
@@ -350,25 +366,33 @@ export default function ProjectDetailScreen() {
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
-        {/* Business Impact */}
-        <View style={styles.section}>
-          <SectionLabel text="Business Impact" />
-          <View style={styles.impactRow}>
-            {project.narrative.businessImpact.map((impact, i) => (
-              <ImpactStat key={i} metric={impact.metric} label={impact.label} />
-            ))}
+        {/* Business Impact — metric tiles for Kissflow, stat cards otherwise */}
+        {isKissflow ? (
+          <KissflowOutcomes businessImpact={project.narrative.businessImpact} />
+        ) : (
+          <View style={styles.section}>
+            <SectionLabel text="Business Impact" />
+            <View style={styles.impactRow}>
+              {project.narrative.businessImpact.map((impact, i) => (
+                <ImpactStat key={i} metric={impact.metric} label={impact.label} />
+              ))}
+            </View>
           </View>
-        </View>
+        )}
 
         <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
-        {/* Learnings */}
-        <View style={styles.section}>
-          <SectionLabel text="Learnings" />
-          {project.narrative.learnings.map((l, i) => (
-            <InsightItem key={i} text={l} />
-          ))}
-        </View>
+        {/* Learnings — numbered rows for Kissflow, bullet list otherwise */}
+        {isKissflow ? (
+          <KissflowLearnings learnings={project.narrative.learnings} />
+        ) : (
+          <View style={styles.section}>
+            <SectionLabel text="Learnings" />
+            {project.narrative.learnings.map((l, i) => (
+              <InsightItem key={i} text={l} />
+            ))}
+          </View>
+        )}
       </ScrollView>
     </View>
   );
