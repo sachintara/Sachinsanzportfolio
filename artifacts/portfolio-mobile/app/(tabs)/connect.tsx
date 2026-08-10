@@ -14,13 +14,13 @@ import { useColors } from '@/hooks/useColors';
 import { GlassCard } from '@/components/GlassCard';
 import { AnimatedOrb } from '@/components/AnimatedOrb';
 import {
+  SACHIN_DRIBBBLE,
+  SACHIN_DRIBBBLE_PUBLIC,
   SACHIN_EMAIL,
   SACHIN_LINKEDIN,
   SACHIN_TWITTER,
 } from '@workspace/content';
 
-// Dribbble excluded: dribbble.com/sachindesigner exists but is not yet a public designer account.
-// Re-add it once the profile is public: { id: 'dribbble', icon: 'logo-dribbble', label: 'Dribbble', url: SACHIN_DRIBBBLE }
 const socialLinks = [
   {
     id: 'linkedin',
@@ -34,6 +34,11 @@ const socialLinks = [
     label: 'Twitter',
     url: SACHIN_TWITTER,
   },
+  // Dribbble is only shown once the designer account is approved and public.
+  // Flip SACHIN_DRIBBBLE_PUBLIC to true in lib/content/src/contact.ts to re-enable.
+  ...(SACHIN_DRIBBBLE_PUBLIC
+    ? [{ id: 'dribbble', icon: 'logo-dribbble' as const, label: 'Dribbble', url: SACHIN_DRIBBBLE }]
+    : []),
 ];
 
 export default function ConnectScreen() {
