@@ -409,6 +409,45 @@ function IADiagram() {
   );
 }
 
+// ─── Screen capture component ─────────────────────────────────────────────────
+
+function ScreenCapture({ src, caption, label, labelColor }: { src: string; caption: string; label?: string; labelColor?: string }) {
+  return (
+    <div style={{ margin: "28px 0" }}>
+      <div style={{ border: "1px solid #e5e5e5", borderRadius: 12, overflow: "hidden", boxShadow: "0 4px 24px rgba(0,0,0,0.08)" }}>
+        {label && (
+          <div style={{ background: labelColor || "#1e293b", padding: "8px 16px", display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ display: "flex", gap: 5 }}>
+              {["#ff5f57", "#febc2e", "#28c840"].map(c => <div key={c} style={{ width: 10, height: 10, borderRadius: "50%", background: c }} />)}
+            </div>
+            <span style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", fontFamily: "'JetBrains Mono', monospace" }}>{label}</span>
+          </div>
+        )}
+        <img src={src} alt={caption} style={{ width: "100%", display: "block" }} />
+      </div>
+      <p style={{ fontSize: 12, color: "#888", textAlign: "center", margin: "10px 0 0", fontStyle: "italic", lineHeight: 1.5 }}>{caption}</p>
+    </div>
+  );
+}
+
+function ScreenPair({ left, right }: { left: { src: string; caption: string }; right: { src: string; caption: string } }) {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
+      {[left, right].map(({ src, caption }) => (
+        <div key={src}>
+          <div style={{ border: "1px solid #e5e5e5", borderRadius: 10, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+            <div style={{ background: "#1e293b", padding: "7px 12px", display: "flex", gap: 5, alignItems: "center" }}>
+              {["#ff5f57", "#febc2e", "#28c840"].map(c => <div key={c} style={{ width: 8, height: 8, borderRadius: "50%", background: c }} />)}
+            </div>
+            <img src={src} alt={caption} style={{ width: "100%", display: "block" }} />
+          </div>
+          <p style={{ fontSize: 11, color: "#888", textAlign: "center", margin: "8px 0 0", fontStyle: "italic", lineHeight: 1.4 }}>{caption}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function KissflowCaseStudy() {
@@ -526,6 +565,14 @@ export default function KissflowCaseStudy() {
               </div>
             </div>
             <P>Adding more features to a broken architecture would only make things worse. This needed a ground-up rethink.</P>
+
+            <div style={{ margin: "32px 0 8px" }}>
+              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, fontWeight: 600, color: red, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 14 }}>The old experience — what users faced</div>
+            </div>
+            <ScreenPair
+              left={{ src: "/case-study/old-sidebar-nav.png", caption: "Flat left sidebar with no mental model — Roles, Process, Dataset, Pages, Navigation, Analytics, all in one undifferentiated list" }}
+              right={{ src: "/case-study/old-app-creation.png", caption: "App creation offered two bare options with zero guidance on what came next or how to reach a deployed app" }}
+            />
           </Section>
 
           {/* 03 — The Users */}
@@ -656,6 +703,11 @@ export default function KissflowCaseStudy() {
             </div>
             <Callout>"Align the builder's architecture with the user's natural cognitive sequence — not with the system's technical structure."</Callout>
             <P>This became the governing principle. Every design decision that followed was evaluated against it.</P>
+            <ScreenCapture
+              src="/case-study/new-build-test-live.png"
+              caption="The Build → Test → Live lifecycle became a first-class mental model surfaced throughout the product — making the path from idea to deployed app explicit for the first time"
+              label="Kissflow App Builder — Product lifecycle framework"
+            />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, margin: "28px 0" }}>
               {[
                 ["Pillar 01", "Intent-based IA", "5 modules organised around what users are trying to do, not how the system is built."],
@@ -708,6 +760,11 @@ export default function KissflowCaseStudy() {
                 "Customers mentioned the tab model unprompted in interviews as something that set Kissflow apart."
               </div>
               <BeforeAfterTabs />
+              <ScreenCapture
+                src="/case-study/new-tab-overflow.png"
+                caption="Tab overflow dropdown — 'More tabs in Dropdown' indicator collapses excess tabs while keeping recently closed ones accessible; unsaved-changes dot warns before closing"
+                label="Kissflow App Builder — tab navigation detail"
+              />
             </div>
 
             {/* Decision 02 */}
@@ -730,6 +787,11 @@ export default function KissflowCaseStudy() {
               <p style={{ fontSize: 15, color: "#555", marginBottom: 12, lineHeight: 1.7 }}>Plus: A persistent left navigation strip — visible across all modules. Component library, data schema overview, and key settings — always accessible, always there. One coherent environment instead of five disconnected screens.</p>
               <TradeOff>The intent-based structure didn't map to the backend architecture. Routing complexity increased. A navigation test showed the failure rate dropping from ~60% to under 10% — that data made the engineering cost worth it.</TradeOff>
               <BeforeAfterIA />
+              <ScreenCapture
+                src="/case-study/new-ia-buckets.png"
+                caption="The new persistent left strip — Quick Create, Data Bucket (forms, boards, processes), Interface Bucket (pages, navigation, components), Logic Bucket (integrations), and App Roles — all accessible from any screen"
+                label="Kissflow App Builder — left strip IA"
+              />
             </div>
 
             {/* Decision 03 */}
@@ -758,7 +820,21 @@ export default function KissflowCaseStudy() {
           <Section num="08 — Solution">
             <H2>The new App Builder — five modules, one coherent experience</H2>
             <P>Every principle from the framework — tabs, intent-based IA, progressive disclosure — working together as one guided, end-to-end experience.</P>
+            <ScreenCapture
+              src="/case-study/new-home.png"
+              caption="New App Builder home — 'Getting started' tutorial cards replace the blank canvas; Quick Create row puts every artefact type one click away from any screen"
+              label="Kissflow App Builder — new home screen"
+            />
             <SolutionMockup />
+            <ScreenCapture
+              src="/case-study/new-form-builder.png"
+              caption="Redesigned form builder — tab bar at top keeps all open artefacts in context; field palette on left, canvas centre, field properties panel on right"
+              label="Kissflow App Builder — form builder"
+            />
+            <ScreenPair
+              left={{ src: "/case-study/new-nav-editor.png", caption: "Visual navigation tree editor — role-specific menus built in a drag-and-drop tree, no code required" }}
+              right={{ src: "/case-study/new-integrations.png", caption: "Integration picker — 15+ native connectors (Email, HTTP, Kissflow Process, Gmail, Quickbooks, Slack) wired up in a few clicks" }}
+            />
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
               {[
                 ["Drag-and-drop pages", "Build pages visually. Components are simple by default. Advanced configuration is one click away."],
