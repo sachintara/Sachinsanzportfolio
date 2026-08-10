@@ -14,7 +14,31 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { useTheme } from '@/contexts/ThemeContext';
 import { AnimatedOrb } from '@/components/AnimatedOrb';
+import { GlassCard } from '@/components/GlassCard';
 import { SACHIN_EMAIL } from '@workspace/content';
+
+const experienceTiles = [
+  {
+    icon: 'layers' as const,
+    title: 'End-to-End Design',
+    desc: 'From early-stage research and strategy through to production-ready UI.',
+  },
+  {
+    icon: 'cpu' as const,
+    title: 'AI-Augmented Work',
+    desc: 'I design, prototype, and build with AI tools — moving from idea to real, fast.',
+  },
+  {
+    icon: 'briefcase' as const,
+    title: 'Enterprise & Scale',
+    desc: 'Deep experience shipping complex B2B products used by thousands of teams.',
+  },
+  {
+    icon: 'smartphone' as const,
+    title: 'Mobile-First Thinking',
+    desc: 'Built native and hybrid apps across consumer and business contexts.',
+  },
+];
 
 export default function HomeScreen() {
   const colors = useColors();
@@ -23,6 +47,9 @@ export default function HomeScreen() {
   const router = useRouter();
 
   const bottomPad = Platform.OS === 'web' ? 34 : insets.bottom;
+
+  const tileBackground = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.65)';
+  const tileBorder = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(200,200,230,0.6)';
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -58,26 +85,35 @@ export default function HomeScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.scroll,
-          { paddingTop: 24, paddingBottom: bottomPad + 100 },
+          { paddingTop: 32, paddingBottom: bottomPad + 100 },
         ]}
       >
         {/* ── Hero ── */}
         <View style={styles.hero}>
-          {/* Badge */}
+          {/* Eyebrow badge */}
           <View style={[styles.badge, { borderColor: colors.border }]}>
             <Text style={[styles.badgeText, { color: colors.mutedForeground }]}>
-              PRODUCT DESIGNER
+              SENIOR PRODUCT DESIGNER · 6+ YEARS
             </Text>
           </View>
 
-          <Text style={[styles.heroName, { color: colors.foreground }]}>
-            Hi, I'm Sachin.{'\n'}
-            <Text style={{ color: colors.primary }}>I design with purpose.</Text>
+          {/* Philosophy line */}
+          <Text style={[styles.philosophy, { color: colors.foreground }]}>
+            I design products that earn trust — and drive the business forward.
           </Text>
 
+          {/* Two-paragraph intro */}
           <Text style={[styles.heroBio, { color: colors.mutedForeground }]}>
-            8 years of building digital products that feel right to the people
-            who use them — across mobile, enterprise, AI, and beyond.
+            I'm Sachin — a Senior Product Designer with 6+ years turning complex
+            problems into products people actually want to use. My work spans
+            enterprise platforms, mobile apps, and AI-powered tools across two
+            companies.
+          </Text>
+          <Text style={[styles.heroBio, { color: colors.mutedForeground, marginTop: 10 }]}>
+            I specialise in end-to-end design: shaping early strategy, running
+            user research, and shipping polished production interfaces. These
+            days I also work closely with AI — it's part of how I design,
+            prototype, and build.
           </Text>
 
           {/* CTA buttons */}
@@ -125,6 +161,65 @@ export default function HomeScreen() {
             </TouchableOpacity>
           </View>
         </View>
+
+        {/* ── Experience Tiles ── */}
+        <View style={styles.tilesSection}>
+          <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
+            WHAT I BRING
+          </Text>
+          <View style={styles.tilesGrid}>
+            {experienceTiles.map((tile) => (
+              <View
+                key={tile.title}
+                style={[
+                  styles.tile,
+                  {
+                    backgroundColor: tileBackground,
+                    borderColor: tileBorder,
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    styles.tileIconWrap,
+                    {
+                      backgroundColor: isDark
+                        ? 'rgba(136,136,238,0.15)'
+                        : 'rgba(107,107,219,0.10)',
+                    },
+                  ]}
+                >
+                  <Feather name={tile.icon} size={18} color={colors.primary} />
+                </View>
+                <Text style={[styles.tileTitle, { color: colors.foreground }]}>
+                  {tile.title}
+                </Text>
+                <Text style={[styles.tileDesc, { color: colors.mutedForeground }]}>
+                  {tile.desc}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* ── Pull Quote ── */}
+        <GlassCard
+          style={{
+            ...styles.pullQuoteCard,
+            borderColor: isDark ? 'rgba(136,136,238,0.2)' : 'rgba(107,107,219,0.15)',
+          }}
+          intensity={isDark ? 40 : 60}
+        >
+          <Text style={[styles.pullQuoteMark, { color: colors.primary }]}>"</Text>
+          <Text style={[styles.pullQuoteText, { color: colors.foreground }]}>
+            Good design is what happens when you care about the person on the
+            other side of the screen — and hold yourself accountable to the
+            business at the same time.
+          </Text>
+          <Text style={[styles.pullQuoteAttrib, { color: colors.mutedForeground }]}>
+            — Sachin
+          </Text>
+        </GlassCard>
       </ScrollView>
     </View>
   );
@@ -136,10 +231,11 @@ const styles = StyleSheet.create({
   },
   scroll: {
     paddingHorizontal: 20,
+    gap: 36,
     flexGrow: 1,
-    justifyContent: 'center',
   },
 
+  // Hero
   hero: {
     gap: 0,
   },
@@ -149,19 +245,19 @@ const styles = StyleSheet.create({
     borderRadius: 100,
     paddingHorizontal: 14,
     paddingVertical: 6,
-    marginBottom: 24,
+    marginBottom: 22,
   },
   badgeText: {
     fontSize: 9,
     fontFamily: 'Inter_600SemiBold',
-    letterSpacing: 2,
+    letterSpacing: 1.8,
   },
-  heroName: {
-    fontSize: 36,
+  philosophy: {
+    fontSize: 28,
     fontFamily: 'Inter_600SemiBold',
-    letterSpacing: -0.8,
-    lineHeight: 44,
-    marginBottom: 16,
+    letterSpacing: -0.6,
+    lineHeight: 36,
+    marginBottom: 18,
   },
   heroBio: {
     fontSize: 15,
@@ -172,7 +268,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     alignItems: 'center',
-    marginTop: 24,
+    marginTop: 26,
   },
   btnPrimary: {
     flexDirection: 'row',
@@ -193,5 +289,68 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+
+  // Experience tiles
+  tilesSection: {
+    gap: 14,
+  },
+  sectionLabel: {
+    fontSize: 10,
+    fontFamily: 'Inter_600SemiBold',
+    letterSpacing: 2,
+  },
+  tilesGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  tile: {
+    width: '47.5%',
+    borderRadius: 20,
+    borderWidth: 1,
+    padding: 18,
+    gap: 10,
+  },
+  tileIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tileTitle: {
+    fontSize: 14,
+    fontFamily: 'Inter_600SemiBold',
+    lineHeight: 20,
+  },
+  tileDesc: {
+    fontSize: 12,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 18,
+  },
+
+  // Pull quote
+  pullQuoteCard: {
+    padding: 24,
+    gap: 8,
+  },
+  pullQuoteMark: {
+    fontSize: 48,
+    fontFamily: 'Inter_600SemiBold',
+    lineHeight: 44,
+    marginBottom: -4,
+  },
+  pullQuoteText: {
+    fontSize: 16,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 26,
+    fontStyle: 'italic',
+  },
+  pullQuoteAttrib: {
+    fontSize: 12,
+    fontFamily: 'Inter_600SemiBold',
+    letterSpacing: 0.5,
+    marginTop: 4,
   },
 });
