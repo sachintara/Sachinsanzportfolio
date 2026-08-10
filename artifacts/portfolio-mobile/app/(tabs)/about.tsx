@@ -16,7 +16,6 @@ import { GlassCard } from '@/components/GlassCard';
 import { AnimatedOrb } from '@/components/AnimatedOrb';
 import {
   SACHIN_LINKEDIN,
-  SACHIN_DRIBBBLE,
   SACHIN_TWITTER,
   disciplines,
   principles,
@@ -168,17 +167,6 @@ export default function AboutScreen() {
             onPress={() => Linking.openURL(SACHIN_LINKEDIN)}
           >
             <Ionicons name="logo-linkedin" size={20} color={colors.mutedForeground} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            testID="btn-dribbble"
-            activeOpacity={0.6}
-            style={[
-              styles.socialBtn,
-              { backgroundColor: colors.secondary, borderColor: colors.border },
-            ]}
-            onPress={() => Linking.openURL(SACHIN_DRIBBBLE)}
-          >
-            <Ionicons name="logo-dribbble" size={20} color={colors.mutedForeground} />
           </TouchableOpacity>
           <TouchableOpacity
             testID="btn-twitter"

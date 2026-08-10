@@ -1,8 +1,9 @@
 import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Linkedin, Dribbble, Twitter } from "lucide-react";
+import { ArrowRight, Linkedin, Twitter } from "lucide-react";
 import { projects } from "@/data/projects";
+import { SACHIN_LINKEDIN, SACHIN_TWITTER } from "@workspace/content";
 
 // Per-project visual identity: gradient + accent used in the card thumbnail
 const projectVisuals: Record<string, { gradient: string; accent: string }> = {
@@ -392,13 +393,10 @@ export default function Home() {
             </Link>
 
             <div className="flex gap-10" style={{ color: "hsl(var(--surface-dark-subtle))" }}>
-              <a href="#" aria-label="LinkedIn" className="hover:text-white transition-colors">
+              <a href={SACHIN_LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-white transition-colors">
                 <Linkedin size={26} />
               </a>
-              <a href="#" aria-label="Dribbble" className="hover:text-white transition-colors">
-                <Dribbble size={26} />
-              </a>
-              <a href="#" aria-label="Twitter" className="hover:text-white transition-colors">
+              <a href={SACHIN_TWITTER} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="hover:text-white transition-colors">
                 <Twitter size={26} />
               </a>
             </div>

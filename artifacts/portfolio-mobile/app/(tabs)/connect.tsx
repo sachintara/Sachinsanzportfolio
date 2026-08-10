@@ -16,22 +16,17 @@ import { AnimatedOrb } from '@/components/AnimatedOrb';
 import {
   SACHIN_EMAIL,
   SACHIN_LINKEDIN,
-  SACHIN_DRIBBBLE,
   SACHIN_TWITTER,
 } from '@workspace/content';
 
+// Dribbble excluded: dribbble.com/sachindesigner exists but is not yet a public designer account.
+// Re-add it once the profile is public: { id: 'dribbble', icon: 'logo-dribbble', label: 'Dribbble', url: SACHIN_DRIBBBLE }
 const socialLinks = [
   {
     id: 'linkedin',
     icon: 'logo-linkedin' as const,
     label: 'LinkedIn',
     url: SACHIN_LINKEDIN,
-  },
-  {
-    id: 'dribbble',
-    icon: 'logo-dribbble' as const,
-    label: 'Dribbble',
-    url: SACHIN_DRIBBBLE,
   },
   {
     id: 'twitter',

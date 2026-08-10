@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { SACHIN_EMAIL, SACHIN_LINKEDIN, SACHIN_DRIBBBLE, SACHIN_TWITTER } from "@workspace/content";
+import { SACHIN_EMAIL, SACHIN_LINKEDIN, SACHIN_TWITTER } from "@workspace/content";
 
 export function Footer() {
   return (
@@ -31,7 +31,6 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <span className="text-muted-foreground mb-1">Elsewhere</span>
             <a href={SACHIN_LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
-            <a href={SACHIN_DRIBBBLE} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Dribbble</a>
             <a href={SACHIN_TWITTER} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Twitter</a>
           </div>
           <div className="flex flex-col gap-3">
