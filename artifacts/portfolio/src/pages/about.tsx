@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { disciplines, principles, experience } from "@workspace/content";
+import { disciplines, principles, experience, SACHIN_ROLE, ABOUT_BIO_1, ABOUT_BIO_2 } from "@workspace/content";
 
 export default function About() {
   return (
@@ -52,7 +52,7 @@ export default function About() {
               className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
               style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
             >
-              Senior Product Designer · 6+ Years
+              {SACHIN_ROLE}
             </div>
             <h1
               className="text-5xl lg:text-7xl font-semibold leading-[1.05] tracking-tight mb-10"
@@ -67,18 +67,8 @@ export default function About() {
               className="max-w-2xl space-y-5 text-xl leading-relaxed"
               style={{ color: "hsl(var(--foreground-subtle))" }}
             >
-              <p>
-                I'm Sachin — a Senior Product Designer with 6+ years building
-                end-to-end products that balance user needs with business goals.
-                I've worked across integrations, communities, mobile apps, enterprise
-                platforms, and AI products.
-              </p>
-              <p>
-                My approach is rooted in systems thinking — understanding the full
-                problem space before touching a single pixel. I turn complex,
-                ambiguous challenges into experiences people trust, from first
-                insight to final ship.
-              </p>
+              <p>{ABOUT_BIO_1}</p>
+              <p>{ABOUT_BIO_2}</p>
             </div>
           </motion.div>
         </section>

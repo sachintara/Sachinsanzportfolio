@@ -3,8 +3,14 @@
 /** Years of experience shown in eyebrow badges and bios across all screens. */
 export const YEARS_OF_EXPERIENCE = '6+';
 
-/** Eyebrow badge text used on the Home hero card. */
-export const HOME_EYEBROW_BADGE = `LEAD PRODUCT DESIGNER · ${YEARS_OF_EXPERIENCE} YEARS`;
+/**
+ * Role title used in eyebrow badges and bios across all screens.
+ * Update once here to keep all pages in sync.
+ */
+export const SACHIN_ROLE = `Lead Product Designer · ${YEARS_OF_EXPERIENCE} Years`;
+
+/** Eyebrow badge text used on the Home hero card. Derived from SACHIN_ROLE so both screens share one source of truth. */
+export const HOME_EYEBROW_BADGE = SACHIN_ROLE.toUpperCase();
 
 /**
  * Short hero bio shown on the Home screen.
