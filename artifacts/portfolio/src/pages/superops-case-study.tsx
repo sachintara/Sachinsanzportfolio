@@ -3,6 +3,32 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
+// ─── Responsive styles ─────────────────────────────────────────────────────────
+const RESPONSIVE_CSS = `
+  .cs-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cs-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .cs-tribal-grid { display: grid; grid-template-columns: 1fr 1px 1fr; }
+  .cs-ticket-grid { display: grid; grid-template-columns: 1fr 240px; }
+  .cs-builder-outer { display: flex; }
+  .cs-builder-sidebar { width: 152px; background: #f8fafc; border-right: 1px solid #e5e5e5; padding: 11px; flex-shrink: 0; }
+  .cs-canvas-area { flex: 1; padding: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cs-scroll-hint { display: none; }
+
+  @media (max-width: 639px) {
+    .cs-2col { grid-template-columns: 1fr; }
+    .cs-3col { grid-template-columns: 1fr; }
+    .cs-tribal-grid { grid-template-columns: 1fr; }
+    .cs-tribal-divider { display: none !important; }
+    .cs-ticket-grid { grid-template-columns: 1fr; }
+    .cs-ticket-sidebar { border-left: none !important; border-top: 1px solid #e5e5e5; }
+    .cs-builder-outer { flex-direction: column; }
+    .cs-builder-sidebar { width: 100% !important; border-right: none !important; border-bottom: 1px solid #e5e5e5; }
+    .cs-canvas-area { overflow-x: auto; }
+    .cs-scroll-hint { display: block; text-align: center; font-size: 10px; color: #888; padding: 4px 14px 8px; font-style: italic; }
+    .cs-3col-border-right { border-right: none !important; border-bottom: 1px solid #e5e5e5; }
+  }
+`;
+
 // ─── Colour tokens ─────────────────────────────────────────────────────────────
 const blue    = "#0057e6";
 const blueLt  = "#e8f1fd";
@@ -71,7 +97,7 @@ function TribalGapDiagram() {
   return (
     <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "28px 0", fontSize: 13 }}>
       <div style={{ padding: "10px 16px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>The tribal knowledge gap — before Runbooks</div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1px 1fr" }}>
+      <div className="cs-tribal-grid">
         {/* Left */}
         <div style={{ padding: 18 }}>
           <div style={{ fontSize: 10, fontWeight: 600, color: red, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 10 }}>New technician</div>
@@ -81,7 +107,7 @@ function TribalGapDiagram() {
           </div>
           <div style={{ fontSize: 10, color: txtMuted, lineHeight: 1.7 }}>Opens SOP → reads step 1 → switches to tool → does step 1 → returns to doc → loses place → searches → asks senior colleague → interrupts their work → finally resolves</div>
         </div>
-        <div style={{ background: border }} />
+        <div className="cs-tribal-divider" style={{ background: border }} />
         {/* Right */}
         <div style={{ padding: 18 }}>
           <div style={{ fontSize: 10, fontWeight: 600, color: green, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 10 }}>Experienced technician — same ticket</div>
@@ -109,7 +135,7 @@ function TicketWidgetDiagram() {
   return (
     <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "28px 0", fontSize: 12 }}>
       <div style={{ padding: "9px 14px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>Runbook widget embedded in ticket — INSIGHTS panel · New employee onboarding · Stellar Solutions</div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 240px" }}>
+      <div className="cs-ticket-grid">
         {/* Main ticket area */}
         <div style={{ padding: 14, borderRight: `1px solid ${border}` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, flexWrap: "wrap" as const }}>
@@ -129,7 +155,7 @@ function TicketWidgetDiagram() {
           </div>
         </div>
         {/* Sidebar */}
-        <div style={{ padding: 12, background: "#fafafa" }}>
+        <div className="cs-ticket-sidebar" style={{ padding: 12, background: "#fafafa" }}>
           <div style={{ fontSize: 9, fontWeight: 700, color: txtMuted, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 8 }}>TICKET INFO</div>
           <div style={{ fontSize: 10, color: txtSecondary, marginBottom: 10, lineHeight: 1.9 }}>
             <div><span style={{ color: txtMuted }}>Status:</span> <span style={{ color: blue }}>Waiting for app..</span></div>
@@ -183,9 +209,9 @@ function BuilderCanvasDiagram() {
   return (
     <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "24px 0", fontSize: 12 }}>
       <div style={{ padding: "9px 14px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>Runbook builder — Employee Onboarding · Applied to Stellar Solutions</div>
-      <div style={{ display: "flex" }}>
+      <div className="cs-builder-outer">
         {/* Sidebar */}
-        <div style={{ width: 152, background: surfaceAlt, borderRight: `1px solid ${border}`, padding: 11, flexShrink: 0 }}>
+        <div className="cs-builder-sidebar">
           <div style={{ fontSize: 8, fontWeight: 700, color: txtMuted, letterSpacing: "0.08em", textTransform: "uppercase" as const, marginBottom: 9 }}>RUNBOOK STEPS</div>
           <div style={{ display: "flex", flexDirection: "column" as const, gap: 5, fontSize: 10, color: txtSecondary }}>
             {stepTypes.map(([label, active]) => (
@@ -201,7 +227,7 @@ function BuilderCanvasDiagram() {
           </div>
         </div>
         {/* Canvas */}
-        <div style={{ flex: 1, padding: 14, overflowX: "auto" as const }}>
+        <div className="cs-canvas-area">
           {/* Sequential row */}
           <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 500, marginBottom: 8 }}>
             <div style={nodeStyle()}>
@@ -238,6 +264,7 @@ function BuilderCanvasDiagram() {
           </div>
         </div>
       </div>
+      <div className="cs-scroll-hint">← scroll to see full canvas →</div>
       <div style={{ padding: "7px 14px", background: surfaceAlt, borderTop: `1px solid ${border}`, fontSize: 10, color: txtMuted, fontStyle: "italic" }}>Horizontal chain = sequential · "Upon Completion: Unlock" on arrows · Vertical grouping = parallel/independent · Orange = Auto Action (bulk)</div>
     </div>
   );
@@ -249,9 +276,9 @@ function ExecutionModesDiagram() {
   return (
     <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "24px 0", fontSize: 12 }}>
       <div style={{ padding: "9px 14px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>Three widget execution modes — New Employee Onboarding</div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}>
+      <div className="cs-3col" style={{ gap: 0 }}>
         {/* Free Flow */}
-        <div style={{ borderRight: `1px solid ${border}` }}>
+        <div className="cs-3col-border-right" style={{ borderRight: `1px solid ${border}` }}>
           <div style={{ padding: "8px 12px", background: greenBg, borderBottom: `1px solid ${greenBd}`, fontSize: 10, fontWeight: 600, color: green, textTransform: "uppercase" as const, letterSpacing: "0.06em" }}>Free flow list</div>
           <div style={{ padding: "7px 12px", fontSize: 10, color: txtMuted, borderBottom: `1px solid ${border}` }}>All steps active — any order</div>
           <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column" as const, gap: 5 }}>
@@ -264,7 +291,7 @@ function ExecutionModesDiagram() {
           </div>
         </div>
         {/* Sequential */}
-        <div style={{ borderRight: `1px solid ${border}` }}>
+        <div className="cs-3col-border-right" style={{ borderRight: `1px solid ${border}` }}>
           <div style={{ padding: "8px 12px", background: "#eff6ff", borderBottom: "1px solid #93c5fd", fontSize: 10, fontWeight: 600, color: "#1d4ed8", textTransform: "uppercase" as const, letterSpacing: "0.06em" }}>Sequential flow list</div>
           <div style={{ padding: "7px 12px", fontSize: 10, color: txtMuted, borderBottom: `1px solid ${border}` }}>Strict order — only first active</div>
           <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column" as const, gap: 5 }}>
@@ -361,9 +388,9 @@ function WidgetProgressDiagram() {
   return (
     <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "24px 0", fontSize: 12 }}>
       <div style={{ padding: "9px 14px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>Widget execution — New Employee Onboarding · Runbook progress states</div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr" }}>
+      <div className="cs-3col" style={{ gap: 0 }}>
         {cols.map((col, ci) => (
-          <div key={ci} style={{ borderRight: ci < 2 ? `1px solid ${border}` : "none", padding: 12 }}>
+          <div key={ci} className={ci < 2 ? "cs-3col-border-right" : ""} style={{ borderRight: ci < 2 ? `1px solid ${border}` : "none", padding: 12 }}>
             <div style={{ fontSize: 9, fontWeight: 600, color: txtMuted, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 6 }}>{col.title}</div>
             <div style={{ display: "flex", flexDirection: "column" as const, gap: 4 }}>
               {col.steps.map((s, si) => (
@@ -387,6 +414,7 @@ export default function SuperopsCaseStudy() {
 
   return (
     <div style={{ background: "#f5f5f5", fontFamily: "'Inter', -apple-system, sans-serif", WebkitFontSmoothing: "antialiased", minHeight: "100vh" }}>
+      <style dangerouslySetInnerHTML={{ __html: RESPONSIVE_CSS }} />
 
       {/* Back nav */}
       <div style={{ position: "fixed", top: 20, left: 24, zIndex: 100 }}>
@@ -426,7 +454,7 @@ export default function SuperopsCaseStudy() {
       <div style={{ maxWidth: 720, margin: "48px auto", padding: "0 24px" }}>
         <div style={{ background: surface, border: `1px solid ${border}`, borderRadius: 10, padding: "28px 32px", boxShadow: "0 1px 3px rgba(0,30,80,0.04)" }}>
           <div style={{ fontFamily: mono, fontSize: 10, fontWeight: 600, color: blue, letterSpacing: "0.08em", textTransform: "uppercase" as const, marginBottom: 16 }}>Project Context</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px 40px", fontSize: 14, lineHeight: 1.6 }}>
+          <div className="cs-2col" style={{ gap: "12px 40px", fontSize: 14, lineHeight: 1.6 }}>
             {[
               ["Company", "SuperOps — PSA and RMM platform for Managed Service Providers"],
               ["Role", "Lead Product Designer — sole design owner for Runbooks"],
@@ -462,7 +490,7 @@ export default function SuperopsCaseStudy() {
               <div style={{ fontSize: 14, color: txtMuted, maxWidth: 480, margin: "0 auto", lineHeight: 1.6 }}>Average time a new hire spent on tickets an experienced colleague closed in minutes</div>
             </div>
             {/* Contrast */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
+            <div className="cs-2col" style={{ margin: "28px 0" }}>
               <div style={{ padding: 24, borderRadius: 10, border: `1px solid ${border}`, background: surface }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: txtPrimary, marginBottom: 10 }}>The existing solution: SOPs and documentation</div>
                 <p style={{ fontSize: 14, color: txtSecondary, lineHeight: 1.7, marginBottom: 0 }}>Dense procedures requiring reading, interpreting, switching to a tool, performing the action, returning, finding the place, repeating. Every transition between reading and doing was a context switch.</p>
@@ -478,7 +506,7 @@ export default function SuperopsCaseStudy() {
           {/* 02 — Users */}
           <Section num="02 — Users">
             <H2>Three users. Two fundamentally different design challenges.</H2>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, margin: "28px 0" }}>
+            <div className="cs-3col" style={{ margin: "28px 0" }}>
               {[
                 { role: "Manager / Admin", desc: "Builds and maintains runbooks. Needs a builder powerful enough to express complex SOPs with multiple action types and conditional dependencies. Works ahead of time, not under pressure.", model: '"I am designing a procedure."' },
                 { role: "Technician", desc: "Executes runbooks on live tickets. Time pressure is real, cognitive load must be minimal. Needs steps that are clear and immediately actionable.", model: '"I am following a guided process."' },
@@ -561,7 +589,7 @@ export default function SuperopsCaseStudy() {
               <h3 style={{ fontSize: 20, fontWeight: 700, color: txtPrimary, marginBottom: 16, lineHeight: 1.3 }}>Three distinct node types — not one universal step</h3>
               <P>Different steps have fundamentally different interaction requirements. Treating all steps as one type means either overcompleting simple steps or oversimplifying complex ones.</P>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, margin: "0 0 16px" }}>
+            <div className="cs-3col" style={{ margin: "0 0 16px" }}>
               {[
                 { color: "#9ca3af", type: "Checklist Node", title: "Manual verification", desc: "Technician ticks it off after completing the action outside the system. No action buttons. Communicates: 'confirm you've done this.'" },
                 { color: blue, type: "Action Node", title: "Interactive execution", desc: "Technician reviews and optionally modifies before triggering. Supports 9 action types: Assign Task, Run Script (Win/Mac/Linux + runtime variables), Refer to IT Doc, Send a Reply, Request Approval, Update Ticket Field, Side Conversation, Add Internal Note, Add Worklog." },
@@ -615,7 +643,7 @@ export default function SuperopsCaseStudy() {
           <Section num="07 — Outcomes">
             <H2>What changed after launch — directional outcomes at April 2024</H2>
             <div style={{ background: amberBg, border: `1px solid ${amberBd}`, borderRadius: 6, padding: "12px 16px", margin: "20px 0", fontSize: 13, color: amber }}>Formal quantitative measurement was being instrumented at launch. These are directional outcomes observed post-ship, with Mixpanel event tracking designed in from the start.</div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
+            <div className="cs-2col" style={{ margin: "28px 0" }}>
               {[
                 { title: "Resolution Speed", metric: "2–3 hrs → mins", desc: "For recurring ticket types when a configured runbook was available for that ticket category" },
                 { title: "Volume Throughput", metric: "↑ Meaningful", desc: "More tickets per technician per day when runbooks were available" },
@@ -664,7 +692,7 @@ export default function SuperopsCaseStudy() {
           <section style={{ padding: "64px 0" }}>
             <div style={{ fontFamily: mono, fontSize: 11, fontWeight: 600, color: blue, letterSpacing: "0.06em", textTransform: "uppercase" as const, marginBottom: 12 }}>08 — Learnings</div>
             <H2>What this project taught me</H2>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
+            <div className="cs-2col" style={{ margin: "28px 0" }}>
               {[
                 { n: "01", title: "Problem frame is the most important decision", desc: "Getting it wrong — designing a better document viewer — would have produced a polished failure. The investment in correctly framing the problem before committing to design direction is the highest-leverage activity in any design process." },
                 { n: "02", title: "Structure communicates intent better than copy", desc: "Horizontal = ordered, vertical = parallel, dot = unsaved, amber = blocked auto action. These aren't decorative — the visual structure is doing UX work that written instructions cannot scale to match." },
