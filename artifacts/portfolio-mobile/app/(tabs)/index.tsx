@@ -20,7 +20,7 @@ import { AnimatedOrb } from '@/components/AnimatedOrb';
 import { DeepBlueHeroBg } from '@/components/DeepBlueHeroBg';
 import { GlassCard } from '@/components/GlassCard';
 import { ScrollRevealView } from '@/components/ScrollRevealView';
-import { SACHIN_EMAIL } from '@workspace/content';
+import { SACHIN_EMAIL, HOME_EYEBROW_BADGE, HOME_HERO_BIO } from '@workspace/content';
 
 const experienceTiles = [
   {
@@ -103,7 +103,7 @@ export default function HomeScreen() {
             {/* Eyebrow badge */}
             <View style={styles.badge}>
               <Text style={styles.badgeText}>
-                SENIOR PRODUCT DESIGNER · 6+ YEARS
+                {HOME_EYEBROW_BADGE}
               </Text>
             </View>
 
@@ -114,10 +114,7 @@ export default function HomeScreen() {
 
             {/* Intro */}
             <Text style={styles.heroBio}>
-              A product designer with 6+ years designing end-to-end experiences.
-              These days I work closely with AI — it's part of how I design,
-              prototype, and build. I like working this way. It lets me move
-              from thinking to something real, fast.
+              {HOME_HERO_BIO}
             </Text>
 
             {/* CTA buttons */}

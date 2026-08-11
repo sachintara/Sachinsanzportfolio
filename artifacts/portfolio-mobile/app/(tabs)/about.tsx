@@ -20,6 +20,8 @@ import {
   disciplines,
   principles,
   experience,
+  ABOUT_BIO_1,
+  ABOUT_BIO_2,
 } from '@workspace/content';
 
 export default function AboutScreen() {
@@ -81,15 +83,10 @@ export default function AboutScreen() {
           </Text>
 
           <Text style={[styles.heroBio, { color: colors.mutedForeground }]}>
-            I'm Sachin — a Product Designer with 8 years of experience building
-            digital products that feel right to the people who use them. I've
-            worked across integrations, communities, mobile apps, enterprise
-            platforms, and AI products.
+            {ABOUT_BIO_1}
           </Text>
           <Text style={[styles.heroBio, { color: colors.mutedForeground, marginTop: 10 }]}>
-            My approach is rooted in human-centered design — understanding
-            context deeply before touching a single pixel. I believe intuitive
-            design is earned through research, not assumed through aesthetics.
+            {ABOUT_BIO_2}
           </Text>
         </View>
 

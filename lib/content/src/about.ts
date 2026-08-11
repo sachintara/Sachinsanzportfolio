@@ -1,5 +1,32 @@
 /** Single source of truth for Sachin's About page content. */
 
+/** Years of experience shown in eyebrow badges and bios across all screens. */
+export const YEARS_OF_EXPERIENCE = '8+';
+
+/** Eyebrow badge text used on the Home hero card. */
+export const HOME_EYEBROW_BADGE = `SENIOR PRODUCT DESIGNER · ${YEARS_OF_EXPERIENCE} YEARS`;
+
+/**
+ * Short hero bio shown on the Home screen.
+ * References YEARS_OF_EXPERIENCE so both screens always agree.
+ */
+export const HOME_HERO_BIO =
+  `A product designer with ${YEARS_OF_EXPERIENCE} years designing end-to-end experiences. ` +
+  `These days I work closely with AI — it's part of how I design, prototype, and build. ` +
+  `I like working this way. It lets me move from thinking to something real, fast.`;
+
+/** First bio paragraph shown on the About screen. */
+export const ABOUT_BIO_1 =
+  `I'm Sachin — a Product Designer with ${YEARS_OF_EXPERIENCE} years of experience building ` +
+  `digital products that feel right to the people who use them. I've worked across ` +
+  `integrations, communities, mobile apps, enterprise platforms, and AI products.`;
+
+/** Second bio paragraph shown on the About screen. */
+export const ABOUT_BIO_2 =
+  `My approach is rooted in human-centered design — understanding context deeply before ` +
+  `touching a single pixel. I believe intuitive design is earned through research, not ` +
+  `assumed through aesthetics.`;
+
 export const disciplines = [
   'User Research',
   'Cross-functional Collaboration',
