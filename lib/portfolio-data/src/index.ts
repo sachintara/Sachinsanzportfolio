@@ -29,6 +29,69 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "superops-runbooks",
+    slug: "superops-runbooks",
+    title: "SuperOps Runbooks",
+    role: "Lead Product Designer — Sole Design Owner",
+    year: "2024",
+    category: "Workflow Design · PSA/RMM SaaS",
+    impact: "2–3 hrs → minutes for recurring ticket resolution",
+    description:
+      "Turning tribal knowledge into executable workflows — redesigning how MSP technicians resolve tickets by embedding runbooks directly inside the ticket, not alongside it.",
+    heroImage: "/images/superops-hero.jpg",
+    timeline: "Jan – Apr 2024 · 4 months",
+    teamSize: "Cross-functional · PM, Design, Engineering",
+    gradient: "#0a1628",
+    accent: "#3b82f6",
+    narrative: {
+      background:
+        "SuperOps is a PSA and RMM platform for Managed Service Providers. MSPs run on ticket resolution speed — their commercial value is measured in SLAs, in minutes. The biggest cause of slow resolution had nothing to do with tools or infrastructure. It had to do with knowledge distribution.",
+      problem:
+        "A recurring ticket that an experienced technician could close in 15–20 minutes was taking new hires 2–3 hours — not because the problem was harder, but because the knowledge required was locked in someone else's head. Documentation existed. The problem persisted anyway. As long as reading and doing are two separate acts, the cognitive gap exists regardless of document quality.",
+      research:
+        "Competitive analysis across ServiceNow, Jira, Notion, and Zapier. Regular customer call listening sessions to map friction patterns. Sales team input surfaced a recurring 'we already have SOPs' objection from prospects. The reframe came from a PM discussion: the problem wasn't missing documentation — it was the wrong type of artifact.",
+      insights: [
+        "No platform had bridged the gap between readable documentation and executable workflow for an audience needing both — guided action and technical execution — without developer-level setup.",
+        "The 'who do I ask?' pattern cost managers 2+ hours daily answering questions they'd answered 50 times. Knowledge was non-transferable and unavailable when its owner was off.",
+        "Documentation existed everywhere. Nobody read it. The gap wasn't content quality — it was that reading and doing were structurally separated.",
+      ],
+      principles: [
+        {
+          title: "Embed execution inside the ticket — not alongside it",
+          desc: "The runbook is an execution engine living inside the ticket. The product holds state — what has been done, what is active, what is blocked. The technician stays on the ticket, guided through actions at the exact moment each is needed.",
+          before: "SOP as a reference pane — read, switch to tool, act, return, lose place, repeat. Every transition is a context switch.",
+          after: "Runbook as execution state within the ticket. Technician doesn't read then act — they are guided through actions as they work.",
+        },
+        {
+          title: "Node-based canvas with hybrid sequential/parallel layout",
+          desc: "Sequential (horizontal, left-to-right): completing one node unlocks the next. Parallel (vertical): nodes are independent. Three execution modes: Free Flow, Sequential, and Partially Sequential — communicating dependency logic through visual structure alone.",
+          before: "Flat list builder — a blocked step looks identical to an available step. Cannot communicate dependency relationships.",
+          after: "Hybrid canvas. Horizontal = ordered. Vertical = parallel. Visual structure does UX work that written instructions cannot scale to match.",
+        },
+        {
+          title: "Three distinct node types — not one universal step",
+          desc: "Checklist Node (manual verification — confirm you've done this), Action Node (interactive execution — 9 action types including Run Script, Send a Reply, Request Approval), and Bulk Action Node (automatic multi-step with pre-execution warning).",
+        },
+      ],
+      iterations:
+        "Three structural directions tested as deliberately rough wireframes — guide/document, panel-based widget, execution widget. Execution widget won on one clear criterion: the technician never had to leave the ticket context. Builder layout tested three canvas orientations; hybrid chosen as the only approach that visually communicates dependency logic without text explanation. Shipped behind a feature flag to pilot MSP accounts before company-wide release.",
+      tradeoffs:
+        "An execution model requires structured data — node types, dependency states, completion tracking, audit trails — rather than rich text. Engineering scope expanded substantially. Making this case required showing that a better document would still fail for the same structural reason existing documents were failing. Managers must also classify each step by node type — mitigated by defaulting to Checklist and surfacing Bulk Action only when explicitly navigated to.",
+      businessImpact: [
+        { metric: "2–3 hrs → mins", label: "Recurring ticket resolution time when a configured runbook was available" },
+        { metric: "↑ Meaningful", label: "Tickets per technician per day with runbooks active" },
+        { metric: "↓ Measurable", label: "Knowledge-dependency interruptions on teams with a built-out runbook library" },
+        { metric: "Day 1", label: "Full Mixpanel event suite live from launch — creation, triggers, completions" },
+      ],
+      learnings: [
+        "Problem frame is the most important decision. Getting it wrong — designing a better document viewer — would have produced a polished failure. The investment in correctly framing the problem before committing to design direction is the highest-leverage activity in any design process.",
+        "Structure communicates intent better than copy. Horizontal = ordered, vertical = parallel, amber = blocked auto action. These aren't decorative — the visual structure is doing UX work that written instructions cannot scale to match.",
+        "Taxonomy is a design decision. Choosing three node types (Checklist, Action, Bulk Action) was a product decision as much as a design one. The taxonomy shapes how managers think when building and how technicians read when executing.",
+        "Small team, fast cycles — document the reasoning. Decisions made quickly and informally risk losing their context. A live rationale document meant context was accessible weeks later when engineering hit edge cases in the builder data model.",
+      ],
+    },
+  },
+  {
     id: "aya",
     slug: "aya",
     title: "Aya — AI Companion for Islamic Banking",

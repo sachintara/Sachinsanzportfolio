@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { projects } from "@/data/projects";
 import { ArrowRight } from "lucide-react";
 import KissflowCaseStudy from "./kissflow-case-study";
+import SuperopsCaseStudy from "./superops-case-study";
 
 export default function CaseStudy() {
   const [, params] = useRoute("/work/:slug");
@@ -18,6 +19,10 @@ export default function CaseStudy() {
 
   if (params?.slug === "kissflow-app-builder") {
     return <KissflowCaseStudy />;
+  }
+
+  if (params?.slug === "superops-runbooks") {
+    return <SuperopsCaseStudy />;
   }
 
   if (!project) {
