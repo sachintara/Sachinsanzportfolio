@@ -12,34 +12,17 @@ function PremiumHeroBg() {
       aria-hidden="true"
       style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0, background: "#160810" }}
     >
-      {/* Base layer — blurred enough to kill baked-in text, keeps colour + motion */}
+      {/* Base layer — clean Luma Dot video, no text */}
       <video
         autoPlay muted loop playsInline
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "100%",
           objectFit: "cover",
-          filter: "blur(6px) brightness(0.88)",
-          transform: "scale(1.04)", /* prevent blur edge-bleed */
+          filter: "brightness(0.88)",
         }}
       >
-        <source src="/hero-bg-v3.mp4" type="video/mp4" />
-      </video>
-
-      {/* Luma Dot texture — soft screen blend for depth */}
-      <video
-        autoPlay muted loop playsInline
-        style={{
-          position: "absolute", inset: 0,
-          width: "100%", height: "100%",
-          objectFit: "cover",
-          opacity: 0.28,
-          mixBlendMode: "screen",
-          filter: "blur(5px)",
-          transform: "scale(1.04)",
-        }}
-      >
-        <source src="/hero-bg-luma.mp4" type="video/mp4" />
+        <source src="/hero-bg-luma-clean.mp4" type="video/mp4" />
       </video>
 
       {/* Subtle dark vignette — top keeps nav legible, bottom anchors content */}
