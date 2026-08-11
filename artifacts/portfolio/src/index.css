@@ -52,6 +52,11 @@
   --glass-border: rgba(255, 255, 255, 0.75);
   --glass-shadow: 0 8px 40px rgba(80, 80, 160, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
 
+  /* Hero glass card — light mode */
+  --hero-glass-bg: rgba(255, 255, 255, 0.88);
+  --hero-glass-border: rgba(255, 255, 255, 0.75);
+  --hero-glass-shadow: 0 32px 80px -24px rgba(20, 40, 140, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
   /* Indigo/Pearl Background */
   --background: 245 40% 97%;
   /* Near-black with indigo tint */
@@ -108,6 +113,11 @@
   --glass-bg: rgba(20, 20, 45, 0.60);
   --glass-border: rgba(255, 255, 255, 0.10);
   --glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.20);
+
+  /* Hero glass card — dark mode */
+  --hero-glass-bg: hsl(var(--card) / 0.88);
+  --hero-glass-border: hsl(var(--card-border) / 0.75);
+  --hero-glass-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
   --background: 238 29% 6%;
   --foreground: 245 40% 97%;

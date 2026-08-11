@@ -120,11 +120,11 @@ export default function Home() {
               className="p-10 lg:p-14"
               style={{
                 borderRadius: "28px",
-                background: "rgba(255,255,255,0.88)",
+                background: "var(--hero-glass-bg)",
                 backdropFilter: "blur(24px) saturate(1.15)",
                 WebkitBackdropFilter: "blur(24px) saturate(1.15)",
-                border: "1px solid rgba(255,255,255,0.75)",
-                boxShadow: "0 32px 80px -24px rgba(20,40,140,0.45), inset 0 1px 0 rgba(255,255,255,0.7)",
+                border: "1px solid var(--hero-glass-border)",
+                boxShadow: "var(--hero-glass-shadow)",
               }}
             >
               <div
