@@ -1,10 +1,10 @@
 /** Single source of truth for Sachin's About page content. */
 
 /** Years of experience shown in eyebrow badges and bios across all screens. */
-export const YEARS_OF_EXPERIENCE = '8+';
+export const YEARS_OF_EXPERIENCE = '6+';
 
 /** Eyebrow badge text used on the Home hero card. */
-export const HOME_EYEBROW_BADGE = `SENIOR PRODUCT DESIGNER · ${YEARS_OF_EXPERIENCE} YEARS`;
+export const HOME_EYEBROW_BADGE = `LEAD PRODUCT DESIGNER · ${YEARS_OF_EXPERIENCE} YEARS`;
 
 /**
  * Short hero bio shown on the Home screen.

@@ -10,39 +10,46 @@ function PremiumHeroBg() {
   return (
     <div
       aria-hidden="true"
-      style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0, background: "#0f1640" }}
+      style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0, background: "#160810" }}
     >
-      {/* Base layer — Luma Dot atmospheric video */}
+      {/* Base layer — Luma Dot video, hue-shifted to midnight rose */}
       <video
         autoPlay muted loop playsInline
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "100%",
           objectFit: "cover",
-          opacity: 1,
+          filter: "hue-rotate(128deg) saturate(0.88) brightness(0.72)",
         }}
       >
         <source src="/hero-bg-luma.mp4" type="video/mp4" />
       </video>
 
-      {/* Overlay layer — 16:9 video blended for extra texture/depth */}
+      {/* Depth layer — 16:9 video screen-blended for warmth */}
       <video
         autoPlay muted loop playsInline
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "100%",
           objectFit: "cover",
-          opacity: 0.45,
+          opacity: 0.38,
           mixBlendMode: "screen",
+          filter: "hue-rotate(128deg) saturate(0.75) brightness(0.65)",
         }}
       >
         <source src="/hero-bg-16-9.mp4" type="video/mp4" />
       </video>
 
-      {/* Subtle vignette — top edge stays readable behind the white nav */}
+      {/* Rose colour wash — suppresses embedded video text, unifies the tone */}
       <div style={{
         position: "absolute", inset: 0, pointerEvents: "none",
-        background: "linear-gradient(180deg, rgba(10,16,70,0.30) 0%, transparent 22%, rgba(10,16,70,0.15) 100%)",
+        background: "linear-gradient(145deg, rgba(60,8,32,0.52) 0%, rgba(90,12,45,0.38) 45%, rgba(40,4,22,0.55) 100%)",
+      }} />
+
+      {/* Top vignette — keeps nav legible */}
+      <div style={{
+        position: "absolute", inset: 0, pointerEvents: "none",
+        background: "linear-gradient(180deg, rgba(22,6,14,0.35) 0%, transparent 28%, rgba(22,6,14,0.20) 100%)",
       }} />
     </div>
   );
