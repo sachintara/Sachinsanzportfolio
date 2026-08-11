@@ -12,7 +12,7 @@ function PremiumHeroBg() {
       aria-hidden="true"
       style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0, background: "#160810" }}
     >
-      {/* Base layer — Luma Dot video, hue-shifted to midnight rose */}
+      {/* Base layer — 16:9 video, hue-shifted to midnight rose */}
       <video
         autoPlay muted loop playsInline
         style={{
@@ -22,10 +22,10 @@ function PremiumHeroBg() {
           filter: "hue-rotate(128deg) saturate(0.88) brightness(0.72)",
         }}
       >
-        <source src="/hero-bg-luma.mp4" type="video/mp4" />
+        <source src="/hero-bg-16-9.mp4" type="video/mp4" />
       </video>
 
-      {/* Depth layer — 16:9 video screen-blended for warmth */}
+      {/* Depth layer — Luma Dot screen-blended for texture */}
       <video
         autoPlay muted loop playsInline
         style={{
@@ -37,7 +37,7 @@ function PremiumHeroBg() {
           filter: "hue-rotate(128deg) saturate(0.75) brightness(0.65)",
         }}
       >
-        <source src="/hero-bg-16-9.mp4" type="video/mp4" />
+        <source src="/hero-bg-luma.mp4" type="video/mp4" />
       </video>
 
       {/* Rose colour wash — suppresses embedded video text, unifies the tone */}
