@@ -289,11 +289,12 @@ export default function Home() {
                       viewport={{ once: true, margin: "-60px" }}
                       transition={{ duration: 0.65, delay: i * 0.1 }}
                       whileHover={{ y: -6, transition: { duration: 0.3, ease: "easeOut" } }}
-                      className="group cursor-pointer flex flex-col overflow-hidden bg-white"
+                      className="group cursor-pointer flex flex-col overflow-hidden"
                       style={{
                         borderRadius: "20px",
+                        background: "hsl(var(--card))",
                         boxShadow: "0 4px 28px rgba(80,80,160,0.06), 0 1px 4px rgba(0,0,0,0.04)",
-                        border: "1px solid rgba(200,200,230,0.5)",
+                        border: "1px solid hsl(var(--border) / 0.5)",
                       }}
                     >
                       {/* Thumbnail */}
