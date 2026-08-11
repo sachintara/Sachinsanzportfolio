@@ -33,7 +33,7 @@ export const projects: Project[] = [
     slug: "superops-runbooks",
     title: "SuperOps Runbooks",
     role: "Lead Product Designer — Sole Design Owner",
-    year: "2024",
+    year: "2025",
     category: "Workflow Design · PSA/RMM SaaS",
     impact: "2–3 hrs → minutes for recurring ticket resolution",
     description:

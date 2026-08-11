@@ -416,24 +416,14 @@ export default function SuperopsCaseStudy() {
     <div style={{ background: "#f5f5f5", fontFamily: "'Inter', -apple-system, sans-serif", WebkitFontSmoothing: "antialiased", minHeight: "100vh" }}>
       <style dangerouslySetInnerHTML={{ __html: RESPONSIVE_CSS }} />
 
-      {/* Back nav */}
-      <div style={{ position: "fixed", top: 20, left: 24, zIndex: 100 }}>
-        <Link href="/work">
-          <button style={{ background: "rgba(255,255,255,0.9)", border: `1px solid ${border}`, borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 500, color: txtPrimary, cursor: "pointer", backdropFilter: "blur(8px)", display: "flex", alignItems: "center", gap: 6 }}>
-            ← Work
-          </button>
-        </Link>
-      </div>
-
-      {/* Cover */}
-      <header style={{ background: surface, borderBottom: `1px solid ${border}`, padding: "80px 24px 64px" }}>
+      {/* Cover — title + one-line intro only; all metadata lives in Project Context */}
+      <header style={{ background: surface, borderBottom: `1px solid ${border}`, padding: "96px 24px 72px" }}>
         <div style={{ maxWidth: 720, margin: "0 auto" }}>
-          <div style={{ fontFamily: mono, fontSize: 11, fontWeight: 500, color: txtMuted, letterSpacing: "0.02em", marginBottom: 24 }}>SuperOps · Jan – Apr 2024 · Cross-functional team · Web · PSA/RMM SaaS</div>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            style={{ fontFamily: "'Inter', sans-serif", fontSize: 38, fontWeight: 700, lineHeight: 1.2, color: txtPrimary, marginBottom: 16, letterSpacing: "-0.02em" }}
+            style={{ fontFamily: "'Inter', sans-serif", fontSize: 42, fontWeight: 700, lineHeight: 1.15, color: txtPrimary, marginBottom: 20, letterSpacing: "-0.02em" }}
           >
             SuperOps Runbooks
           </motion.h1>
@@ -441,12 +431,10 @@ export default function SuperopsCaseStudy() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            style={{ fontSize: 18, fontWeight: 400, color: txtSecondary, lineHeight: 1.6, marginBottom: 32, maxWidth: 600 }}
+            style={{ fontSize: 18, fontWeight: 400, color: txtSecondary, lineHeight: 1.65, maxWidth: 560, marginBottom: 0 }}
           >
-            Turning tribal knowledge into executable workflows — redesigning how MSP technicians resolve tickets
+            Turning tribal knowledge into executable workflows — redesigning how MSP technicians resolve tickets.
           </motion.p>
-          <div style={{ fontSize: 14, fontWeight: 500, color: txtPrimary, marginBottom: 4 }}>Sachin Raj — Lead Product Designer</div>
-          <div style={{ fontFamily: mono, fontSize: 11, color: txtMuted }}>Shipped April 2024 · Sole design owner</div>
         </div>
       </header>
 
@@ -466,7 +454,7 @@ export default function SuperopsCaseStudy() {
               <div key={label}>
                 <span style={{ fontWeight: 600, color: txtPrimary }}>{label}:{" "}</span>
                 {value === "shipped"
-                  ? <span style={{ display: "inline-block", background: greenBg, color: green, fontSize: 12, fontWeight: 600, padding: "2px 10px", borderRadius: 4 }}>Shipped · April 2024</span>
+                  ? <span style={{ display: "inline-block", background: greenBg, color: green, fontSize: 12, fontWeight: 600, padding: "2px 10px", borderRadius: 4 }}>Shipped · 2025</span>
                   : <span style={{ color: txtSecondary }}>{value}</span>
                 }
               </div>
