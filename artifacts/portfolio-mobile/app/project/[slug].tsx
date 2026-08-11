@@ -72,8 +72,19 @@ function InsightItem({ text }: { text: string }) {
   );
 }
 
-function PrincipleCard({ title, desc }: { title: string; desc: string }) {
+function PrincipleCard({
+  title,
+  desc,
+  before,
+  after,
+}: {
+  title: string;
+  desc: string;
+  before?: string;
+  after?: string;
+}) {
   const colors = useColors();
+  const hasDelta = Boolean(before && after);
   return (
     <View
       style={[
@@ -87,6 +98,18 @@ function PrincipleCard({ title, desc }: { title: string; desc: string }) {
       <Text style={[sectionStyles.principleDesc, { color: colors.mutedForeground }]}>
         {desc}
       </Text>
+      {hasDelta && (
+        <View style={[sectionStyles.deltaRow, { borderTopColor: colors.border }]}>
+          <View style={[sectionStyles.deltaBlock, { backgroundColor: colors.background, borderColor: colors.border }]}>
+            <Text style={[sectionStyles.deltaLabel, { color: colors.mutedForeground }]}>BEFORE</Text>
+            <Text style={[sectionStyles.deltaText, { color: colors.mutedForeground }]}>{before}</Text>
+          </View>
+          <View style={[sectionStyles.deltaBlock, { backgroundColor: colors.background, borderColor: colors.border }]}>
+            <Text style={[sectionStyles.deltaLabel, { color: colors.primary }]}>AFTER</Text>
+            <Text style={[sectionStyles.deltaText, { color: colors.foreground }]}>{after}</Text>
+          </View>
+        </View>
+      )}
     </View>
   );
 }
@@ -172,6 +195,30 @@ const sectionStyles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     lineHeight: 16,
     textAlign: 'center',
+  },
+  deltaRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: 1,
+  },
+  deltaBlock: {
+    flex: 1,
+    borderRadius: 10,
+    borderWidth: 1,
+    padding: 10,
+    gap: 4,
+  },
+  deltaLabel: {
+    fontSize: 8,
+    fontFamily: 'Inter_600SemiBold',
+    letterSpacing: 1.5,
+  },
+  deltaText: {
+    fontSize: 11,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 16,
   },
 });
 
@@ -382,7 +429,7 @@ export default function ProjectDetailScreen() {
             <View style={styles.section}>
               <SectionLabel text="Design Principles" />
               {project.narrative.principles.map((p, i) => (
-                <PrincipleCard key={i} title={p.title} desc={p.desc} />
+                <PrincipleCard key={i} title={p.title} desc={p.desc} before={p.before} after={p.after} />
               ))}
             </View>
           )}
