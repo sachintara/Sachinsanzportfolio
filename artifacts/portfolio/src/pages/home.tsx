@@ -12,14 +12,15 @@ function PremiumHeroBg() {
       aria-hidden="true"
       style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0, background: "#160810" }}
     >
-      {/* Base layer — natural colours, let the video speak */}
+      {/* Base layer — blurred enough to kill baked-in text, keeps colour + motion */}
       <video
         autoPlay muted loop playsInline
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "100%",
           objectFit: "cover",
-          brightness: 0.9,
+          filter: "blur(6px) brightness(0.88)",
+          transform: "scale(1.04)", /* prevent blur edge-bleed */
         }}
       >
         <source src="/hero-bg-v3.mp4" type="video/mp4" />
@@ -34,6 +35,8 @@ function PremiumHeroBg() {
           objectFit: "cover",
           opacity: 0.28,
           mixBlendMode: "screen",
+          filter: "blur(5px)",
+          transform: "scale(1.04)",
         }}
       >
         <source src="/hero-bg-luma.mp4" type="video/mp4" />
