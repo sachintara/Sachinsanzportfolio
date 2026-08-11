@@ -12,44 +12,37 @@ function PremiumHeroBg() {
       aria-hidden="true"
       style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0, background: "#160810" }}
     >
-      {/* Base layer — 16:9 video, hue-shifted to midnight rose */}
+      {/* Base layer — natural colours, let the video speak */}
       <video
         autoPlay muted loop playsInline
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "100%",
           objectFit: "cover",
-          filter: "hue-rotate(128deg) saturate(0.88) brightness(0.72)",
+          brightness: 0.9,
         }}
       >
-        <source src="/hero-bg-16-9.mp4" type="video/mp4" />
+        <source src="/hero-bg-v3.mp4" type="video/mp4" />
       </video>
 
-      {/* Depth layer — Luma Dot screen-blended for texture */}
+      {/* Luma Dot texture — soft screen blend for depth */}
       <video
         autoPlay muted loop playsInline
         style={{
           position: "absolute", inset: 0,
           width: "100%", height: "100%",
           objectFit: "cover",
-          opacity: 0.38,
+          opacity: 0.28,
           mixBlendMode: "screen",
-          filter: "hue-rotate(128deg) saturate(0.75) brightness(0.65)",
         }}
       >
         <source src="/hero-bg-luma.mp4" type="video/mp4" />
       </video>
 
-      {/* Rose colour wash — suppresses embedded video text, unifies the tone */}
+      {/* Subtle dark vignette — top keeps nav legible, bottom anchors content */}
       <div style={{
         position: "absolute", inset: 0, pointerEvents: "none",
-        background: "linear-gradient(145deg, rgba(60,8,32,0.52) 0%, rgba(90,12,45,0.38) 45%, rgba(40,4,22,0.55) 100%)",
-      }} />
-
-      {/* Top vignette — keeps nav legible */}
-      <div style={{
-        position: "absolute", inset: 0, pointerEvents: "none",
-        background: "linear-gradient(180deg, rgba(22,6,14,0.35) 0%, transparent 28%, rgba(22,6,14,0.20) 100%)",
+        background: "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, transparent 30%, rgba(0,0,0,0.15) 100%)",
       }} />
     </div>
   );
