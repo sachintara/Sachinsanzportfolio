@@ -5,105 +5,126 @@ import { ArrowRight, Linkedin, Twitter } from "lucide-react";
 import { projects } from "@/data/projects";
 import { SACHIN_LINKEDIN, SACHIN_TWITTER } from "@workspace/content";
 
-// ─── Premium hero background ──────────────────────────────────────────────────
+// ─── Premium hero background — fluid spring-physics layers ───────────────────
 function PremiumHeroBg() {
-  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const blobRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const frameRef = React.useRef<number>(0);
 
   React.useEffect(() => {
-    const canvasEl = canvasRef.current;
-    if (!canvasEl) return;
-    // Capture as a non-null const so TypeScript can narrow it inside nested callbacks.
-    const canvas: HTMLCanvasElement = canvasEl;
-    const ctx = canvas.getContext("2d")!;
+    const mouse = { x: 0.5, y: 0.5 };
+    let time = 0;
 
-    let W = 0, H = 0, dpr = 1;
-    const ripples: { x: number; y: number; r: number; max: number; alpha: number; life: number }[] = [];
-    let lastSpawn = 0;
-    let px: number | null = null, py: number | null = null;
-    let animId: number;
+    // Four layers — each has a different spring stiffness + damping.
+    // The spread of inertia between layers is what creates the "fluid fabric" feel:
+    // fast layers snap ahead, slow layers drag behind, they re-converge gracefully.
+    const layers = [
+      { x: 0, y: 0, vx: 0, vy: 0, spring: 0.020, damp: 0.75 }, // slowest / deepest
+      { x: 0, y: 0, vx: 0, vy: 0, spring: 0.032, damp: 0.78 },
+      { x: 0, y: 0, vx: 0, vy: 0, spring: 0.046, damp: 0.80 },
+      { x: 0, y: 0, vx: 0, vy: 0, spring: 0.062, damp: 0.83 }, // fastest / shallowest
+    ];
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.width  = window.innerWidth  * dpr;
-      H = canvas.height = window.innerHeight * dpr;
-      canvas.style.width  = window.innerWidth  + "px";
-      canvas.style.height = window.innerHeight + "px";
+    function onMove(e: PointerEvent) {
+      mouse.x = e.clientX / window.innerWidth;
+      mouse.y = e.clientY / window.innerHeight;
     }
 
-    function addRipple(x: number, y: number, strength: number) {
-      ripples.push({ x: x * dpr, y: y * dpr, r: 0, max: (180 + strength * 120) * dpr, alpha: 0.5, life: 1 });
+    function tick() {
+      time += 0.0035;
+
+      // Ambient drift — two overlapping sine waves so motion is never periodic/looping
+      const ambX = Math.sin(time * 0.9) * 0.055 + Math.sin(time * 0.37) * 0.028;
+      const ambY = Math.cos(time * 0.7) * 0.055 + Math.cos(time * 0.51) * 0.028;
+
+      // Cursor influence mapped to ±1 centred range
+      const cx = mouse.x - 0.5;
+      const cy = mouse.y - 0.5;
+
+      layers.forEach((l, i) => {
+        const targetX = (cx + ambX) * 52;
+        const targetY = (cy + ambY) * 52;
+
+        const ax = (targetX - l.x) * l.spring;
+        const ay = (targetY - l.y) * l.spring;
+        l.vx = (l.vx + ax) * l.damp;
+        l.vy = (l.vy + ay) * l.damp;
+        l.x += l.vx;
+        l.y += l.vy;
+
+        const el = blobRefs.current[i];
+        if (el) el.style.transform = `translate(${l.x}px, ${l.y}px)`;
+      });
+
+      frameRef.current = requestAnimationFrame(tick);
     }
 
-    function onPointerMove(e: PointerEvent) {
-      const now = performance.now();
-      const speed = px !== null ? Math.hypot(e.clientX - px, e.clientY - py!) : 0;
-      px = e.clientX; py = e.clientY;
-      if (now - lastSpawn > 60) { addRipple(e.clientX, e.clientY, Math.min(speed / 40, 1.4)); lastSpawn = now; }
-    }
-    function onPointerDown(e: PointerEvent) { addRipple(e.clientX, e.clientY, 1.8); }
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const p = ripples[i];
-        p.r    += 3.2 * dpr;
-        p.life *= 0.975;
-        p.alpha = p.life * 0.4;
-        if (p.life < 0.03 || p.r > p.max) { ripples.splice(i, 1); continue; }
-        for (let k = 0; k < 3; k++) {
-          const rr = p.r - k * 18 * dpr;
-          if (rr <= 0) continue;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(255,255,255,${p.alpha * (1 - k * 0.32)})`;
-          ctx.lineWidth   = (1.6 - k * 0.4) * dpr;
-          ctx.stroke();
-        }
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, `rgba(255,255,255,${p.alpha * 0.18})`);
-        g.addColorStop(1, "rgba(255,255,255,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      }
-      animId = requestAnimationFrame(draw);
-    }
-
-    resize(); draw();
-    window.addEventListener("resize",       resize,        { passive: true });
-    window.addEventListener("pointermove",  onPointerMove, { passive: true });
-    window.addEventListener("pointerdown",  onPointerDown);
+    tick();
+    window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("resize",      resize);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", onPointerDown);
+      cancelAnimationFrame(frameRef.current);
+      window.removeEventListener("pointermove", onMove);
     };
   }, []);
 
-  const blobs: React.CSSProperties[] = [
-    { width:"60vw", height:"60vw", left:"-10vw",  top:"-15vw",   background:"radial-gradient(circle at 30% 30%, #7ea9ff, transparent 70%)", animation:"heroBlobDrift1 22s ease-in-out infinite" },
-    { width:"55vw", height:"55vw", right:"-12vw", top:"-8vw",    background:"radial-gradient(circle at 60% 40%, #4d7cf0, transparent 70%)", animation:"heroBlobDrift2 26s ease-in-out infinite" },
-    { width:"65vw", height:"65vw", left:"5vw",    bottom:"-25vw",background:"radial-gradient(circle at 40% 60%, #9ec2ff, transparent 70%)", animation:"heroBlobDrift3 30s ease-in-out infinite" },
-    { width:"45vw", height:"45vw", right:"0",     bottom:"-15vw",background:"radial-gradient(circle at 50% 50%, #6a63e8, transparent 70%)", animation:"heroBlobDrift1 28s ease-in-out infinite reverse" },
+  // Blob configs — elliptical to look less circular, richer overlap
+  const blobs = [
+    { width:"78vw", height:"64vw", left:"-20vw",  top:"-24vw",   background:"radial-gradient(ellipse at 38% 38%, #7eb0ff 0%, #3d5fe8 48%, transparent 72%)" },
+    { width:"64vw", height:"58vw", right:"-18vw", top:"-12vw",   background:"radial-gradient(ellipse at 62% 40%, #5078f5 0%, #2f4dd0 52%, transparent 72%)" },
+    { width:"74vw", height:"68vw", left:"6vw",    bottom:"-30vw",background:"radial-gradient(ellipse at 44% 56%, #9ecaff 0%, #5888f8 52%, transparent 70%)" },
+    { width:"54vw", height:"50vw", right:"-10vw", bottom:"-20vw",background:"radial-gradient(ellipse at 54% 50%, #7a6aec 0%, #5242c8 52%, transparent 70%)" },
   ];
 
   return (
-    <div aria-hidden="true" style={{ position:"absolute", inset:0, overflow:"hidden", zIndex:0,
-      background:"linear-gradient(145deg, #2230a8 0%, #2d3dba 35%, #3848cc 65%, #1d2898 100%)" }}>
+    <div
+      aria-hidden="true"
+      style={{
+        position: "absolute", inset: 0, overflow: "hidden", zIndex: 0,
+        background: "linear-gradient(145deg, #1e2ba0 0%, #2835b8 35%, #3244c8 65%, #1a2490 100%)",
+      }}
+    >
+      {/* Spring-physics blobs — direct DOM transforms, no React re-renders */}
       {blobs.map((s, i) => (
-        <div key={i} style={{ position:"absolute", borderRadius:"50%", filter:"blur(70px)", opacity:0.82, mixBlendMode:"screen", willChange:"transform", ...s }} />
+        <div
+          key={i}
+          ref={el => { blobRefs.current[i] = el; }}
+          style={{
+            position: "absolute", borderRadius: "50%",
+            filter: "blur(72px)", opacity: 0.78, mixBlendMode: "screen",
+            willChange: "transform",
+            ...s,
+          }}
+        />
       ))}
 
-      {/* Subtle top darkening so nav stays readable */}
-      <div style={{ position:"absolute", inset:0, pointerEvents:"none",
-        background:"linear-gradient(180deg, rgba(20,30,100,0.18) 0%, transparent 30%, rgba(20,28,100,0.12) 100%)" }} />
+      {/* Woven / fabric texture — large-scale turbulence for depth, not noise */}
+      <svg
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <filter id="fabricTex" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="turbulence" baseFrequency="0.016 0.022" numOctaves="5" seed="7" stitchTiles="stitch" result="woven" />
+            <feColorMatrix type="saturate" values="0" in="woven" result="mono" />
+            <feComponentTransfer in="mono" result="light">
+              <feFuncA type="linear" slope="0.09" />
+            </feComponentTransfer>
+            <feBlend in="SourceGraphic" in2="light" mode="soft-light" />
+          </filter>
+        </defs>
+        <rect width="100%" height="100%" fill="rgba(160,190,255,0.6)" filter="url(#fabricTex)" />
+      </svg>
 
-      {/* Grain */}
-      <div style={{ position:"absolute", inset:0, opacity:0.05, pointerEvents:"none",
-        backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
+      {/* Fine grain — prevents banding, adds tactile quality */}
+      <div style={{
+        position: "absolute", inset: 0, opacity: 0.06, pointerEvents: "none",
+        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.80' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E")`,
+      }} />
 
-      {/* Ripple canvas */}
-      <canvas ref={canvasRef} style={{ position:"absolute", inset:0, pointerEvents:"none", zIndex:3 }} />
+      {/* Vignette — keeps edges from bleeding into nav/content */}
+      <div style={{
+        position: "absolute", inset: 0, pointerEvents: "none",
+        background: "linear-gradient(180deg, rgba(14,20,88,0.22) 0%, transparent 26%, rgba(14,20,88,0.12) 100%)",
+      }} />
     </div>
   );
 }
@@ -199,7 +220,7 @@ export default function Home() {
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
                 style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
               >
-                Senior Product Designer · 6+ Years
+                Lead Product Designer · 6+ Years
               </div>
 
               <h1
