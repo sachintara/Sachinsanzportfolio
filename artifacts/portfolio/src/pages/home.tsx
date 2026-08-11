@@ -5,125 +5,44 @@ import { ArrowRight, Linkedin, Twitter } from "lucide-react";
 import { projects } from "@/data/projects";
 import { SACHIN_LINKEDIN, SACHIN_TWITTER } from "@workspace/content";
 
-// ─── Premium hero background — fluid spring-physics layers ───────────────────
+// ─── Video hero background ────────────────────────────────────────────────────
 function PremiumHeroBg() {
-  const blobRefs = React.useRef<(HTMLDivElement | null)[]>([]);
-  const frameRef = React.useRef<number>(0);
-
-  React.useEffect(() => {
-    const mouse = { x: 0.5, y: 0.5 };
-    let time = 0;
-
-    // Four layers — each has a different spring stiffness + damping.
-    // The spread of inertia between layers is what creates the "fluid fabric" feel:
-    // fast layers snap ahead, slow layers drag behind, they re-converge gracefully.
-    const layers = [
-      { x: 0, y: 0, vx: 0, vy: 0, spring: 0.020, damp: 0.75 }, // slowest / deepest
-      { x: 0, y: 0, vx: 0, vy: 0, spring: 0.032, damp: 0.78 },
-      { x: 0, y: 0, vx: 0, vy: 0, spring: 0.046, damp: 0.80 },
-      { x: 0, y: 0, vx: 0, vy: 0, spring: 0.062, damp: 0.83 }, // fastest / shallowest
-    ];
-
-    function onMove(e: PointerEvent) {
-      mouse.x = e.clientX / window.innerWidth;
-      mouse.y = e.clientY / window.innerHeight;
-    }
-
-    function tick() {
-      time += 0.0035;
-
-      // Ambient drift — two overlapping sine waves so motion is never periodic/looping
-      const ambX = Math.sin(time * 0.9) * 0.055 + Math.sin(time * 0.37) * 0.028;
-      const ambY = Math.cos(time * 0.7) * 0.055 + Math.cos(time * 0.51) * 0.028;
-
-      // Cursor influence mapped to ±1 centred range
-      const cx = mouse.x - 0.5;
-      const cy = mouse.y - 0.5;
-
-      layers.forEach((l, i) => {
-        const targetX = (cx + ambX) * 52;
-        const targetY = (cy + ambY) * 52;
-
-        const ax = (targetX - l.x) * l.spring;
-        const ay = (targetY - l.y) * l.spring;
-        l.vx = (l.vx + ax) * l.damp;
-        l.vy = (l.vy + ay) * l.damp;
-        l.x += l.vx;
-        l.y += l.vy;
-
-        const el = blobRefs.current[i];
-        if (el) el.style.transform = `translate(${l.x}px, ${l.y}px)`;
-      });
-
-      frameRef.current = requestAnimationFrame(tick);
-    }
-
-    tick();
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(frameRef.current);
-      window.removeEventListener("pointermove", onMove);
-    };
-  }, []);
-
-  // Blob configs — elliptical to look less circular, richer overlap
-  const blobs = [
-    { width:"78vw", height:"64vw", left:"-20vw",  top:"-24vw",   background:"radial-gradient(ellipse at 38% 38%, #7eb0ff 0%, #3d5fe8 48%, transparent 72%)" },
-    { width:"64vw", height:"58vw", right:"-18vw", top:"-12vw",   background:"radial-gradient(ellipse at 62% 40%, #5078f5 0%, #2f4dd0 52%, transparent 72%)" },
-    { width:"74vw", height:"68vw", left:"6vw",    bottom:"-30vw",background:"radial-gradient(ellipse at 44% 56%, #9ecaff 0%, #5888f8 52%, transparent 70%)" },
-    { width:"54vw", height:"50vw", right:"-10vw", bottom:"-20vw",background:"radial-gradient(ellipse at 54% 50%, #7a6aec 0%, #5242c8 52%, transparent 70%)" },
-  ];
-
   return (
     <div
       aria-hidden="true"
-      style={{
-        position: "absolute", inset: 0, overflow: "hidden", zIndex: 0,
-        background: "linear-gradient(145deg, #1e2ba0 0%, #2835b8 35%, #3244c8 65%, #1a2490 100%)",
-      }}
+      style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0, background: "#0f1640" }}
     >
-      {/* Spring-physics blobs — direct DOM transforms, no React re-renders */}
-      {blobs.map((s, i) => (
-        <div
-          key={i}
-          ref={el => { blobRefs.current[i] = el; }}
-          style={{
-            position: "absolute", borderRadius: "50%",
-            filter: "blur(72px)", opacity: 0.78, mixBlendMode: "screen",
-            willChange: "transform",
-            ...s,
-          }}
-        />
-      ))}
-
-      {/* Woven / fabric texture — large-scale turbulence for depth, not noise */}
-      <svg
-        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
-        preserveAspectRatio="xMidYMid slice"
+      {/* Base layer — Luma Dot atmospheric video */}
+      <video
+        autoPlay muted loop playsInline
+        style={{
+          position: "absolute", inset: 0,
+          width: "100%", height: "100%",
+          objectFit: "cover",
+          opacity: 1,
+        }}
       >
-        <defs>
-          <filter id="fabricTex" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
-            <feTurbulence type="turbulence" baseFrequency="0.016 0.022" numOctaves="5" seed="7" stitchTiles="stitch" result="woven" />
-            <feColorMatrix type="saturate" values="0" in="woven" result="mono" />
-            <feComponentTransfer in="mono" result="light">
-              <feFuncA type="linear" slope="0.09" />
-            </feComponentTransfer>
-            <feBlend in="SourceGraphic" in2="light" mode="soft-light" />
-          </filter>
-        </defs>
-        <rect width="100%" height="100%" fill="rgba(160,190,255,0.6)" filter="url(#fabricTex)" />
-      </svg>
+        <source src="/hero-bg-luma.mp4" type="video/mp4" />
+      </video>
 
-      {/* Fine grain — prevents banding, adds tactile quality */}
-      <div style={{
-        position: "absolute", inset: 0, opacity: 0.06, pointerEvents: "none",
-        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.80' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E")`,
-      }} />
+      {/* Overlay layer — 16:9 video blended for extra texture/depth */}
+      <video
+        autoPlay muted loop playsInline
+        style={{
+          position: "absolute", inset: 0,
+          width: "100%", height: "100%",
+          objectFit: "cover",
+          opacity: 0.45,
+          mixBlendMode: "screen",
+        }}
+      >
+        <source src="/hero-bg-16-9.mp4" type="video/mp4" />
+      </video>
 
-      {/* Vignette — keeps edges from bleeding into nav/content */}
+      {/* Subtle vignette — top edge stays readable behind the white nav */}
       <div style={{
         position: "absolute", inset: 0, pointerEvents: "none",
-        background: "linear-gradient(180deg, rgba(14,20,88,0.22) 0%, transparent 26%, rgba(14,20,88,0.12) 100%)",
+        background: "linear-gradient(180deg, rgba(10,16,70,0.30) 0%, transparent 22%, rgba(10,16,70,0.15) 100%)",
       }} />
     </div>
   );
