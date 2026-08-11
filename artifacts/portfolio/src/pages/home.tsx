@@ -30,6 +30,12 @@ function PremiumHeroBg() {
         position: "absolute", inset: 0, pointerEvents: "none",
         background: "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, transparent 30%, rgba(0,0,0,0.15) 100%)",
       }} />
+
+      {/* Right-edge fade — hides Jitter watermark, blends into page background */}
+      <div style={{
+        position: "absolute", inset: 0, pointerEvents: "none",
+        background: "linear-gradient(to right, transparent 65%, rgba(255,255,255,0.35) 80%, rgba(255,255,255,0.80) 90%, rgba(255,255,255,1) 100%)",
+      }} />
     </div>
   );
 }
