@@ -20,30 +20,7 @@ import { AnimatedOrb } from '@/components/AnimatedOrb';
 import { DeepBlueHeroBg } from '@/components/DeepBlueHeroBg';
 import { GlassCard } from '@/components/GlassCard';
 import { ScrollRevealView } from '@/components/ScrollRevealView';
-import { SACHIN_EMAIL, HOME_EYEBROW_BADGE, HOME_HERO_BIO } from '@workspace/content';
-
-const experienceTiles = [
-  {
-    icon: 'layers' as const,
-    title: 'End-to-End Design',
-    desc: 'From early-stage research and strategy through to production-ready UI.',
-  },
-  {
-    icon: 'cpu' as const,
-    title: 'AI-Augmented Work',
-    desc: 'I design, prototype, and build with AI tools — moving from idea to real, fast.',
-  },
-  {
-    icon: 'briefcase' as const,
-    title: 'Enterprise & Scale',
-    desc: 'Deep experience shipping complex B2B products used by thousands of teams.',
-  },
-  {
-    icon: 'smartphone' as const,
-    title: 'Mobile-First Thinking',
-    desc: 'Built native and hybrid apps across consumer and business contexts.',
-  },
-];
+import { SACHIN_EMAIL, HOME_EYEBROW_BADGE, HOME_HERO_BIO, experienceTiles } from '@workspace/content';
 
 export default function HomeScreen() {
   const colors = useColors();
@@ -178,7 +155,7 @@ export default function HomeScreen() {
                       },
                     ]}
                   >
-                    <Feather name={tile.icon} size={18} color={colors.primary} />
+                    <Feather name={tile.icon as React.ComponentProps<typeof Feather>['name']} size={18} color={colors.primary} />
                   </View>
                   <Text style={[styles.tileTitle, { color: colors.foreground }]}>
                     {tile.title}

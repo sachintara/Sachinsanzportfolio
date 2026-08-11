@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, Linkedin, Twitter } from "lucide-react";
 import { projects } from "@/data/projects";
-import { SACHIN_LINKEDIN, SACHIN_TWITTER } from "@workspace/content";
+import { SACHIN_LINKEDIN, SACHIN_TWITTER, HOME_EYEBROW_BADGE } from "@workspace/content";
 
 // ─── Video hero background ────────────────────────────────────────────────────
 function PremiumHeroBg() {
@@ -139,7 +139,7 @@ export default function Home() {
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
                 style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
               >
-                Lead Product Designer · 6+ Years
+                {HOME_EYEBROW_BADGE}
               </div>
 
               <h1

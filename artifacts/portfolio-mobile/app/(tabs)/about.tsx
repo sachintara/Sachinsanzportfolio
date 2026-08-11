@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors } from '@/hooks/useColors';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -18,6 +18,7 @@ import {
   SACHIN_LINKEDIN,
   SACHIN_TWITTER,
   disciplines,
+  experienceTiles,
   principles,
   experience,
   ABOUT_BIO_1,
@@ -102,6 +103,50 @@ export default function AboutScreen() {
                   {d}
                 </Text>
               </GlassCard>
+            ))}
+          </View>
+        </View>
+
+        {/* ── What I Bring ── */}
+        <View style={styles.section}>
+          <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
+            WHAT I BRING
+          </Text>
+          <View style={styles.tilesGrid}>
+            {experienceTiles.map((tile) => (
+              <View
+                key={tile.title}
+                style={[
+                  styles.tile,
+                  {
+                    backgroundColor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.65)',
+                    borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(200,200,230,0.6)',
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    styles.tileIconWrap,
+                    {
+                      backgroundColor: isDark
+                        ? 'rgba(136,136,238,0.15)'
+                        : 'rgba(107,107,219,0.10)',
+                    },
+                  ]}
+                >
+                  <Feather
+                    name={tile.icon as React.ComponentProps<typeof Feather>['name']}
+                    size={18}
+                    color={colors.primary}
+                  />
+                </View>
+                <Text style={[styles.tileTitle, { color: colors.foreground }]}>
+                  {tile.title}
+                </Text>
+                <Text style={[styles.tileDesc, { color: colors.mutedForeground }]}>
+                  {tile.desc}
+                </Text>
+              </View>
             ))}
           </View>
         </View>
@@ -241,6 +286,37 @@ const styles = StyleSheet.create({
   pillText: {
     fontSize: 13,
     fontFamily: 'Inter_500Medium',
+  },
+
+  // What I Bring tiles
+  tilesGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  tile: {
+    width: '47.5%',
+    borderRadius: 20,
+    borderWidth: 1,
+    padding: 18,
+    gap: 10,
+  },
+  tileIconWrap: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tileTitle: {
+    fontSize: 14,
+    fontFamily: 'Inter_600SemiBold',
+    lineHeight: 20,
+  },
+  tileDesc: {
+    fontSize: 12,
+    fontFamily: 'Inter_400Regular',
+    lineHeight: 18,
   },
 
   // Shared card stack

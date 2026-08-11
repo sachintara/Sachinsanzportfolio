@@ -27,6 +27,38 @@ export const ABOUT_BIO_2 =
   `touching a single pixel. I believe intuitive design is earned through research, not ` +
   `assumed through aesthetics.`;
 
+/** Feather icon names used by capability tiles. Extend this union when adding new tiles. */
+export type ExperienceTileIcon = 'layers' | 'cpu' | 'briefcase' | 'smartphone';
+
+export interface ExperienceTile {
+  icon: ExperienceTileIcon;
+  title: string;
+  desc: string;
+}
+
+export const experienceTiles: ExperienceTile[] = [
+  {
+    icon: 'layers',
+    title: 'End-to-End Design',
+    desc: 'From early-stage research and strategy through to production-ready UI.',
+  },
+  {
+    icon: 'cpu',
+    title: 'AI-Augmented Work',
+    desc: 'I design, prototype, and build with AI tools — moving from idea to real, fast.',
+  },
+  {
+    icon: 'briefcase',
+    title: 'Enterprise & Scale',
+    desc: 'Deep experience shipping complex B2B products used by thousands of teams.',
+  },
+  {
+    icon: 'smartphone',
+    title: 'Mobile-First Thinking',
+    desc: 'Built native and hybrid apps across consumer and business contexts.',
+  },
+];
+
 export const disciplines = [
   'User Research',
   'Cross-functional Collaboration',
