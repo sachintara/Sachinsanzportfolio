@@ -164,6 +164,22 @@ export default function Home() {
         {/* ── Hero ── */}
         <section className="relative min-h-[100dvh] flex items-center px-6 md:px-16 lg:px-24 pt-24 overflow-hidden">
           <PremiumHeroBg />
+
+          {/* Gradient fade: hero indigo → white stats strip */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: "160px",
+              background: "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 55%, rgba(255,255,255,1) 100%)",
+              pointerEvents: "none",
+              zIndex: 5,
+            }}
+          />
+
           <div className="relative z-10 w-full max-w-3xl">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -231,7 +247,7 @@ export default function Home() {
         </section>
 
         {/* ── Stats Strip ── */}
-        <section className="bg-white py-16 px-6 md:px-16 lg:px-24" style={{ borderTop: "1px solid hsl(var(--border) / 0.5)" }}>
+        <section className="bg-white py-16 px-6 md:px-16 lg:px-24">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
