@@ -1,0 +1,2 @@
+- [PDF processing & image extraction](pdf-processing.md) — pymupdf (fitz 1.25.2) is pre-installed; no pip needed. Use `python3` directly.
+- [Portfolio public asset paths](portfolio-asset-paths.md) — images in `artifacts/portfolio/public/images/` are served at root-relative `/images/...` (not `/portfolio/images/...`); Vite BASE_PATH handles the prefix transparently.

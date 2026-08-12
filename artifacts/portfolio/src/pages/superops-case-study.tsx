@@ -122,292 +122,6 @@ function TribalGapDiagram() {
   );
 }
 
-// ─── Diagram: Ticket with embedded runbook widget ─────────────────────────────
-function TicketWidgetDiagram() {
-  const steps = [
-    { label: "Check if runbook is relevant", done: false },
-    { label: "Reply — Email Acknowledgement", done: true },
-    { label: "Associate Task — Initiate Workstation...", done: false },
-    { label: "Run Script — Create-ADUser.ps1", done: false },
-    { label: "Refer to IT Doc — Access card ASIA", done: false },
-    { label: "Closing actions (Update field · Send reply)", done: false },
-  ];
-  return (
-    <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "28px 0", fontSize: 12 }}>
-      <div style={{ padding: "9px 14px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>Runbook widget embedded in ticket — INSIGHTS panel · New employee onboarding · Stellar Solutions</div>
-      <div className="cs-ticket-grid">
-        {/* Main ticket area */}
-        <div style={{ padding: 14, borderRight: `1px solid ${border}` }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, flexWrap: "wrap" as const }}>
-            <span style={{ background: red, color: "white", fontSize: 9, fontWeight: 700, padding: "2px 7px", borderRadius: 3 }}>CRITICAL</span>
-            <span style={{ fontSize: 12, fontWeight: 600, color: txtPrimary }}>New employee: Varun Rameshan</span>
-          </div>
-          <div style={{ fontSize: 10, color: txtMuted, marginBottom: 12 }}>
-            #201215-0004 · Stark Industries · West Coast · 7h 20m ·{" "}
-            <span style={{ background: blueLt, color: blue, padding: "1px 6px", borderRadius: 3, fontWeight: 500 }}>In progress</span>
-          </div>
-          <div style={{ background: surfaceAlt, border: `1px solid ${border}`, borderRadius: 6, padding: 12, fontSize: 10, color: txtSecondary }}>
-            <div style={{ fontSize: 10, fontWeight: 600, color: txtPrimary, marginBottom: 6 }}>Posted by Micheal Scott Tech · 31 Jan 2024 04:25 PM</div>
-            <div>Hello, Varun joining the design team as Lead designer</div>
-          </div>
-          <div style={{ marginTop: 12, padding: 10, background: "#fff3cd", border: "1px solid #ffc107", borderRadius: 6, fontSize: 10, color: "#856404" }}>
-            📬 Reply Composer — Email Acknowledgement template is pre-filled. Technician can edit before sending to requester.
-          </div>
-        </div>
-        {/* Sidebar */}
-        <div className="cs-ticket-sidebar" style={{ padding: 12, background: "#fafafa" }}>
-          <div style={{ fontSize: 9, fontWeight: 700, color: txtMuted, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 8 }}>TICKET INFO</div>
-          <div style={{ fontSize: 10, color: txtSecondary, marginBottom: 10, lineHeight: 1.9 }}>
-            <div><span style={{ color: txtMuted }}>Status:</span> <span style={{ color: blue }}>Waiting for app..</span></div>
-            <div><span style={{ color: txtMuted }}>Runbook:</span> <span style={{ color: txtPrimary, fontWeight: 500 }}>Employee Onboarding</span></div>
-            <div><span style={{ color: txtMuted }}>Agent:</span> Hedy Carlson</div>
-            <div><span style={{ color: txtMuted }}>Client:</span> Acme Industries</div>
-          </div>
-          <div style={{ fontSize: 9, fontWeight: 700, color: txtMuted, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 8, borderTop: `1px solid ${border}`, paddingTop: 8 }}>INSIGHTS — RUNBOOK WIDGET</div>
-          <div style={{ background: surface, border: `1px solid ${border}`, borderRadius: 6, padding: 10 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-              <span style={{ fontSize: 10, fontWeight: 600, color: txtPrimary }}>New Employee Onboarding</span>
-              <span style={{ fontSize: 9, color: blue, fontWeight: 500, background: blueLt, padding: "2px 6px", borderRadius: 10 }}>1 of 6</span>
-            </div>
-            <div style={{ display: "flex", flexDirection: "column" as const, gap: 4 }}>
-              {steps.map((s, i) => (
-                <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 5, padding: 5, background: s.done ? greenBg : surfaceAlt, border: s.done ? `1px solid ${greenBd}` : "none", borderRadius: 4, fontSize: 10 }}>
-                  <span style={{ color: s.done ? green : txtMuted, flexShrink: 0 }}>{s.done ? "✓" : "☐"}</span>
-                  <span style={{ color: s.done ? green : txtSecondary, fontWeight: s.done ? 500 : 400 }}>{s.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Diagram: Builder canvas ───────────────────────────────────────────────────
-function BuilderCanvasDiagram() {
-  const nodeStyle = (active = false): React.CSSProperties => ({
-    background: surface,
-    border: `1.5px solid ${active ? blue : border}`,
-    borderRadius: 6,
-    padding: "9px 11px",
-    minWidth: 118,
-    flex: "0 0 auto",
-  });
-  const Arrow = () => (
-    <div style={{ display: "flex", flexDirection: "column" as const, alignItems: "center", flexShrink: 0 }}>
-      <div style={{ width: 24, height: 1, background: "#bbb" }} />
-      <div style={{ fontFamily: mono, fontSize: 8, color: txtMuted, whiteSpace: "nowrap" as const, margin: "2px 0" }}>Upon Completion: Unlock</div>
-      <div style={{ width: 24, height: 1, background: "#bbb" }} />
-    </div>
-  );
-  const stepTypes = [
-    ["Add Checklist Item", true], ["Associate task", false], ["Run Script", false],
-    ["Refer to IT Doc", false], ["Send a Reply", false], ["Request Approval", false],
-    ["Update Ticket Field", false], ["Side Conversation", false], ["Add Note", false],
-  ];
-  return (
-    <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "24px 0", fontSize: 12 }}>
-      <div style={{ padding: "9px 14px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>Runbook builder — Employee Onboarding · Applied to Stellar Solutions</div>
-      <div className="cs-builder-outer">
-        {/* Sidebar */}
-        <div className="cs-builder-sidebar">
-          <div style={{ fontSize: 8, fontWeight: 700, color: txtMuted, letterSpacing: "0.08em", textTransform: "uppercase" as const, marginBottom: 9 }}>RUNBOOK STEPS</div>
-          <div style={{ display: "flex", flexDirection: "column" as const, gap: 5, fontSize: 10, color: txtSecondary }}>
-            {stepTypes.map(([label, active]) => (
-              <div key={label as string} style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                <span style={{ width: 11, height: 11, border: `1.5px solid ${active ? blue : "#ccc"}`, borderRadius: 2, display: "inline-block", flexShrink: 0, background: active ? blueLt : "transparent" }} />
-                <span style={{ color: active ? blue : txtSecondary, fontWeight: active ? 600 : 400 }}>{label as string}</span>
-              </div>
-            ))}
-            <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 2 }}>
-              <span style={{ width: 11, height: 11, border: "1.5px solid #f97316", borderRadius: 2, display: "inline-block", flexShrink: 0, background: "#fff3ed" }} />
-              <span style={{ color: "#9a3a0a", fontWeight: 500 }}>Auto Action</span>
-            </div>
-          </div>
-        </div>
-        {/* Canvas */}
-        <div className="cs-canvas-area">
-          {/* Sequential row */}
-          <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 500, marginBottom: 8 }}>
-            <div style={nodeStyle()}>
-              <div style={{ fontSize: 8, color: txtMuted, marginBottom: 2 }}>Checklist</div>
-              <div style={{ fontSize: 10, color: txtPrimary, lineHeight: 1.4 }}>Cross-check employee details before initiating steps</div>
-            </div>
-            <Arrow />
-            <div style={nodeStyle()}>
-              <div style={{ fontSize: 8, color: txtMuted, marginBottom: 2 }}>Associate Task</div>
-              <div style={{ fontSize: 10, color: txtPrimary, lineHeight: 1.4 }}>Initiate Workstation and access card Procurement</div>
-            </div>
-            <Arrow />
-            <div style={nodeStyle()}>
-              <div style={{ fontSize: 8, color: txtMuted, marginBottom: 2 }}>Run Script</div>
-              <div style={{ fontSize: 10, color: txtPrimary, lineHeight: 1.4 }}>Create-ADUser.ps1<br /><span style={{ fontSize: 9, color: txtMuted }}>Variables: firstname, lastname</span></div>
-            </div>
-            <Arrow />
-            <div style={nodeStyle()}>
-              <div style={{ fontSize: 8, color: txtMuted, marginBottom: 2 }}>Send a Reply</div>
-              <div style={{ fontSize: 10, color: txtPrimary, lineHeight: 1.4 }}>Email Acknowledgement - Employee onboarding</div>
-            </div>
-            <div style={{ background: blue, borderRadius: "50%", width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, color: "white", fontWeight: 700, flexShrink: 0 }}>+</div>
-          </div>
-          {/* Parallel row */}
-          <div style={{ display: "flex", gap: 6, alignItems: "flex-start", marginTop: 6, paddingTop: 6, borderTop: `1px dashed ${border}` }}>
-            <div style={nodeStyle()}>
-              <div style={{ fontSize: 8, color: txtMuted, marginBottom: 2 }}>Refer to IT Doc</div>
-              <div style={{ fontSize: 10, color: txtPrimary, lineHeight: 1.4 }}>Access card - ASIA: Vendor list</div>
-            </div>
-            <div style={{ background: "#fef3ed", border: "1.5px solid #f97316", borderRadius: 6, padding: "9px 11px", minWidth: 160 }}>
-              <div style={{ fontSize: 8, color: "#9a3a0a", marginBottom: 2, fontWeight: 600 }}>Auto Action — Closing Actions</div>
-              <div style={{ fontSize: 9, color: txtSecondary, lineHeight: 1.5 }}>Update Ticket Field — WS Status: Configured<br />Send a Reply — Workstation Setup Completed</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="cs-scroll-hint">← scroll to see full canvas →</div>
-      <div style={{ padding: "7px 14px", background: surfaceAlt, borderTop: `1px solid ${border}`, fontSize: 10, color: txtMuted, fontStyle: "italic" }}>Horizontal chain = sequential · "Upon Completion: Unlock" on arrows · Vertical grouping = parallel/independent · Orange = Auto Action (bulk)</div>
-    </div>
-  );
-}
-
-// ─── Diagram: Three execution modes ───────────────────────────────────────────
-function ExecutionModesDiagram() {
-  const allSteps = ["Check if runbook is relevant", "Create-ADUser.ps1", "Email Acknowledgement", "Initiate Workstation"];
-  return (
-    <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "24px 0", fontSize: 12 }}>
-      <div style={{ padding: "9px 14px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>Three widget execution modes — New Employee Onboarding</div>
-      <div className="cs-3col" style={{ gap: 0 }}>
-        {/* Free Flow */}
-        <div className="cs-3col-border-right" style={{ borderRight: `1px solid ${border}` }}>
-          <div style={{ padding: "8px 12px", background: greenBg, borderBottom: `1px solid ${greenBd}`, fontSize: 10, fontWeight: 600, color: green, textTransform: "uppercase" as const, letterSpacing: "0.06em" }}>Free flow list</div>
-          <div style={{ padding: "7px 12px", fontSize: 10, color: txtMuted, borderBottom: `1px solid ${border}` }}>All steps active — any order</div>
-          <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column" as const, gap: 5 }}>
-            {allSteps.map(s => (
-              <div key={s} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 8px", background: surface, border: `1px solid ${border}`, borderRadius: 5 }}>
-                <span style={{ fontSize: 10, color: txtPrimary }}>{s}</span>
-                <span style={{ background: blue, color: "white", padding: "2px 6px", borderRadius: 3, fontSize: 9 }}>▶</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        {/* Sequential */}
-        <div className="cs-3col-border-right" style={{ borderRight: `1px solid ${border}` }}>
-          <div style={{ padding: "8px 12px", background: "#eff6ff", borderBottom: "1px solid #93c5fd", fontSize: 10, fontWeight: 600, color: "#1d4ed8", textTransform: "uppercase" as const, letterSpacing: "0.06em" }}>Sequential flow list</div>
-          <div style={{ padding: "7px 12px", fontSize: 10, color: txtMuted, borderBottom: `1px solid ${border}` }}>Strict order — only first active</div>
-          <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column" as const, gap: 5 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 8px", background: surface, border: `1.5px solid ${blue}`, borderRadius: 5 }}>
-              <span style={{ fontSize: 10, color: blue, fontWeight: 500 }}>{allSteps[0]}</span>
-              <span style={{ background: blue, color: "white", padding: "2px 6px", borderRadius: 3, fontSize: 9 }}>▶</span>
-            </div>
-            {allSteps.slice(1).map(s => (
-              <div key={s} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 8px", background: surfaceAlt, border: `1px solid ${border}`, borderRadius: 5, opacity: 0.55 }}>
-                <span style={{ fontSize: 10, color: txtMuted }}>{s}</span>
-                <span style={{ background: border, color: "#aaa", padding: "2px 6px", borderRadius: 3, fontSize: 9 }}>🔒</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        {/* Partially sequential */}
-        <div>
-          <div style={{ padding: "8px 12px", background: amberBg, borderBottom: `1px solid ${amberBd}`, fontSize: 10, fontWeight: 600, color: amber, textTransform: "uppercase" as const, letterSpacing: "0.06em" }}>Partially sequential</div>
-          <div style={{ padding: "7px 12px", fontSize: 10, color: txtMuted, borderBottom: `1px solid ${border}` }}>Some free, some dependent</div>
-          <div style={{ padding: "10px 12px", display: "flex", flexDirection: "column" as const, gap: 5 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 8px", background: surface, border: `1.5px solid ${blue}`, borderRadius: 5 }}>
-              <span style={{ fontSize: 10, color: blue, fontWeight: 500 }}>{allSteps[0]}</span>
-              <span style={{ background: blue, color: "white", padding: "2px 6px", borderRadius: 3, fontSize: 9 }}>▶</span>
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 8px", background: surface, border: `1px solid ${border}`, borderRadius: 5 }}>
-              <span style={{ fontSize: 10, color: txtPrimary }}>{allSteps[1]}</span>
-              <span style={{ background: blue, color: "white", padding: "2px 6px", borderRadius: 3, fontSize: 9 }}>▶</span>
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 8px", background: amberBg, border: `1px solid ${amberBd}`, borderRadius: 5, opacity: 0.75 }}>
-              <span style={{ fontSize: 10, color: amber }}>{allSteps[2]}</span>
-              <span style={{ background: "#fef3c7", border: `1px solid ${amberBd}`, color: amber, padding: "2px 5px", borderRadius: 3, fontSize: 8 }}>⚠ depends on step 1</span>
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 8px", background: surface, border: `1px solid ${border}`, borderRadius: 5 }}>
-              <span style={{ fontSize: 10, color: txtPrimary }}>Access card request</span>
-              <span style={{ background: blue, color: "white", padding: "2px 6px", borderRadius: 3, fontSize: 9 }}>▶</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style={{ padding: "7px 14px", background: surfaceAlt, borderTop: `1px solid ${border}`, fontSize: 10, color: txtMuted, fontStyle: "italic" }}>Tooltip on blocked steps: "Prior step had to be completed to execute this step"</div>
-    </div>
-  );
-}
-
-// ─── Diagram: Widget progress states ──────────────────────────────────────────
-function WidgetProgressDiagram() {
-  const col1 = [
-    { st: "pending", label: "Check if runbook is relevant" },
-    { st: "done", label: "Reply — Email Acknowledgement" },
-    { st: "pending", label: "Associate Task — Workstation..." },
-    { st: "pending", label: "Run Script — Create-ADUser.ps1" },
-    { st: "pending", label: "Refer to IT Doc — Access card" },
-    { st: "pending", label: "Closing actions" },
-  ];
-  const col2 = [
-    { st: "done", label: "Check if runbook is relevant" },
-    { st: "done", label: "Reply — Email Acknowledgement" },
-    { st: "cancelled", label: "Associate Task — Cancelled" },
-    { st: "inprogress", label: "Run Script — Inprogress on WIN-34" },
-    { st: "pending", label: "Refer to IT Doc — Access card" },
-    { st: "pending", label: "Closing actions" },
-  ];
-  const col3 = [
-    { st: "done", label: "Check if runbook is relevant" },
-    { st: "done", label: "Reply — Email Acknowledgement" },
-    { st: "done", label: "Associate Task — Workstation" },
-    { st: "done", label: "Run Script — Create-ADUser.ps1" },
-    { st: "pending", label: "Refer to IT Doc — Access card" },
-    { st: "pending", label: "Closing actions" },
-  ];
-  const stateStyle = (st: string): React.CSSProperties => {
-    if (st === "done") return { background: greenBg, border: `1px solid ${greenBd}` };
-    if (st === "cancelled") return { background: redBg, border: `1px solid ${redBd}` };
-    if (st === "inprogress") return { background: "#eff6ff", border: "1px solid #93c5fd" };
-    return { background: surfaceAlt };
-  };
-  const stateIcon = (st: string) => {
-    if (st === "done") return <span style={{ color: green, flexShrink: 0 }}>✓</span>;
-    if (st === "cancelled") return <span style={{ color: red, flexShrink: 0 }}>✕</span>;
-    if (st === "inprogress") return <span style={{ color: "#1d4ed8", flexShrink: 0 }}>⟳</span>;
-    return <span style={{ color: txtMuted, flexShrink: 0 }}>☐</span>;
-  };
-  const stateColor = (st: string) => {
-    if (st === "done") return green;
-    if (st === "cancelled") return red;
-    if (st === "inprogress") return "#1d4ed8";
-    return txtSecondary;
-  };
-  const cols = [
-    { title: "1 of 6 completed", steps: col1 },
-    { title: "3 of 6 — script in progress", steps: col2 },
-    { title: "4 of 6 completed", steps: col3 },
-  ];
-  return (
-    <div style={{ border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden", margin: "24px 0", fontSize: 12 }}>
-      <div style={{ padding: "9px 14px", background: surfaceAlt, borderBottom: `1px solid ${border}`, fontSize: 10, fontWeight: 600, color: txtSecondary, letterSpacing: "0.06em", textTransform: "uppercase" as const }}>Widget execution — New Employee Onboarding · Runbook progress states</div>
-      <div className="cs-3col" style={{ gap: 0 }}>
-        {cols.map((col, ci) => (
-          <div key={ci} className={ci < 2 ? "cs-3col-border-right" : ""} style={{ borderRight: ci < 2 ? `1px solid ${border}` : "none", padding: 12 }}>
-            <div style={{ fontSize: 9, fontWeight: 600, color: txtMuted, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 6 }}>{col.title}</div>
-            <div style={{ display: "flex", flexDirection: "column" as const, gap: 4 }}>
-              {col.steps.map((s, si) => (
-                <div key={si} style={{ display: "flex", alignItems: "flex-start", gap: 5, padding: 5, borderRadius: 4, fontSize: 10, ...stateStyle(s.st) }}>
-                  {stateIcon(s.st)}
-                  <span style={{ color: stateColor(s.st), fontWeight: s.st === "done" || s.st === "inprogress" ? 500 : 400 }}>{s.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      <div style={{ padding: "7px 14px", background: surfaceAlt, borderTop: `1px solid ${border}`, fontSize: 10, color: txtMuted, fontStyle: "italic" }}>Step states: Completed (green ✓) · In progress (blue ⟳) · Cancelled (red ✕) · Pending (grey ☐)</div>
-    </div>
-  );
-}
-
 // ─── Main component ────────────────────────────────────────────────────────────
 export default function SuperopsCaseStudy() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -552,8 +266,8 @@ export default function SuperopsCaseStudy() {
               <P style={{ marginBottom: 0 }}><strong>Why:</strong> By making the runbook an execution state within the ticket — not a document alongside it — we eliminated the gap entirely. The technician doesn't read and then act; they are guided through actions as they work.</P>
               <TradeOff>An execution model requires structured data — node types, dependency states, completion tracking, audit trails — rather than rich text. Engineering scope expanded substantially. Making this case required showing that a better document would still fail for the same structural reason existing documents were failing.</TradeOff>
             </div>
-            <TicketWidgetDiagram />
-            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginTop: -12, fontStyle: "italic" }}>Runbook embedded in ticket's INSIGHTS panel · 1 of 6 steps completed · technician never leaves the ticket context</p>
+            <img src="/images/superops/ticket-widget.png" alt="Shipped UI — Runbook widget embedded in the ticket INSIGHTS panel" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "28px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 28, fontStyle: "italic" }}>Shipped UI — Runbook widget embedded in the ticket's INSIGHTS panel · technician never leaves the ticket context</p>
 
             {/* Decision 02 */}
             <div style={{ border: `1px solid ${border}`, borderRadius: 10, padding: 28, margin: "48px 0 32px", background: surface, boxShadow: "0 1px 3px rgba(0,30,80,0.04)" }}>
@@ -568,8 +282,10 @@ export default function SuperopsCaseStudy() {
               <P style={{ marginBottom: 0 }}><strong>What I chose:</strong> Sequential (horizontal, left-to-right): completing one node unlocks the next. Parallel (vertical, top-to-bottom): nodes are independent. Three widget execution modes: Free Flow, Sequential, Partially Sequential.</P>
               <TradeOff>Managers must understand two layout modes. Mitigated by defaulting to parallel for new runbooks — sequential is opt-in.</TradeOff>
             </div>
-            <BuilderCanvasDiagram />
-            <ExecutionModesDiagram />
+            <img src="/images/superops/builder-canvas.png" alt="Runbook builder — sidebar with all step types and canvas showing node layout" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 24, fontStyle: "italic" }}>Runbook builder — step type palette (sidebar) · sequential node chain with "Upon Completion: Unlock" arrows · parallel nodes drop below</p>
+            <img src="/images/superops/execution-modes.png" alt="Three widget execution modes — Free flow, Sequential, Partially Sequential" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "8px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 8, fontStyle: "italic" }}>Three execution modes as seen by the technician · Sequential locks steps until prior is complete ("Complete the previous action to proceed")</p>
 
             {/* Decision 03 */}
             <div style={{ border: `1px solid ${border}`, borderRadius: 10, padding: 28, margin: "48px 0 24px", background: surface, boxShadow: "0 1px 3px rgba(0,30,80,0.04)" }}>
@@ -591,6 +307,8 @@ export default function SuperopsCaseStudy() {
               ))}
             </div>
             <TradeOff>Managers must classify each step. Mitigated by defaulting to Checklist (lowest commitment) and surfacing Bulk Action only when explicitly navigated to.</TradeOff>
+            <img src="/images/superops/run-script-variables.png" alt="Run Script node — Windows/Mac/Linux script selection with runtime variable mapping to ticket fields" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "28px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 0, fontStyle: "italic" }}>Action Node depth — Run Script with cross-platform support (Win/Mac/Linux) · runtime variables bound to ticket fields at authoring time</p>
           </Section>
 
           {/* 05 — Solution */}
@@ -605,7 +323,8 @@ export default function SuperopsCaseStudy() {
                 <p style={{ fontSize: 14, color: txtSecondary, lineHeight: 1.7, marginBottom: 0 }}>{b.desc}</p>
               </div>
             ))}
-            <WidgetProgressDiagram />
+            <img src="/images/superops/widget-progress.png" alt="Widget execution — preserving order after completion, showing various progress states" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 0, fontStyle: "italic" }}>Widget execution in the ticket — completed steps (strikethrough), in-progress script with "Check output" link, cancelled step shown in-line</p>
           </Section>
 
           {/* 06 — Validation */}
