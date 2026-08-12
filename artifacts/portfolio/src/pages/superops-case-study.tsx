@@ -282,8 +282,8 @@ export default function SuperopsCaseStudy() {
               <P style={{ marginBottom: 0 }}><strong>What I chose:</strong> Sequential (horizontal, left-to-right): completing one node unlocks the next. Parallel (vertical, top-to-bottom): nodes are independent. Three widget execution modes: Free Flow, Sequential, Partially Sequential.</P>
               <TradeOff>Managers must understand two layout modes. Mitigated by defaulting to parallel for new runbooks — sequential is opt-in.</TradeOff>
             </div>
-            <img src="/images/superops/builder-canvas.png" alt="Runbook builder — sidebar with all step types and canvas showing node layout" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
-            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 24, fontStyle: "italic" }}>Runbook builder — step type palette (sidebar) · sequential node chain with "Upon Completion: Unlock" arrows · parallel nodes drop below</p>
+            <img src="/images/superops/builder-canvas-final.png" alt="Shipped builder — sequential node canvas with Upon Completion: Unlock arrows and parallel nodes below" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 24, fontStyle: "italic" }}>Shipped builder — horizontal chain = sequential ("Upon Completion: Unlock") · nodes dropped below = parallel/independent · drag to reorder</p>
             <img src="/images/superops/execution-modes.png" alt="Three widget execution modes — Free flow, Sequential, Partially Sequential" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "8px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 8, fontStyle: "italic" }}>Three execution modes as seen by the technician · Sequential locks steps until prior is complete ("Complete the previous action to proceed")</p>
 
@@ -323,8 +323,11 @@ export default function SuperopsCaseStudy() {
                 <p style={{ fontSize: 14, color: txtSecondary, lineHeight: 1.7, marginBottom: 0 }}>{b.desc}</p>
               </div>
             ))}
-            <img src="/images/superops/widget-progress.png" alt="Widget execution — preserving order after completion, showing various progress states" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
-            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 0, fontStyle: "italic" }}>Widget execution in the ticket — completed steps (strikethrough), in-progress script with "Check output" link, cancelled step shown in-line</p>
+            <div style={{ fontFamily: mono, fontSize: 11, fontWeight: 600, color: blue, letterSpacing: "0.04em", textTransform: "uppercase" as const, margin: "40px 0 12px" }}>Ticket + Runbook in action</div>
+            <img src="/images/superops/ticket-reply-action.png" alt="Step executed — Send Reply action triggered from runbook, reply composer pre-populated in the ticket" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "0 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 20, fontStyle: "italic" }}>Action Node triggered — "Email Acknowledgement" reply template surfaces directly in the ticket composer · technician reviews and sends without leaving the ticket</p>
+            <img src="/images/superops/widget-progress.png" alt="Widget execution states — completed steps, in-progress script, cancelled step shown in-line" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "0 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 0, fontStyle: "italic" }}>Widget execution states — completed (strikethrough), in-progress script with "Check output" link, cancelled step shown in-line</p>
           </Section>
 
           {/* 06 — Validation */}
