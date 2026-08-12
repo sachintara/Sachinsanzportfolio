@@ -41,11 +41,12 @@ function PremiumHeroBg() {
 }
 
 // Per-project visual identity: gradient + accent used in the card thumbnail
-const projectVisuals: Record<string, { gradient: string; accent: string }> = {
-  aya:                  { gradient: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)", accent: "#a0a0ff" },
-  "kissflow-app-builder": { gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)", accent: "#6b9fff" },
+const projectVisuals: Record<string, { gradient: string; accent: string; thumbnail?: string }> = {
+  aya:                    { gradient: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)", accent: "#a0a0ff" },
+  "kissflow-app-builder": { gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)", accent: "#6b9fff", thumbnail: "/images/kissflow-app-builder-thumbnail.png" },
   "kissflow-onboarding":  { gradient: "linear-gradient(135deg, #2d1b69 0%, #11998e 100%)", accent: "#7fffd4" },
   "kissflow-hrm":         { gradient: "linear-gradient(135deg, #4b2354 0%, #c94b4b 100%)", accent: "#ffb3b3" },
+  "superops-runbooks":    { gradient: "linear-gradient(135deg, #0c1e3c 0%, #0057e6 60%, #1a3a6e 100%)", accent: "#60a5fa", thumbnail: "/images/superops-thumbnail.png" },
 };
 
 const stats = [
@@ -302,23 +303,35 @@ export default function Home() {
                         className="relative overflow-hidden"
                         style={{ aspectRatio: "16/9", background: vis.gradient }}
                       >
-                        {/* Decorative grid lines — editorial texture */}
-                        <div
-                          className="absolute inset-0 opacity-10"
-                          style={{
-                            backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px)`,
-                          }}
-                        />
-                        {/* Glow orb */}
-                        <div
-                          className="absolute rounded-full"
-                          style={{
-                            width: "60%", height: "60%",
-                            top: "20%", left: "30%",
-                            background: `radial-gradient(circle, ${vis.accent}33 0%, transparent 70%)`,
-                            filter: "blur(30px)",
-                          }}
-                        />
+                        {/* Real thumbnail — shown when provided */}
+                        {vis.thumbnail && (
+                          <img
+                            src={vis.thumbnail}
+                            alt={project.title}
+                            className="absolute inset-0 w-full h-full object-cover"
+                          />
+                        )}
+                        {/* Decorative grid lines — gradient placeholder only */}
+                        {!vis.thumbnail && (
+                          <div
+                            className="absolute inset-0 opacity-10"
+                            style={{
+                              backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px)`,
+                            }}
+                          />
+                        )}
+                        {/* Glow orb — gradient placeholder only */}
+                        {!vis.thumbnail && (
+                          <div
+                            className="absolute rounded-full"
+                            style={{
+                              width: "60%", height: "60%",
+                              top: "20%", left: "30%",
+                              background: `radial-gradient(circle, ${vis.accent}33 0%, transparent 70%)`,
+                              filter: "blur(30px)",
+                            }}
+                          />
+                        )}
                         {/* Project index number */}
                         <div
                           className="absolute top-5 left-6 font-mono text-xs font-medium tracking-widest"
