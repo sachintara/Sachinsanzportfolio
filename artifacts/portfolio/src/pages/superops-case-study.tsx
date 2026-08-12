@@ -130,9 +130,17 @@ export default function SuperopsCaseStudy() {
     <div style={{ background: "#f5f5f5", fontFamily: "'Inter', -apple-system, sans-serif", WebkitFontSmoothing: "antialiased", minHeight: "100vh" }}>
       <style dangerouslySetInnerHTML={{ __html: RESPONSIVE_CSS }} />
 
-      {/* Cover — title + one-line intro only; all metadata lives in Project Context */}
+      {/* Cover */}
       <header style={{ background: surface, borderBottom: `1px solid ${border}`, padding: "96px 24px 72px" }}>
         <div style={{ maxWidth: 720, margin: "0 auto" }}>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            style={{ fontFamily: mono, fontSize: 11, fontWeight: 500, color: txtMuted, letterSpacing: "0.02em", marginBottom: 24 }}
+          >
+            SuperOps · 2025 · Cross-functional team · Web · PSA/RMM SaaS
+          </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -145,10 +153,18 @@ export default function SuperopsCaseStudy() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            style={{ fontSize: 18, fontWeight: 400, color: txtSecondary, lineHeight: 1.65, maxWidth: 560, marginBottom: 0 }}
+            style={{ fontSize: 18, fontWeight: 400, color: txtSecondary, lineHeight: 1.65, maxWidth: 560, marginBottom: 32 }}
           >
             Turning tribal knowledge into executable workflows — redesigning how MSP technicians resolve tickets.
           </motion.p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            <div style={{ fontSize: 14, fontWeight: 500, color: txtPrimary, marginBottom: 4 }}>Sachin Raj — Lead Product Designer</div>
+            <div style={{ fontFamily: mono, fontSize: 11, color: txtMuted }}>Shipped 2025 · Sole design owner</div>
+          </motion.div>
         </div>
       </header>
 
@@ -279,7 +295,7 @@ export default function SuperopsCaseStudy() {
                 <li><strong>Pure drag-to-canvas:</strong> Maximum flexibility. No structural guidance — managers could produce illegible runbooks.</li>
                 <li><strong style={{ color: blue }}>Hybrid node-canvas:</strong> Two layout modes that communicate logic through visual structure. <strong>CHOSEN.</strong></li>
               </ul>
-              <P style={{ marginBottom: 0 }}><strong>What I chose:</strong> Sequential (horizontal, left-to-right): completing one node unlocks the next. Parallel (vertical, top-to-bottom): nodes are independent. Three widget execution modes: Free Flow, Sequential, Partially Sequential.</P>
+              <P style={{ marginBottom: 0 }}><strong>What I chose:</strong> Sequential (horizontal, left-to-right): completing one node unlocks the next — "Upon Completion: Unlock" arrow between nodes. Parallel (vertical, top-to-bottom): nodes are independent. Three widget execution modes: Free Flow (all steps active simultaneously), Sequential (only the first step active — completing it unlocks the next), Partially Sequential (some steps free, some dependent — with "Prior step had to be completed to execute this step" tooltip on blocked steps).</P>
               <TradeOff>Managers must understand two layout modes. Mitigated by defaulting to parallel for new runbooks — sequential is opt-in.</TradeOff>
             </div>
             <img src="/images/superops/builder-canvas-final.png" alt="Shipped builder — sequential node canvas with Upon Completion: Unlock arrows and parallel nodes below" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
@@ -325,7 +341,7 @@ export default function SuperopsCaseStudy() {
           <Section num="05 — Solution">
             <H2>What we built — two interfaces sharing one data model</H2>
             {[
-              { label: "The Builder (Manager)", desc: "A node-based canvas where managers design runbooks. Ten step types available from a left sidebar. Nodes arranged sequentially (horizontal, 'Upon Completion: Unlock' arrows) or in parallel (vertical, independent). Applied to specific client accounts." },
+              { label: "The Builder (Manager)", desc: "A node-based canvas where managers design runbooks. Ten step types available from a left sidebar. Nodes arranged sequentially (horizontal, 'Upon Completion: Unlock' arrows) or in parallel (vertical, independent). One-to-one dependency logic in v1. Applied to specific client accounts (e.g. Stellar Solutions)." },
               { label: "The Widget (Technician)", desc: "An execution panel embedded directly in the ticket INSIGHTS section. Displays the runbook name, a progress counter ('1 of 6 Completed'), and a flat checklist of steps with action type labels. Every step is manually marked complete. Bulk actions fire automatically with pre-execution warning. Each action node surfaces the relevant interface in-context." },
             ].map(b => (
               <div key={b.label} style={{ margin: "24px 0", padding: 24, background: surfaceAlt, borderRadius: 10, border: `1px solid ${border}` }}>
