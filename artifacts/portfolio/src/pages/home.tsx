@@ -31,10 +31,10 @@ function PremiumHeroBg() {
         background: "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, transparent 30%, rgba(0,0,0,0.15) 100%)",
       }} />
 
-      {/* Right-edge fade — hides Jitter watermark, blends into page background */}
+      {/* Right-edge fade — hides Jitter watermark, blends into page background (theme-aware) */}
       <div style={{
         position: "absolute", inset: 0, pointerEvents: "none",
-        background: "linear-gradient(to right, transparent 65%, rgba(255,255,255,0.35) 80%, rgba(255,255,255,0.80) 90%, rgba(255,255,255,1) 100%)",
+        background: "linear-gradient(to right, transparent 65%, hsl(var(--background) / 0.35) 80%, hsl(var(--background) / 0.80) 90%, hsl(var(--background)) 100%)",
       }} />
     </div>
   );
@@ -58,7 +58,7 @@ const stats = [
 export default function Home() {
   return (
     <div
-      className="min-h-screen text-gray-900 relative selection:bg-indigo-200 selection:text-indigo-900"
+      className="min-h-screen relative"
       style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
     >
       {/* Animated Gradient Orbs */}
@@ -130,7 +130,7 @@ export default function Home() {
             >
               <div
                 className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
-                style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
+                style={{ border: "1px solid hsl(var(--border))", color: "hsl(var(--foreground-subtle))" }}
               >
                 {HOME_EYEBROW_BADGE}
               </div>
@@ -165,9 +165,9 @@ export default function Home() {
                     whileHover={{ scale: 1.03 }}
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium text-sm cursor-pointer"
                     style={{
-                      border: "1px solid rgba(20,20,40,0.25)",
+                      border: "1px solid hsl(var(--foreground) / 0.2)",
                       color: "hsl(var(--foreground))",
-                      background: "rgba(255,255,255,0.5)",
+                      background: "hsl(var(--foreground) / 0.07)",
                       backdropFilter: "blur(8px)",
                     }}
                   >

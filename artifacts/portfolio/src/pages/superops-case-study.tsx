@@ -10,7 +10,7 @@ const RESPONSIVE_CSS = `
   .cs-tribal-grid { display: grid; grid-template-columns: 1fr 1px 1fr; }
   .cs-ticket-grid { display: grid; grid-template-columns: 1fr 240px; }
   .cs-builder-outer { display: flex; }
-  .cs-builder-sidebar { width: 152px; background: #f8fafc; border-right: 1px solid #e5e5e5; padding: 11px; flex-shrink: 0; }
+  .cs-builder-sidebar { width: 152px; background: hsl(var(--surface-alt)); border-right: 1px solid hsl(var(--border)); padding: 11px; flex-shrink: 0; }
   .cs-canvas-area { flex: 1; padding: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .cs-scroll-hint { display: none; }
 
@@ -20,33 +20,33 @@ const RESPONSIVE_CSS = `
     .cs-tribal-grid { grid-template-columns: 1fr; }
     .cs-tribal-divider { display: none !important; }
     .cs-ticket-grid { grid-template-columns: 1fr; }
-    .cs-ticket-sidebar { border-left: none !important; border-top: 1px solid #e5e5e5; }
+    .cs-ticket-sidebar { border-left: none !important; border-top: 1px solid hsl(var(--border)); }
     .cs-builder-outer { flex-direction: column; }
-    .cs-builder-sidebar { width: 100% !important; border-right: none !important; border-bottom: 1px solid #e5e5e5; }
+    .cs-builder-sidebar { width: 100% !important; border-right: none !important; border-bottom: 1px solid hsl(var(--border)); }
     .cs-canvas-area { overflow-x: auto; }
-    .cs-scroll-hint { display: block; text-align: center; font-size: 10px; color: #888; padding: 4px 14px 8px; font-style: italic; }
-    .cs-3col-border-right { border-right: none !important; border-bottom: 1px solid #e5e5e5; }
+    .cs-scroll-hint { display: block; text-align: center; font-size: 10px; color: hsl(var(--muted-foreground)); padding: 4px 14px 8px; font-style: italic; }
+    .cs-3col-border-right { border-right: none !important; border-bottom: 1px solid hsl(var(--border)); }
   }
 `;
 
-// ─── Colour tokens ─────────────────────────────────────────────────────────────
+// ─── Colour tokens — CSS-var-aware so light + dark mode both work ───────────────
 const blue    = "#0057e6";
-const blueLt  = "#e8f1fd";
+const blueLt  = "rgba(0, 87, 230, 0.10)";   // was #e8f1fd — translucent so dark bg works
 const green   = "#15803d";
-const greenBg = "#f0fdf4";
-const greenBd = "#a7e8c3";
+const greenBg = "rgba(21, 128, 61, 0.10)";   // was #f0fdf4
+const greenBd = "rgba(21, 128, 61, 0.30)";   // was #a7e8c3
 const red     = "#dc2626";
-const redBg   = "#fef2f2";
-const redBd   = "#fca5a5";
+const redBg   = "rgba(220, 38, 38, 0.10)";   // was #fef2f2
+const redBd   = "rgba(220, 38, 38, 0.30)";   // was #fca5a5
 const amber   = "#92400e";
-const amberBg = "#fefce8";
-const amberBd = "#fcd34d";
-const surface  = "#ffffff";
-const surfaceAlt = "#f8fafc";
-const border   = "#e5e5e5";
-const txtPrimary   = "#1a1a1a";
-const txtSecondary = "#555";
-const txtMuted     = "#888";
+const amberBg = "rgba(217, 119, 6, 0.10)";   // was #fefce8
+const amberBd = "rgba(217, 119, 6, 0.35)";   // was #fcd34d
+const surface     = "hsl(var(--card))";
+const surfaceAlt  = "hsl(var(--surface-alt))";
+const border      = "hsl(var(--border))";
+const txtPrimary  = "hsl(var(--foreground))";
+const txtSecondary = "hsl(var(--foreground-subtle))";
+const txtMuted    = "hsl(var(--muted-foreground))";
 const mono = "'JetBrains Mono', monospace";
 
 // ─── Primitives ────────────────────────────────────────────────────────────────

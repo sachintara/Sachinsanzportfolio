@@ -92,8 +92,8 @@ export function Navbar() {
       <motion.header
         className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-16 lg:px-24 py-5"
         style={{
-          background: "#ffffff",
-          backdropFilter: "none",
+          background: "hsl(var(--background) / 0.92)",
+          backdropFilter: "blur(20px) saturate(1.4)",
           WebkitBackdropFilter: "blur(20px) saturate(1.4)",
           borderBottom: "1px solid hsl(var(--border) / 0.35)",
           transition: "background 0.35s ease",
