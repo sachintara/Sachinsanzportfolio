@@ -1,5 +1,5 @@
 /** Single source of truth for Sachin's contact details and social URLs. */
-export const SACHIN_EMAIL = 'hello@sachin.design';
+export const SACHIN_EMAIL = 'sachinraj.sekar@gmail.com';
 export const SACHIN_LINKEDIN = 'https://linkedin.com/in/sachindesigner';
 /** Dribbble account exists at this handle but is not yet public; update once the designer account is approved. */
 export const SACHIN_DRIBBBLE = 'https://dribbble.com/sachindesigner';

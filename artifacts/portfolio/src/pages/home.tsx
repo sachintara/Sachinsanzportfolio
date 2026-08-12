@@ -1,9 +1,9 @@
 import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Linkedin, Twitter } from "lucide-react";
+import { ArrowRight, Linkedin } from "lucide-react";
 import { projects } from "@/data/projects";
-import { SACHIN_LINKEDIN, SACHIN_TWITTER, HOME_EYEBROW_BADGE } from "@workspace/content";
+import { SACHIN_LINKEDIN, HOME_EYEBROW_BADGE } from "@workspace/content";
 
 // ─── Video hero background ────────────────────────────────────────────────────
 function PremiumHeroBg() {
@@ -282,14 +282,14 @@ export default function Home() {
                   accent: "#a0a0ff",
                 };
                 return (
-                  <Link key={project.id} href={`/work/${project.slug}`} data-testid={`link-project-${project.slug}`}>
+                  <Link key={project.id} href={`/work/${project.slug}`} data-testid={`link-project-${project.slug}`} style={{ display: "block", height: "100%" }}>
                     <motion.article
                       initial={{ opacity: 0, y: 40 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-60px" }}
                       transition={{ duration: 0.65, delay: i * 0.1 }}
                       whileHover={{ y: -6, transition: { duration: 0.3, ease: "easeOut" } }}
-                      className="group cursor-pointer flex flex-col overflow-hidden"
+                      className="group cursor-pointer flex flex-col h-full overflow-hidden"
                       style={{
                         borderRadius: "20px",
                         background: "hsl(var(--card))",
@@ -436,9 +436,6 @@ export default function Home() {
             <div className="flex gap-10" style={{ color: "hsl(var(--surface-dark-subtle))" }}>
               <a href={SACHIN_LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-white transition-colors">
                 <Linkedin size={26} />
-              </a>
-              <a href={SACHIN_TWITTER} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="hover:text-white transition-colors">
-                <Twitter size={26} />
               </a>
             </div>
           </div>

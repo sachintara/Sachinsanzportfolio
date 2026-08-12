@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { SACHIN_EMAIL, SACHIN_LINKEDIN, SACHIN_TWITTER } from "@workspace/content";
+import { SACHIN_EMAIL, SACHIN_LINKEDIN } from "@workspace/content";
 
 export function Footer() {
   return (
@@ -31,7 +31,6 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <span className="text-muted-foreground mb-1">Elsewhere</span>
             <a href={SACHIN_LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
-            <a href={SACHIN_TWITTER} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Twitter</a>
           </div>
           <div className="flex flex-col gap-3">
             <span className="text-muted-foreground mb-1">Navigation</span>
@@ -42,7 +41,7 @@ export function Footer() {
         </div>
       </div>
       <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center text-xs text-muted-foreground">
-        <p>© {new Date().getFullYear()} Alex Chen. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Sachin. All rights reserved.</p>
         <p className="mt-2 md:mt-0">Typeset in Playfair Display & DM Sans</p>
       </div>
     </footer>
