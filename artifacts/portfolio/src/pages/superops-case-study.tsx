@@ -283,7 +283,17 @@ export default function SuperopsCaseStudy() {
               <TradeOff>Managers must understand two layout modes. Mitigated by defaulting to parallel for new runbooks — sequential is opt-in.</TradeOff>
             </div>
             <img src="/images/superops/builder-canvas-final.png" alt="Shipped builder — sequential node canvas with Upon Completion: Unlock arrows and parallel nodes below" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
-            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 24, fontStyle: "italic" }}>Shipped builder — horizontal chain = sequential ("Upon Completion: Unlock") · nodes dropped below = parallel/independent · drag to reorder</p>
+            <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 20, fontStyle: "italic" }}>Shipped builder — horizontal chain = sequential ("Upon Completion: Unlock") · nodes dropped below = parallel/independent · drag to reorder</p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "0 0 8px" }}>
+              <div>
+                <img src="/images/superops/builder-action-picker.jpg" alt="Builder empty state — Select action dropdown listing all 11 node types" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+                <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", margin: "8px 0 0", fontStyle: "italic" }}>Empty canvas · "Select action" picker exposes all 11 node types with distinct icons</p>
+              </div>
+              <div>
+                <img src="/images/superops/builder-node-canvas.jpg" alt="Populated builder — vertical list of real nodes, Request Approval tooltip, Upon Completion: Unlock connector" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+                <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", margin: "8px 0 0", fontStyle: "italic" }}>Live runbook — checklist, script, and approval nodes · tooltip shows role assignment · "Upon Completion: Unlock" connector visible</p>
+              </div>
+            </div>
             <img src="/images/superops/execution-modes.png" alt="Three widget execution modes — Free flow, Sequential, Partially Sequential" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "8px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 8, fontStyle: "italic" }}>Three execution modes as seen by the technician · Sequential locks steps until prior is complete ("Complete the previous action to proceed")</p>
 
