@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -74,43 +74,230 @@ const RESPONSIVE_CSS = `
   }
 `;
 
-// ─── Phone Mockup — static screenshot inside phone frame ──────────────────────
-function PhoneMockup() {
+// ─── Phone Screens ─────────────────────────────────────────────────────────────
+function LoginScreen() {
   return (
-    <div style={{ width: 260, height: 540, background: "#111827", borderRadius: 42, padding: 10, boxShadow: "0 28px 56px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05) inset", position: "relative" }}>
+    <div style={{ background: "#0d1219", padding: "48px 20px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, height: "100%" }}>
+      <div style={{ width: 44, height: 44, background: gradBlue, borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 20, fontWeight: 700, marginTop: 16 }}>م</div>
+      <div style={{ color: "#fff", fontSize: 20, fontWeight: 700, textAlign: "center" }}>Mal · مال</div>
+      <div style={{ color: "#9ca3af", fontSize: 11, textAlign: "center", lineHeight: 1.4 }}>Your Shariah-compliant AI banking companion</div>
+      <div style={{ background: "#1f2937", color: "#6b7280", fontSize: 10, padding: "4px 10px", borderRadius: 12 }}>🏦 CBUAE Regulated</div>
+      <div style={{ width: 60, height: 60, border: "2px solid #2563eb", borderRadius: 15, display: "flex", alignItems: "center", justifyContent: "center", marginTop: 8 }}>
+        <div style={{ width: 28, height: 28, border: "2px solid #2563eb", borderRadius: 7 }} />
+      </div>
+      <div style={{ color: "#6b7280", fontSize: 10 }}>Sign in with Face ID</div>
+      <div style={{ color: "#4b5563", fontSize: 10, display: "flex", alignItems: "center", gap: 8, width: "100%" }}>
+        <div style={{ flex: 1, height: 1, background: "#1f2937" }} /> OR <div style={{ flex: 1, height: 1, background: "#1f2937" }} />
+      </div>
+      <div style={{ width: "100%", background: "#1a2035", border: "1px solid #1f2937", borderRadius: 8, padding: "9px 13px", fontSize: 12, color: "#6b7280" }}>demo@mal.ae</div>
+      <div style={{ width: "100%", background: "#1a2035", border: "1px solid #1f2937", borderRadius: 8, padding: "9px 13px", fontSize: 12, color: "#6b7280" }}>••••••••</div>
+      <div style={{ width: "100%", background: gradBlue, color: "#fff", borderRadius: 11, padding: "11px", fontSize: 13, fontWeight: 600, textAlign: "center" }}>Sign In</div>
+    </div>
+  );
+}
+
+function HomeScreen() {
+  return (
+    <div style={{ background: "#f8fafc", padding: "48px 14px 80px", height: "100%", position: "relative" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+        <span style={{ fontSize: 14, fontWeight: 600, color: "#111827" }}>Good morning, Khalid 👋</span>
+        <div style={{ width: 26, height: 26, background: gradBlue, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 11, fontWeight: 700 }}>م</div>
+      </div>
+      <div style={{ background: "#0d1219", borderRadius: 14, padding: 18, marginBottom: 18 }}>
+        <div style={{ fontSize: 10, color: "#9ca3af" }}>Current Balance</div>
+        <div style={{ fontFamily: mono, fontSize: 22, fontWeight: 600, color: "#fff", margin: "3px 0" }}>AED 12,480.50</div>
+        <div style={{ fontSize: 9, color: "#6b7280" }}>CBUAE Regulated · Shariah-Compliant</div>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 8, marginBottom: 18 }}>
+        {[{ icon: "↗", label: "Send" }, { icon: "⚡", label: "Pay Bills" }, { icon: "💳", label: "Cards" }, { icon: "🏦", label: "Accounts" }].map(a => (
+          <div key={a.label} style={{ textAlign: "center" }}>
+            <div style={{ width: 34, height: 34, background: "rgba(0,87,230,0.10)", borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 4px", fontSize: 13 }}>{a.icon}</div>
+            <div style={{ fontSize: 9, color: "#6b7280" }}>{a.label}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ fontSize: 11, fontWeight: 600, color: "#111827", marginBottom: 8 }}>Recent transactions</div>
+      {[{ icon: "🛒", name: "Groceries", amt: "-AED 145", pos: false }, { icon: "🚗", name: "Salik Toll", amt: "-AED 4", pos: false }, { icon: "💰", name: "Salary", amt: "+AED 12,000", pos: true }].map(t => (
+        <div key={t.name} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 0", borderBottom: "1px solid #f3f4f6" }}>
+          <div style={{ width: 26, height: 26, background: "#f3f4f6", borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11 }}>{t.icon}</div>
+          <div style={{ flex: 1, fontSize: 11, fontWeight: 500, color: "#111827" }}>{t.name}</div>
+          <span style={{ fontFamily: mono, fontSize: 11, fontWeight: 500, color: t.pos ? "#059669" : "#111827" }}>{t.amt}</span>
+        </div>
+      ))}
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "#fff", borderTop: "1px solid #e5e7eb", display: "flex", justifyContent: "space-around", alignItems: "center", padding: "8px 0 20px" }}>
+        {[{ icon: "🏠", label: "Home", active: true }, { icon: "📊", label: "Accounts" }, { icon: null, label: "A", center: true }, { icon: "💳", label: "Cards" }, { icon: "📄", label: "Bills" }].map((n: any, i) =>
+          n.center ? (
+            <div key={i} style={{ width: 34, height: 34, background: gradBlue, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 13, fontWeight: 700, marginTop: -10, boxShadow: "0 4px 12px rgba(0,87,230,0.3)" }}>A</div>
+          ) : (
+            <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, fontSize: 9, color: n.active ? blue : "#6b7280" }}>
+              <div style={{ fontSize: 13 }}>{n.icon}</div>{n.label}
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  );
+}
+
+function AyaScreen() {
+  return (
+    <div style={{ background: "#f8fafc", padding: "48px 14px 60px", height: "100%", position: "relative" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
+        <span style={{ fontSize: 15, color: "#111827" }}>←</span>
+        <div style={{ flex: 1, textAlign: "center" }}>
+          <div style={{ fontSize: 13, fontWeight: 600, color: "#111827" }}>Aya</div>
+          <div style={{ fontSize: 9, color: "#6b7280" }}>AI Banking Companion</div>
+        </div>
+      </div>
+      <div style={{ width: 30, height: 30, background: gradBlue, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 12, fontWeight: 700, margin: "0 auto 10px" }}>A</div>
+      <div style={{ background: "#fff", borderRadius: "14px 14px 14px 4px", padding: "11px 13px", fontSize: 11, color: "#111827", lineHeight: 1.6, boxShadow: "0 1px 4px rgba(0,0,0,0.05)", marginBottom: 10 }}>
+        Good morning, Khalid. Your salary arrived yesterday — AED 12,000. Want to see where last month's money went?
+      </div>
+      <div style={{ textAlign: "right", marginBottom: 10 }}>
+        <span style={{ display: "inline-block", background: blue, color: "#fff", fontSize: 11, fontWeight: 500, padding: "7px 12px", borderRadius: "14px 14px 4px 14px" }}>Yes, show me →</span>
+      </div>
+      <div style={{ background: "#fff", borderRadius: "14px 14px 14px 4px", padding: "11px 13px", fontSize: 11, color: "#111827", lineHeight: 1.6, boxShadow: "0 1px 4px rgba(0,0,0,0.05)", marginBottom: 10 }}>
+        June was your best savings month in 3 months. You spent AED 8,200 — AED 800 less than May. Dining was up 20% though.
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        {["Tell me more", "What about Zakat?", "How much can I send home?"].map(c => (
+          <span key={c} style={{ fontSize: 10, padding: "5px 9px", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 13, color: "#4b5563" }}>{c}</span>
+        ))}
+      </div>
+      <div style={{ position: "absolute", bottom: 28, left: 14, right: 14, background: "#fff", border: "1px solid #e5e7eb", borderRadius: 18, padding: "9px 13px", fontSize: 11, color: "#9ca3af" }}>Ask Aya anything...</div>
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "#fff", borderTop: "1px solid #e5e7eb", display: "flex", justifyContent: "space-around", alignItems: "center", padding: "8px 0 20px" }}>
+        {[{ icon: "🏠", label: "Home" }, { icon: "📊", label: "Accounts" }, { center: true }, { icon: "💳", label: "Cards" }, { icon: "📄", label: "Bills" }].map((n: any, i) =>
+          n.center ? (
+            <div key={i} style={{ width: 34, height: 34, background: gradBlue, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 13, fontWeight: 700, marginTop: -10, boxShadow: "0 4px 12px rgba(0,87,230,0.3)", outline: "3px solid rgba(0,87,230,0.25)", outlineOffset: 2 }}>A</div>
+          ) : (
+            <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, fontSize: 9, color: "#6b7280" }}>
+              <div style={{ fontSize: 13 }}>{n.icon}</div>{n.label}
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  );
+}
+
+function BillsScreen() {
+  return (
+    <div style={{ background: "#f8fafc", padding: "48px 14px 80px", height: "100%", position: "relative" }}>
+      <div style={{ fontSize: 14, fontWeight: 600, color: "#111827", marginBottom: 36, textAlign: "center" }}>Pay Bills</div>
+      <div style={{ textAlign: "center", padding: "20px 0" }}>
+        <div style={{ width: 52, height: 52, background: positiveBg, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 10px", fontSize: 22 }}>✓</div>
+        <div style={{ fontSize: 13, fontWeight: 600, color: "#111827", marginBottom: 3 }}>All bills paid</div>
+        <div style={{ fontSize: 11, color: "#6b7280" }}>Nothing due right now</div>
+      </div>
+      <div style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 11, padding: 13, marginTop: 20, display: "flex", gap: 9, alignItems: "flex-start" }}>
+        <div style={{ width: 22, height: 22, background: gradBlue, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>A</div>
+        <div style={{ fontSize: 11, color: "#374151", lineHeight: 1.5 }}>Just say "pay my DEWA bill" in the chat — Aya handles it in seconds.</div>
+      </div>
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "#fff", borderTop: "1px solid #e5e7eb", display: "flex", justifyContent: "space-around", alignItems: "center", padding: "8px 0 20px" }}>
+        {[{ icon: "🏠", label: "Home" }, { icon: "📊", label: "Accounts" }, { center: true }, { icon: "💳", label: "Cards" }, { icon: "📄", label: "Bills", active: true }].map((n: any, i) =>
+          n.center ? (
+            <div key={i} style={{ width: 34, height: 34, background: gradBlue, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 13, fontWeight: 700, marginTop: -10, boxShadow: "0 4px 12px rgba(0,87,230,0.3)" }}>A</div>
+          ) : (
+            <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, fontSize: 9, color: n.active ? blue : "#6b7280" }}>
+              <div style={{ fontSize: 13 }}>{n.icon}</div>{n.label}
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  );
+}
+
+function SendScreen() {
+  return (
+    <div style={{ background: "#f8fafc", padding: "48px 14px 80px", height: "100%", position: "relative" }}>
+      <div style={{ marginBottom: 14 }}>
+        <div style={{ fontSize: 13, color: "#111827", marginBottom: 3 }}>←</div>
+        <div style={{ fontSize: 13, fontWeight: 600, color: "#111827" }}>Send Money · Step 1 of 3</div>
+      </div>
+      <div style={{ display: "flex", gap: 5, marginBottom: 18 }}>
+        {[true, false, false].map((a, i) => <div key={i} style={{ width: 8, height: 8, borderRadius: "50%", background: a ? blue : "#e5e7eb" }} />)}
+      </div>
+      <div style={{ fontSize: 12, fontWeight: 500, color: "#111827", marginBottom: 8 }}>Who are you sending to?</div>
+      <div style={{ background: "#f3f4f6", border: "1px solid #e5e7eb", borderRadius: 9, padding: "9px 13px", fontSize: 11, color: "#9ca3af", marginBottom: 16 }}>Search name, IBAN, or phone</div>
+      <div style={{ fontSize: 10, color: "#9ca3af", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 9 }}>Saved Payees</div>
+      <div style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 11, padding: 13, display: "flex", alignItems: "center", gap: 11, marginBottom: 10 }}>
+        <div style={{ width: 34, height: 34, background: "rgba(0,87,230,0.10)", borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", color: blue, fontWeight: 700, fontSize: 13 }}>F</div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 12, fontWeight: 500, color: "#111827" }}>Family — India 🇮🇳</div>
+          <div style={{ fontSize: 10, color: "#9ca3af" }}>AED 1,500 / month</div>
+        </div>
+        <div style={{ background: blue, color: "#fff", fontSize: 10, fontWeight: 600, padding: "5px 11px", borderRadius: 7 }}>Transfer</div>
+      </div>
+      <div style={{ fontSize: 10, color: "#9ca3af", marginBottom: 10 }}>Rate: 1 AED = 22.8 INR · Arrives in 1–2 business days</div>
+      <div style={{ borderLeft: `3px solid ${blue}`, padding: "9px 11px", background: "rgba(0,87,230,0.08)", borderRadius: "0 7px 7px 0", fontSize: 11, color: "#374151", lineHeight: 1.5 }}>
+        Based on your balance, you can safely send up to <strong>AED 2,100</strong> this month.
+      </div>
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "#fff", borderTop: "1px solid #e5e7eb", display: "flex", justifyContent: "space-around", alignItems: "center", padding: "8px 0 20px" }}>
+        {[{ icon: "🏠", label: "Home" }, { icon: "📊", label: "Accounts" }, { center: true }, { icon: "💳", label: "Cards" }, { icon: "📄", label: "Bills" }].map((n: any, i) =>
+          n.center ? (
+            <div key={i} style={{ width: 34, height: 34, background: gradBlue, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 13, fontWeight: 700, marginTop: -10, boxShadow: "0 4px 12px rgba(0,87,230,0.3)" }}>A</div>
+          ) : (
+            <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, fontSize: 9, color: "#6b7280" }}>
+              <div style={{ fontSize: 13 }}>{n.icon}</div>{n.label}
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─── Screen routing ─────────────────────────────────────────────────────────────
+type ScreenId = "login" | "home" | "aya" | "bills" | "send";
+
+// Maps each data-section-id to the most relevant screen for that narrative beat
+const SCREEN_MAP: Record<string, ScreenId> = {
+  s01: "login",   // Context — the app's entry point; where every user starts
+  s02: "home",    // Problem — the dashboard that banks build but users don't need
+  s03: "bills",   // UAE Context — UAE-specific bill payment (DEWA, Etisalat, Du)
+  s04: "home",    // Competitive Analysis — the home screen gaps competitors miss
+  s05: "send",    // Persona — Khalid's highest-frequency pain point: remittance
+  s06: "home",    // Three Approaches — the final architecture puts home at centre
+  s07: "aya",     // Conversation Design — Aya's chat interface and patterns
+  s08: "aya",     // Principles — the rules governing every Aya response
+  s09: "home",    // What Was Built — the complete product, home as its anchor
+  s10: "aya",     // Challenges — conversation design is where the hard problems live
+  s11: "aya",     // Learnings — reflection on AI and conversation as a discipline
+  closing: "login", // Closing CTA — a full circle back to the beginning
+};
+
+// ─── Phone Mockup — cross-fade between screens as sections enter the viewport ──
+function PhoneMockup({ activeScreen }: { activeScreen: ScreenId }) {
+  const allScreens: [ScreenId, React.ReactNode][] = [
+    ["login", <LoginScreen />],
+    ["home",  <HomeScreen />],
+    ["aya",   <AyaScreen />],
+    ["bills", <BillsScreen />],
+    ["send",  <SendScreen />],
+  ];
+  return (
+    <div style={{ width: 260, height: 540, background: "#111827", borderRadius: 42, padding: 10, boxShadow: "0 28px 56px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05) inset" }}>
       <div style={{ width: "100%", height: "100%", borderRadius: 34, overflow: "hidden", position: "relative", background: "#0d1219" }}>
         {/* Dynamic Island */}
-        <div style={{ position: "absolute", top: 10, left: "50%", transform: "translateX(-50%)", width: 80, height: 24, background: "#111827", borderRadius: 12, zIndex: 10 }} />
+        <div style={{ position: "absolute", top: 10, left: "50%", transform: "translateX(-50%)", width: 80, height: 24, background: "#111827", borderRadius: 12, zIndex: 20 }} />
         {/* Home Indicator */}
-        <div style={{ position: "absolute", bottom: 6, left: "50%", transform: "translateX(-50%)", width: 88, height: 3, background: "rgba(255,255,255,0.25)", borderRadius: 2, zIndex: 10 }} />
-        {/* Screenshot — swap src for /images/aya-screenshot.png once provided */}
-        <img
-          src="/images/aya-screenshot.png"
-          alt="AYA prototype screenshot"
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-          onError={(e) => {
-            // Placeholder until real screenshot is uploaded
-            const el = e.currentTarget as HTMLImageElement;
-            el.style.display = "none";
-            const parent = el.parentElement;
-            if (parent && !parent.querySelector(".aya-ph")) {
-              const ph = document.createElement("div");
-              ph.className = "aya-ph";
-              Object.assign(ph.style, {
-                position: "absolute", inset: "0", display: "flex",
-                flexDirection: "column", alignItems: "center", justifyContent: "center",
-                gap: "12px", padding: "24px",
-                background: "linear-gradient(160deg,#0a1628,#0f1e2e)",
-              });
-              ph.innerHTML = `
-                <div style="width:44px;height:44px;background:linear-gradient(135deg,#0057e6,#7c3aed);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff">م</div>
-                <div style="color:#fff;font-size:14px;font-weight:700;text-align:center">Mal · مال</div>
-                <div style="color:#6b7280;font-size:11px;text-align:center;line-height:1.5">Screenshot coming soon</div>
-              `;
-              parent.appendChild(ph);
-            }
-          }}
-        />
+        <div style={{ position: "absolute", bottom: 6, left: "50%", transform: "translateX(-50%)", width: 88, height: 3, background: "rgba(255,255,255,0.25)", borderRadius: 2, zIndex: 20 }} />
+        {/* All screens stacked — only active is visible; CSS opacity gives the cross-fade */}
+        {allScreens.map(([id, node]) => (
+          <div
+            key={id}
+            style={{
+              position: "absolute", inset: 0, overflow: "hidden",
+              opacity: id === activeScreen ? 1 : 0,
+              transition: "opacity 0.55s ease",
+              pointerEvents: id === activeScreen ? "auto" : "none",
+              zIndex: id === activeScreen ? 2 : 1,
+            }}
+          >
+            {node}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -156,8 +343,31 @@ function openProto(e: React.MouseEvent<HTMLAnchorElement>) {
 
 // ─── Main component ────────────────────────────────────────────────────────────
 export default function AyaCaseStudy() {
+  const [activeScreen, setActiveScreen] = useState<ScreenId>("login");
+
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  // Switch the phone screen as each case-study section scrolls into view
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>("[data-section-id]");
+    const obs = new IntersectionObserver(
+      (entries) => {
+        // Pick the entry that is most centred in the viewport
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => Math.abs(0.5 - a.intersectionRatio) - Math.abs(0.5 - b.intersectionRatio));
+        if (visible.length > 0) {
+          const id = (visible[0].target as HTMLElement).dataset.sectionId;
+          if (id && SCREEN_MAP[id]) setActiveScreen(SCREEN_MAP[id]);
+        }
+      },
+      // rootMargin clips top nav + keeps the trigger zone in the upper-middle viewport
+      { threshold: [0.15, 0.35, 0.5], rootMargin: "-80px 0px -40% 0px" }
+    );
+    sections.forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
   }, []);
 
   return (
@@ -170,7 +380,7 @@ export default function AyaCaseStudy() {
         <div style={{ minWidth: 0 }}>
 
           {/* Header */}
-          <div style={{ marginBottom: 40 }}>
+          <div data-section-id="s01" style={{ marginBottom: 40 }}>
             <h1 style={{ fontSize: "clamp(40px, 6vw, 56px)", fontWeight: 800, letterSpacing: "-2px", color: txt, marginBottom: 10, lineHeight: 1.05 }}>AYA</h1>
             <p style={{ fontSize: 17, color: txtSub, lineHeight: 1.6, marginBottom: 10 }}>An AI-first banking experience for the UAE — an independent product exploration</p>
             <p style={{ fontSize: 13, color: txtMuted, marginBottom: 14 }}>Sachin Raj — Product Designer</p>
@@ -267,7 +477,7 @@ export default function AyaCaseStudy() {
           </div>
 
           {/* §01 — Context */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s02" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 01 — Context</SectionLabel>
             <H2>I wasn't looking for a brief. I was looking for a hard problem.</H2>
             <Body>A LinkedIn post about an AI Banking Assistant for an Abu Dhabi government bank caught my attention — not because of the brief, but because the underlying question was genuinely interesting: what would a banking experience actually look like if you designed it around AI from the beginning?</Body>
@@ -277,7 +487,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §02 — Problem */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s03" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 02 — Problem</SectionLabel>
             <H2>Banking apps are built for the bank, not the person.</H2>
             <Body>Most banking applications are ledgers with a navigation menu. They tell you what happened — they rarely help you understand what it means. Organised around the bank's product categories, not around how people actually think about their money.</Body>
@@ -303,7 +513,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §03 — UAE Context */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s04" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 03 — Context</SectionLabel>
             <H2>A specific geography creates specific design problems.</H2>
             <Body>The UAE's financial context creates five conditions that don't appear in most banking product discussions — and each represents a real design problem that existing products haven't solved.</Body>
@@ -334,7 +544,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §04 — Competitive Analysis */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s05" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 04 — Research</SectionLabel>
             <H2>What no competitor has solved.</H2>
             <Body>Six products were analysed across UAE and global markets. The research identified a consistent pattern: every product solves part of the problem, but none combine all of it.</Body>
@@ -379,7 +589,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §05 — Persona */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s06" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 05 — Persona</SectionLabel>
             <H2>Designing for one person, so you can design for many.</H2>
             <Body>Rather than working with abstract segments, one specific person was defined and held in mind throughout every decision — not as a limitation, but as a precision tool.</Body>
@@ -428,7 +638,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §06 — Approaches */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s07" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 06 — Approach</SectionLabel>
             <H2>Three attempts. Two that taught me more than the one that worked.</H2>
             <Body>Understanding exactly why something breaks is more valuable than getting it right by instinct. Three distinct architectures were explored. The two that didn't work were the most useful thinking done on the project.</Body>
@@ -509,7 +719,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §07 — Conversation Design */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s08" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 07 — Design</SectionLabel>
             <H2>Designing conversation is completely different from designing screens.</H2>
             <Body>Screen design has conventions — layouts, components, flows, states. Conversation doesn't work like that. A conversation is correct or wrong based on context that accumulated before it, on what the person was feeling, on what they expected the AI to know.</Body>
@@ -565,7 +775,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §08 — Principles */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s09" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 08 — Principles</SectionLabel>
             <H2>The rules I gave myself before touching any screen.</H2>
             <Body>Principles are only useful if they actually cut off options. Every principle here ruled something out.</Body>
@@ -591,7 +801,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §09 — What was built */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s10" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 09 — Output</SectionLabel>
             <H2>A complete product, not a concept.</H2>
 
@@ -628,7 +838,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* §10 — Challenges */}
-          <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
+          <section data-section-id="s11" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 10 — Challenges</SectionLabel>
             <H2>The problems I didn't know I'd have.</H2>
 
@@ -669,7 +879,7 @@ export default function AyaCaseStudy() {
           </section>
 
           {/* Closing CTA */}
-          <section style={{ marginBottom: 32 }}>
+          <section data-section-id="closing" style={{ marginBottom: 32 }}>
             <div style={{ textAlign: "center", padding: "36px 22px", background: surface, border: `1px solid ${border}`, borderRadius: 11 }}>
               <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 10, color: txt }}>Read enough. Now try it yourself.</h2>
               <p style={{ maxWidth: 480, margin: "0 auto 22px", color: txtSub, fontSize: 14, lineHeight: 1.65 }}>
@@ -693,7 +903,7 @@ export default function AyaCaseStudy() {
         </div>
         {/* ─── RIGHT: Sticky phone column ─────────────────────────────────────── */}
         <div className="aya-phone-col">
-          <PhoneMockup />
+          <PhoneMockup activeScreen={activeScreen} />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, width: "100%" }}>
             <a
               href={PROTO_URL}
