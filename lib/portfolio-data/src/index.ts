@@ -94,7 +94,7 @@ export const projects: Project[] = [
   {
     id: "aya",
     slug: "aya",
-    title: "Aya — AI Companion for Islamic Banking",
+    title: "AYA — An AI-First Banking Experience for the UAE",
     role: "Product Designer",
     year: "2024",
     category: "AI Product Design",
