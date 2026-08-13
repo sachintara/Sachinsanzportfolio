@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 
 // Per-project visual identity — mirrors home.tsx so the pages feel like one system
 const projectVisuals: Record<string, { gradient: string; accent: string; thumbnail?: string }> = {
-  aya:                    { gradient: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)", accent: "#a0a0ff" },
+  aya:                    { gradient: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)", accent: "#a0a0ff", thumbnail: "/images/aya-thumbnail.png" },
   "kissflow-app-builder": { gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)", accent: "#6b9fff", thumbnail: "/images/kissflow-app-builder-thumbnail.png" },
   "kissflow-onboarding":  { gradient: "linear-gradient(135deg, #2d1b69 0%, #11998e 100%)", accent: "#7fffd4" },
   "kissflow-hrm":         { gradient: "linear-gradient(135deg, #4b2354 0%, #c94b4b 100%)", accent: "#ffb3b3" },
