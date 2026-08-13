@@ -369,6 +369,78 @@ export default function AyaCaseStudy() {
             </div>
           </div>
 
+          {/* ─── Live Prototype CTA ─────────────────────────────────────────────── */}
+          <div style={{
+            margin: "0 0 56px",
+            borderRadius: 14,
+            overflow: "hidden",
+            position: "relative",
+            background: "linear-gradient(160deg, #0a1628 0%, #0d1b38 60%, #0f1e2e 100%)",
+            border: "1px solid rgba(0,87,230,0.25)",
+            boxShadow: "0 0 0 1px rgba(255,255,255,0.04) inset, 0 24px 48px rgba(0,0,0,0.25)",
+          }}>
+            {/* Ambient glow */}
+            <div style={{ position: "absolute", top: -60, left: "50%", transform: "translateX(-50%)", width: 300, height: 180, background: "rgba(0,87,230,0.12)", borderRadius: "50%", filter: "blur(40px)", pointerEvents: "none" }} />
+
+            <div style={{ padding: "36px 36px 32px", position: "relative", zIndex: 1 }}>
+              {/* Top row */}
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
+                <div style={{ width: 36, height: 36, background: gradBlue, borderRadius: 9, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 18, fontWeight: 700, flexShrink: 0 }}>م</div>
+                <div>
+                  <div style={{ color: "#fff", fontSize: 14, fontWeight: 600, lineHeight: 1.2 }}>Mal · مال</div>
+                  <div style={{ fontFamily: mono, fontSize: 10, color: "rgba(255,255,255,0.4)", letterSpacing: "0.5px", textTransform: "uppercase" }}>AI Banking Companion · Interactive Prototype</div>
+                </div>
+                <span style={{ marginLeft: "auto", fontFamily: mono, fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "1px", background: positiveBg, border: `1px solid ${positiveBd}`, color: positiveFg, padding: "4px 10px", borderRadius: 20, flexShrink: 0 }}>Live ↗</span>
+              </div>
+
+              {/* Headline */}
+              <h2 style={{ fontSize: "clamp(20px, 3vw, 26px)", fontWeight: 700, color: "#fff", margin: "0 0 10px", letterSpacing: "-0.3px", lineHeight: 1.2 }}>
+                Experience AYA before reading about it.
+              </h2>
+              <p style={{ fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: "0 0 24px", maxWidth: 500 }}>
+                This is a fully interactive, high-fidelity prototype — not a slide deck or a mockup image. Tap the Aya tab, ask about spending, request a remittance. Every flow is connected. Every response is intentional.
+              </p>
+
+              {/* Stats row */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 20, marginBottom: 26 }}>
+                {[
+                  { n: "42", l: "screens" },
+                  { n: "19", l: "conversation flows" },
+                  { n: "15", l: "patterns" },
+                ].map(s => (
+                  <div key={s.n} style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
+                    <span style={{ fontFamily: mono, fontSize: 22, fontWeight: 600, color: "#fff" }}>{s.n}</span>
+                    <span style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>{s.l}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* CTA */}
+              <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
+                <a
+                  href="https://effulgent-rabanadas-44064e.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex", alignItems: "center", gap: 10,
+                    background: gradBlue, color: "#fff",
+                    fontSize: 15, fontWeight: 600, textDecoration: "none",
+                    padding: "13px 32px", borderRadius: 10,
+                    boxShadow: "0 4px 20px rgba(0,87,230,0.45)",
+                    transition: "opacity 0.2s, transform 0.15s",
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.opacity = "0.88"; e.currentTarget.style.transform = "translateY(-1px)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.opacity = "1"; e.currentTarget.style.transform = "translateY(0)"; }}
+                >
+                  Launch Live Prototype <ArrowRight size={16} />
+                </a>
+                <span style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>
+                  Opens in a new tab · No sign-up · Simulated data
+                </span>
+              </div>
+            </div>
+          </div>
+
           {/* §01 — Context */}
           <section style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 01 — Context</SectionLabel>
