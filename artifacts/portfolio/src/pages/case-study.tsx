@@ -5,6 +5,7 @@ import { projects } from "@/data/projects";
 import { ArrowRight } from "lucide-react";
 import KissflowCaseStudy from "./kissflow-case-study";
 import SuperopsCaseStudy from "./superops-case-study";
+import AyaCaseStudy from "./aya-case-study";
 
 export default function CaseStudy() {
   const [, params] = useRoute("/work/:slug");
@@ -23,6 +24,10 @@ export default function CaseStudy() {
 
   if (params?.slug === "superops-runbooks") {
     return <SuperopsCaseStudy />;
+  }
+
+  if (params?.slug === "aya") {
+    return <AyaCaseStudy />;
   }
 
   if (!project) {

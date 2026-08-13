@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYA — AI Banking Companion | Sachin Raj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #0057e6;
+  --blue-light: #e8f1ff;
+  --blue-border: #a3c9ff;
+  --dark: #0d1219;
+  --dark-mid: #1a2035;
+  --dark-card: #1f2937;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-light: #9ca3af;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
+  --page-bg: #f9fafb;
+  --positive-fg: #059669;
+  --positive-bg: #ecfdf5;
+  --positive-border: #a7f3d0;
+  --caution-fg: #d97706;
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --critical-fg: #dc2626;
+  --critical-bg: #fef2f2;
+  --critical-border: #fca5a5;
+  --info-fg: #2563eb;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+  --shadow-sm: 0 1px 3px rgba(13,18,25,0.06);
+  --shadow-md: 0 4px 12px rgba(13,18,25,0.08);
+  --shadow-lg: 0 12px 40px rgba(13,18,25,0.12);
+  --gradient-blue: linear-gradient(135deg, #0057e6, #7c3aed);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 64px;
+  align-items: start;
+}
+
+.content-column {
+  min-width: 0;
+}
+
+.phone-column {
+  position: sticky;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Phone Frame */
+.phone-frame {
+  width: 300px;
+  height: 620px;
+  background: #111827;
+  border-radius: 44px;
+  padding: 12px;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05) inset;
+  position: relative;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  position: relative;
+  background: var(--dark);
+}
+
+.dynamic-island {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 28px;
+  background: #111827;
+  border-radius: 14px;
+  z-index: 10;
+}
+
+.home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  z-index: 10;
+}
+
+.phone-screen-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  font-family: 'Inter', sans-serif;
+  display: none;
+}
+
+.phone-screen-content::-webkit-scrollbar { display: none; }
+
+.phone-screen-content.active { display: block; }
+
+/* Phone CTA */
+.phone-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.phone-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gradient-blue);
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(0,87,230,0.3);
+}
+
+.phone-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0,87,230,0.4);
+}
+
+.phone-disclaimer {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+/* Case Study Header */
+.case-header {
+  margin-bottom: 48px;
+}
+
+.case-header h1 {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.case-header .subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.case-header .author {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.disclaimer-banner {
+  background: var(--caution-bg);
+  border: 1px solid var(--caution-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--caution-fg);
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+
+/* Stat Row */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 56px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.stat-item .number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--blue);
+  display: block;
+}
+
+.stat-item .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-transform: lowercase;
+}
+
+/* Sections */
+.case-section {
+  margin-bottom: 64px;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.case-section h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.case-section p {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  max-width: 640px;
+}
+
+/* Callout */
+.callout {
+  border-left: 3px solid var(--blue);
+  background: var(--blue-light);
+  padding: 16px 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 24px 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Contrast Cards */
+.contrast-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.contrast-card {
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.contrast-card.standard {
+  background: var(--surface-alt);
+}
+
+.contrast-card.question {
+  background: var(--blue-light);
+  border-color: var(--blue-border);
+}
+
+.contrast-card h4 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.contrast-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Numbered Cards */
+.numbered-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.numbered-card {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.numbered-card .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  padding-top: 2px;
+}
+
+.numbered-card .content h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.numbered-card .content p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Tables */
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 13px;
+}
+
+.comp-table th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border);
+}
+
+.comp-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.comp-table td:first-child {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Gap Callout */
+.gap-callout {
+  background: var(--positive-bg);
+  border: 1px solid var(--positive-border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 24px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--positive-fg);
+}
+
+/* Quote Chips */
+.quote-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.quote-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Persona Card */
+.persona-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.persona-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.persona-card .role {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.persona-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.persona-card ul li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 4px 0;
+  padding-left: 16px;
+  position: relative;
+}
+
+.persona-card ul li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* Frustrations */
+.frustrations {
+  margin: 20px 0;
+}
+
+.frustrations li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 6px 0 6px 20px;
+  position: relative;
+  list-style: none;
+}
+
+.frustrations li::before {
+  content: '×';
+  position: absolute;
+  left: 0;
+  color: var(--critical-fg);
+  font-weight: 700;
+}
+
+/* Approach Cards */
+.approach-card {
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.approach-card.rejected {
+  border-left: 4px solid var(--critical-fg);
+}
+
+.approach-card.final {
+  border-left: 4px solid var(--positive-fg);
+}
+
+.approach-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.approach-badge.rejected {
+  background: var(--critical-bg);
+  color: var(--critical-fg);
+}
+
+.approach-badge.final {
+  background: var(--positive-bg);
+  color: var(--positive-fg);
+}
+
+.approach-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.approach-card .detail-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.approach-card .detail-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* WHY/WHAT/HOW annotation */
+.annotation-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  margin: 16px 0 24px 0;
+  font-size: 12px;
+}
+
+.annotation-card .ann-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.annotation-card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+}
+
+.annotation-card dt {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.annotation-card dd {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Pattern Chips */
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.pattern-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+}
+
+.pattern-chip .chip-num {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* State Machine */
+.state-machine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin: 24px 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.state-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--blue-light);
+  color: var(--blue);
+  border-radius: 12px;
+}
+
+.state-arrow {
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+/* Memory Tiers */
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.tier-card {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tier-card.highlight {
+  border-color: var(--critical-border);
+  background: var(--critical-bg);
+}
+
+.tier-card h5 {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.tier-card p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Principles Table */
+.principles-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 13px;
+}
+
+.principles-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+
+.principles-table td:first-child {
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 35%;
+}
+
+.principles-table td:last-child {
+  color: var(--text-secondary);
+}
+
+/* Built Stats */
+.built-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.built-stat {
+  text-align: center;
+  padding: 24px;
+  background: var(--dark);
+  border-radius: var(--radius);
+  color: #fff;
+}
+
+.built-stat .big-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 36px;
+  font-weight: 600;
+  display: block;
+}
+
+.built-stat .big-label {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* Flow lists */
+.flow-section {
+  margin: 20px 0;
+}
+
+.flow-section h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.flow-section p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Challenge Cards */
+.challenge-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.challenge-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.challenge-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.challenge-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Learning Grid */
+.learning-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.learning-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.learning-card .learn-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.learning-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.learning-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+/* Closing CTA */
+.closing-cta {
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 48px 0 24px;
+}
+
+.closing-cta h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  max-width: none;
+}
+
+.closing-cta p {
+  max-width: 500px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.cta-btn-large {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gradient-blue);
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 48px;
+  border-radius: var(--radius);
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(0,87,230,0.3);
+}
+
+.cta-btn-large:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,87,230,0.4);
+}
+
+.closing-secondary {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+.closing-disclaimer {
+  font-size: 11px;
+  color: var(--text-light);
+  text-align: center;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* Footer */
+.case-footer {
+  text-align: center;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+
+.case-footer .name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.case-footer .link {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.case-footer .avail {
+  font-size: 12px;
+  color: var(--blue);
+  margin-top: 4px;
+}
+
+/* Small Note */
+.note {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 16px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+
+/* Phone Screen Styles */
+.screen-dark {
+  background: #0d1219;
+  padding: 52px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+}
+
+.screen-light {
+  background: #f8fafc;
+  padding: 52px 16px 80px;
+  height: 100%;
+}
+
+.s-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gradient-blue);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 24px;
+}
+
+.s-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.s-subtitle {
+  color: #9ca3af;
+  font-size: 11px;
+  text-align: center;
+}
+
+.s-badge {
+  background: #1f2937;
+  color: #6b7280;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.s-faceid {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #2563eb;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 4px;
+}
+
+.s-faceid-inner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  position: relative;
+}
+
+.s-faceid-label {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.s-or {
+  color: #4b5563;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.s-or::before, .s-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #1f2937;
+}
+
+.s-input {
+  width: 100%;
+  background: #1a2035;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.s-btn-login {
+  width: 100%;
+  background: var(--gradient-blue);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Screen Home */
+.sh-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sh-greeting {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sh-logo {
+  width: 28px;
+  height: 28px;
+  background: var(--gradient-blue);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sh-balance-card {
+  background: #0d1219;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.sh-balance-label {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.sh-balance-amount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin: 4px 0;
+}
+
+.sh-balance-badge {
+  font-size: 9px;
+  color: #6b7280;
+}
+
+.sh-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sh-action {
+  text-align: center;
+}
+
+.sh-action-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--blue-light);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 4px;
+  font-size: 14px;
+}
+
+.sh-action-label {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.sh-transactions-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.sh-tx {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.sh-tx-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--surface-alt);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.sh-tx-info {
+  flex: 1;
+}
+
+.sh-tx-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.sh-tx-amount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.sh-tx-amount.negative { color: var(--text-primary); }
+.sh-tx-amount.positive { color: var(--positive-fg); }
+
+.sh-navbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0 24px;
+}
+
+.sh-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.sh-nav-item.active { color: var(--blue); }
+
+.sh-nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.sh-nav-aya {
+  width: 36px;
+  height: 36px;
+  background: var(--gradient-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: -12px;
+  box-shadow: 0 4px 12px rgba(0,87,230,0.3);
+}
+
+/* Screen Aya Chat */
+.sa-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sa-back { font-size: 16px; color: var(--text-primary); }
+
+.sa-title-area { flex: 1; text-align: center; }
+.sa-title-area h3 { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.sa-title-area span { font-size: 10px; color: var(--text-muted); }
+
+.sa-avatar {
+  width: 32px;
+  height: 32px;
+  background: var(--gradient-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 auto 12px;
+}
+
+.sa-bubble {
+  background: #fff;
+  border-radius: 16px 16px 16px 4px;
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  margin-bottom: 12px;
+}
+
+.sa-user-chip {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 16px 16px 4px 16px;
+  margin-bottom: 12px;
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+.sa-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.sa-chip {
+  font-size: 10px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-secondary);
+}
+
+.sa-input-bar {
+  position: absolute;
+  bottom: 28px;
+  left: 16px;
+  right: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 10px 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Screen Bills */
+.sb-topbar {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.sb-empty {
+  text-align: center;
+  padding: 24px 0;
+}
+
+.sb-empty-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--positive-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 24px;
+}
+
+.sb-empty h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.sb-empty p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sb-tip {
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 24px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.sb-tip-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--gradient-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sb-tip p {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Screen Send */
+.ss-topbar {
+  margin-bottom: 16px;
+}
+
+.ss-topbar .ss-back {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.ss-topbar h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ss-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.ss-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.ss-dot.active { background: var(--blue); }
+
+.ss-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.ss-search {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.ss-section-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.ss-payee {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ss-payee-avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--blue-light);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ss-payee-info { flex: 1; }
+
+.ss-payee-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.ss-payee-detail {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.ss-payee-btn {
+  background: var(--blue);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+.ss-rate {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.ss-aya-tip {
+  border-left: 3px solid var(--blue);
+  padding: 10px 12px;
+  background: var(--blue-light);
+  border-radius: 0 8px 8px 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .page-wrapper {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 24px 16px;
+  }
+  .phone-column {
+    position: static;
+    order: -1;
+  }
+  .phone-frame {
+    width: 260px;
+    height: 540px;
+    border-radius: 38px;
+  }
+  .phone-screen { border-radius: 30px; }
+  .dynamic-island { width: 76px; height: 24px; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .contrast-grid { grid-template-columns: 1fr; }
+  .pattern-grid { grid-template-columns: repeat(2, 1fr); }
+  .tier-grid { grid-template-columns: 1fr; }
+  .learning-grid { grid-template-columns: 1fr; }
+  .built-stats { grid-template-columns: 1fr; }
+  .case-header h1 { font-size: 40px; }
+}
+
+@media print {
+  body { background: #fff; }
+  .phone-column { display: none; }
+  .page-wrapper { grid-template-columns: 1fr; max-width: 700px; }
+  .case-section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+<!-- LEFT: Case Study Content -->
+<div class="content-column">
+
+<!-- HEADER -->
+<div class="case-header">
+<h1>AYA</h1>
+<p class="subtitle">An AI-first banking experience for the UAE — an independent product exploration</p>
+<p class="author">Sachin Raj — Product Designer</p>
+<div class="tags">
+<span class="tag">Self-initiated</span>
+<span class="tag">Mobile iOS</span>
+<span class="tag">UAE</span>
+<span class="tag">AI product design</span>
+<span class="tag">Conversational UI</span>
+<span class="tag">0→1</span>
+</div>
+<div class="disclaimer-banner">Self-initiated product exploration. Not a client project. Not affiliated with any financial institution. All financial data in the prototype is simulated.</div>
+</div>
+
+<!-- STAT ROW -->
+<div class="stat-row">
+<div class="stat-item"><span class="number">42</span><span class="label">screens</span></div>
+<div class="stat-item"><span class="number">19</span><span class="label">conversation flows</span></div>
+<div class="stat-item"><span class="number">15</span><span class="label">conversation patterns</span></div>
+<div class="stat-item"><span class="number">3</span><span class="label">architectural approaches</span></div>
+</div>
+
+<!-- SECTION 01 -->
+<section class="case-section" data-screen="login">
+<span class="section-label">Section 01</span>
+<h2>I wasn't looking for a brief. I was looking for a hard problem.</h2>
+<p>A LinkedIn post about an AI Banking Assistant for an Abu Dhabi government bank caught my attention — not because of the brief, but because the underlying question was genuinely interesting: what would a banking experience actually look like if you designed it around AI from the beginning?</p>
+<p>Most AI banking products are disappointing — not because of the technology, but because of the conversation design. They answer questions without understanding context. They forget what was said three turns ago. Every interaction is treated as isolated, when the reality of someone's financial life is deeply continuous.</p>
+<p>I decided to treat it as a problem worth genuinely understanding — not an assignment to complete. No client. No deadline. Just questions, followed wherever the thinking led.</p>
+<div class="callout">"This is not a client project. This is what happens when a designer gets genuinely curious about a problem and refuses to stop at the surface."</div>
+</section>
+
+<!-- SECTION 02 -->
+<section class="case-section" data-screen="home">
+<span class="section-label">Section 02</span>
+<h2>Banking apps are built for the bank, not the person.</h2>
+<p>Most banking applications are ledgers with a navigation menu. They tell you what happened — they rarely help you understand what it means. Organised around the bank's product categories, not around how people actually think about their money.</p>
+<p>Adding AI to that structure produces a chatbot grafted onto an existing interface. It can answer things, sometimes correctly, but it has no context about the user's financial life and can't carry a conversation across sessions.</p>
+
+<div class="contrast-grid">
+<div class="contrast-card standard">
+<h4>The standard approach</h4>
+<p>AI as a floating button in the corner. A secondary feature positioned after the main dashboard. Users build habits around the dashboard. The AI becomes the thing they never tapped by week three.</p>
+</div>
+<div class="contrast-card question">
+<h4>The question worth answering</h4>
+<p>What if AI were the product — and the banking features existed in service of it? Not where do we put the AI. But what is the AI's relationship to everything else?</p>
+</div>
+</div>
+
+<div class="callout">"The opportunity wasn't a feature — it was an architecture problem. Not 'where do we put the AI?' but 'what if the AI was the product?'"</div>
+
+<div class="annotation-card">
+<div class="ann-label">Why / What / How</div>
+<dl>
+<dt>Why this framing:</dt>
+<dd>Most AI banking products fail at the architecture level, not the technology level.</dd>
+<dt>What it revealed:</dt>
+<dd>The real design challenge is structural — where AI lives in the product hierarchy determines whether users adopt it.</dd>
+<dt>Design implication:</dt>
+<dd>The architecture must be designed AI-first, not AI-added.</dd>
+</dl>
+</div>
+</section>
+
+<!-- SECTION 03 -->
+<section class="case-section" data-screen="bills">
+<span class="section-label">Section 03</span>
+<h2>A specific geography creates specific design problems.</h2>
+<p>The UAE's financial context creates five conditions that don't appear in most banking product discussions — and each represents a real design problem that existing products haven't solved.</p>
+
+<div class="numbered-cards">
+<div class="numbered-card"><div class="num">01</div><div class="content"><h4>~90% of UAE residents are expatriates</h4><p>People with financial lives spanning countries, currencies, and families abroad. Remittance isn't an edge case — it's one of the highest-frequency banking actions in the country.</p></div></div>
+<div class="numbered-card"><div class="num">02</div><div class="content"><h4>Shariah compliance is mandatory</h4><p>No interest — profit-sharing structures instead. The language throughout a Shariah-compliant product isn't a feature label. It's infrastructure.</p></div></div>
+<div class="numbered-card"><div class="num">03</div><div class="content"><h4>Zakat is a financial obligation</h4><p>The Islamic annual wealth tax, calculated from real account balances. No UAE bank handles this natively — every one either ignores it or links to an external calculator.</p></div></div>
+<div class="numbered-card"><div class="num">04</div><div class="content"><h4>Ramadan creates a predictable spending shift</h4><p>30–40% increase every year, on a known date. No bank proactively helps users prepare for it.</p></div></div>
+<div class="numbered-card"><div class="num">05</div><div class="content"><h4>Remittance is buried everywhere</h4><p>One of the most frequent actions for UAE expats takes 4–6 screens in most apps — and never tells the user how much is actually safe to send.</p></div></div>
+</div>
+
+<div class="annotation-card">
+<div class="ann-label">Why / What / How</div>
+<dl>
+<dt>Why the UAE specifically:</dt>
+<dd>These five constraints create a genuinely unique design problem that no existing product has solved comprehensively.</dd>
+<dt>What it means for design:</dt>
+<dd>Cultural context isn't a localisation layer — it's a structural requirement that shapes every flow.</dd>
+<dt>How it shaped Mal:</dt>
+<dd>Zakat, Ramadan, and remittance became first-class features, not afterthoughts.</dd>
+</dl>
+</div>
+</section>
+
+<!-- SECTION 04 -->
+<section class="case-section" data-screen="bills">
+<span class="section-label">Section 04</span>
+<h2>What no competitor has solved.</h2>
+<p>Six products were analysed across UAE and global markets. The research identified a consistent pattern: every product solves part of the problem, but none combine all of it.</p>
+
+<table class="comp-table">
+<thead><tr><th>Competitor</th><th>Strength</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td>Emirates NBD EVA</td><td>Scale, Arabic support, human handoff</td><td>Customer-support tool — not a financial insight assistant</td></tr>
+<tr><td>Mashreq NEO</td><td>Spending categorisation, monthly comparisons</td><td>AI and spending features separated — never integrated</td></tr>
+<tr><td>ADIB Money Tracker</td><td>Closest Islamic banking competitor, cash-flow tracking</td><td>Missing Zakat, Ramadan intelligence, AI integration</td></tr>
+<tr><td>Cleo</td><td>Strongest chat-first experience, proactive insights, memory</td><td>Not a bank, not UAE-focused, no Islamic financial context</td></tr>
+<tr><td>Bank of America Erica</td><td>Extremely mature, proactive alerts, refund tracking</td><td>Layer over traditional dashboard — feels generic at scale</td></tr>
+<tr><td>Revolut AIR</td><td>Contextual AI, strong privacy messaging</td><td>Dashboard-adjacent, reactive, no UAE or Islamic localisation</td></tr>
+</tbody>
+</table>
+
+<div class="gap-callout">No competitor combines chat-native financial insight, full banking capabilities, UAE cultural context, and Islamic financial intelligence. That combination is Mal's opening.</div>
+
+<p style="font-weight: 600; margin-bottom: 12px; color: var(--text-primary); font-size: 13px;">Top underserved needs:</p>
+<div class="quote-chips">
+<span class="quote-chip">"How much can I safely send home this month?"</span>
+<span class="quote-chip">"Where did my salary actually go?"</span>
+<span class="quote-chip">"Am I on track to reach month-end without touching savings?"</span>
+<span class="quote-chip">"When is Ramadan and how much should I set aside?"</span>
+<span class="quote-chip">"What do I owe in Zakat this year?"</span>
+<span class="quote-chip">"Does this bank understand Islamic finance or just say it does?"</span>
+</div>
+</section>
+
+<!-- SECTION 05 -->
+<section class="case-section" data-screen="send">
+<span class="section-label">Section 05</span>
+<h2>Designing for one person, so you can design for many.</h2>
+<p>Rather than working with abstract segments, one specific person was defined and held in mind throughout every decision — not as a limitation, but as a precision tool.</p>
+
+<div class="persona-card">
+<h3>Khalid Al-Mansoori</h3>
+<p class="role">Operations Manager · Emirates Group · Abu Dhabi, UAE</p>
+<ul>
+<li>AED 12,000/month salary, direct deposit</li>
+<li>Sends AED 1,500 home to family in India monthly</li>
+<li>Pays DEWA, Etisalat, Du — all manually</li>
+<li>Shariah-compliant banking, no credit interest</li>
+<li>Calculates Zakat annually, often uncertain of the exact amount</li>
+</ul>
+</div>
+
+<p style="font-weight: 600; margin-bottom: 8px; color: var(--text-primary); font-size: 13px;">His real frustrations:</p>
+<ul class="frustrations">
+<li>He doesn't know how much he can safely send home this month.</li>
+<li>Spending feels high, but he can't see why.</li>
+<li>Ramadan always catches him financially unprepared.</li>
+<li>His bank app takes 4 taps to do what he does every single month.</li>
+<li>Nobody tells him if his savings habits are actually working.</li>
+</ul>
+
+<div class="note">Every design decision was tested against Khalid's life — "Would this actually help him? Would he understand it? Would he trust it?"</div>
+
+<div class="annotation-card">
+<div class="ann-label">Why / What / How</div>
+<dl>
+<dt>Why a single persona:</dt>
+<dd>Precision beats breadth — designing for one specific person produces sharper decisions than designing for "expats."</dd>
+<dt>What it enabled:</dt>
+<dd>Every flow could be validated against a concrete life — remittance frequency, salary timing, Zakat uncertainty.</dd>
+<dt>How it shaped the product:</dt>
+<dd>Khalid's highest-frequency actions (remittance, bills, balance check) became the product's most accessible flows.</dd>
+</dl>
+</div>
+</section>
+
+<!-- SECTION 06 -->
+<section class="case-section" data-screen="home">
+<span class="section-label">Section 06</span>
+<h2>Three attempts. Two that taught me more than the one that worked.</h2>
+<p>Understanding exactly why something breaks is more valuable than getting it right by instinct. Three distinct architectures were explored. The two that didn't work were the most useful thinking done on the project.</p>
+
+<div class="approach-card rejected">
+<span class="approach-badge rejected">Rejected</span>
+<h4>Approach 01 — Pure conversational interface</h4>
+<p class="detail-label">What it was</p>
+<p class="detail-text">Chat-only. No balance visible. Just a clean conversation interface — ask Aya anything.</p>
+<p class="detail-label">Why it felt right</p>
+<p class="detail-text">Felt pure. Matched the vision of AI as the primary interaction model.</p>
+<p class="detail-label">Why it failed</p>
+<p class="detail-text">Nobody trusted it. The single most important thing a banking app communicates isn't AI capability — it's your balance. Removing the balance removed the anchor of trust. An AI that didn't show your balance wasn't a companion. It was a black box.</p>
+</div>
+
+<div class="annotation-card">
+<div class="ann-label">Why / What / How</div>
+<dl>
+<dt>Why this was tested:</dt>
+<dd>Trust in an AI-only interface needed validation — not assumption.</dd>
+<dt>What it revealed:</dt>
+<dd>Balance visibility isn't a UI preference — it's a trust prerequisite in banking.</dd>
+<dt>Design implication:</dt>
+<dd>Any AI-first architecture must preserve financial anchors, not remove them.</dd>
+</dl>
+</div>
+
+<div class="approach-card rejected">
+<span class="approach-badge rejected">Rejected</span>
+<h4>Approach 02 — Standard dashboard + AI assistant</h4>
+<p class="detail-label">What it was</p>
+<p class="detail-text">Conventional home screen with balance, traditional navigation, AI floating action button in the corner.</p>
+<p class="detail-label">Why it felt right</p>
+<p class="detail-text">Familiar. Safe. Matched user expectations for a banking app.</p>
+<p class="detail-label">Why it failed</p>
+<p class="detail-text">The AI was used once and forgotten. When AI is positioned as secondary, it behaves like secondary. Users built dashboard habits. The AI button became the thing they'd never tapped by week three.</p>
+</div>
+
+<div class="annotation-card">
+<div class="ann-label">Why / What / How</div>
+<dl>
+<dt>Why this was tested:</dt>
+<dd>Familiarity reduces friction — a valid hypothesis to explore.</dd>
+<dt>What it revealed:</dt>
+<dd>Position signals priority. Secondary placement produces secondary behaviour.</dd>
+<dt>Design implication:</dt>
+<dd>You cannot make AI the product experience with a floating button.</dd>
+</dl>
+</div>
+
+<div class="approach-card final">
+<span class="approach-badge final">Final approach</span>
+<h4>Approach 03 — AI-first architecture: Aya at the centre</h4>
+<p class="detail-label">What it is</p>
+<p class="detail-text">Balance visible on the home tab (restoring trust). Aya occupies the structurally central tab — elevated above the others in the navigation. Banking features exist as tools. Aya is the relationship.</p>
+<p class="detail-label">Why it works</p>
+<p class="detail-text">Both problems solved simultaneously. The balance is always accessible. Aya's central position in the navigation makes her the primary feature — not because of a button, but because of her position in the architecture itself.</p>
+</div>
+
+<div class="annotation-card">
+<div class="ann-label">Why / What / How</div>
+<dl>
+<dt>Why this approach:</dt>
+<dd>Central navigation position creates habit — users build their banking behaviour around the central tab.</dd>
+<dt>Problem solved:</dt>
+<dd>Resolves both trust collapse (balance visible) and AI abandonment (structural priority).</dd>
+<dt>UX improvement:</dt>
+<dd>Aya becomes the entry point users open instinctively — not an option they consider occasionally.</dd>
+</dl>
+</div>
+
+<div class="callout">"The question 'where do we put the AI?' was the wrong question. The right question was: 'what is the AI's relationship to everything else?' Once I answered that — the AI is a companion, the banking screens are tools she can help you use — the architecture became clear."</div>
+</section>
+
+<!-- SECTION 07 -->
+<section class="case-section" data-screen="aya">
+<span class="section-label">Section 07</span>
+<h2>Designing conversation is completely different from designing screens.</h2>
+<p>Screen design has conventions — layouts, components, flows, states. Conversation doesn't work like that. A conversation is correct or wrong based on context that accumulated before it, on what the person was feeling, on what they expected the AI to know.</p>
+<p>The shift: stop designing screens and start designing patterns — every meaningful type of conversation that could happen between a person and a banking AI, including not just happy paths but the ways conversations actually fail.</p>
+
+<div class="pattern-grid">
+<div class="pattern-chip"><span class="chip-num">01</span> Linear single-turn</div>
+<div class="pattern-chip"><span class="chip-num">02</span> Multi-turn exploratory</div>
+<div class="pattern-chip"><span class="chip-num">03</span> Context switch mid-conversation</div>
+<div class="pattern-chip"><span class="chip-num">04</span> Clarification loop</div>
+<div class="pattern-chip"><span class="chip-num">05</span> Progressive refinement</div>
+<div class="pattern-chip"><span class="chip-num">06</span> Correction and recovery</div>
+<div class="pattern-chip"><span class="chip-num">07</span> Ambiguous intent resolution</div>
+<div class="pattern-chip"><span class="chip-num">08</span> Multi-intent single message</div>
+<div class="pattern-chip"><span class="chip-num">09</span> Emotional reframe</div>
+<div class="pattern-chip"><span class="chip-num">10</span> Interrupted and resumed</div>
+<div class="pattern-chip"><span class="chip-num">11</span> Out-of-scope handling</div>
+<div class="pattern-chip"><span class="chip-num">12</span> Confirmation resistance</div>
+<div class="pattern-chip"><span class="chip-num">13</span> Proactive interruption</div>
+<div class="pattern-chip"><span class="chip-num">14</span> Memory-triggered continuation</div>
+<div class="pattern-chip"><span class="chip-num">15</span> Escalation to human</div>
+</div>
+
+<p style="font-weight: 600; margin-bottom: 8px; color: var(--text-primary); font-size: 13px;">Conversation State Machine:</p>
+<div class="state-machine">
+<span class="state-pill">IDLE</span><span class="state-arrow">→</span>
+<span class="state-pill">GREETING</span><span class="state-arrow">→</span>
+<span class="state-pill">EXPLORING</span><span class="state-arrow">→</span>
+<span class="state-pill">RESOLVING</span><span class="state-arrow">→</span>
+<span class="state-pill">CONFIRMING</span><span class="state-arrow">→</span>
+<span class="state-pill">EXECUTING</span><span class="state-arrow">→</span>
+<span class="state-pill">RECOVERING</span><span class="state-arrow">→</span>
+<span class="state-pill">INTERRUPTED</span><span class="state-arrow">→</span>
+<span class="state-pill">ESCALATING</span><span class="state-arrow">→</span>
+<span class="state-pill">CLOSING</span>
+</div>
+
+<div class="note">The most common failure in AI conversation design is treating every turn as if it happens in isolation. The state the conversation is in completely changes what a response should do.</div>
+
+<p style="font-weight: 600; margin-bottom: 8px; margin-top: 24px; color: var(--text-primary); font-size: 13px;">Three Memory Tiers:</p>
+<div class="tier-grid">
+<div class="tier-card">
+<h5>Tier 1 — Within-session</h5>
+<p>What Aya remembers during a single conversation.</p>
+</div>
+<div class="tier-card">
+<h5>Tier 2 — Cross-session</h5>
+<p>What persists across sessions as preference and context.</p>
+</div>
+<div class="tier-card highlight">
+<h5>Tier 3 — Never stored</h5>
+<p>What should never be stored. An AI that remembers the emotional language you used in a stressful moment and references it later doesn't feel helpful. It feels like surveillance.</p>
+</div>
+</div>
+
+<div class="annotation-card">
+<div class="ann-label">Why / What / How</div>
+<dl>
+<dt>Why conversation architecture:</dt>
+<dd>Conversation design without structure produces AI that feels inconsistent and untrustworthy.</dd>
+<dt>Problem it solves:</dt>
+<dd>AI that forgets context, fails on non-linear inputs, and handles emotion poorly loses user trust permanently in financial services.</dd>
+<dt>Design improvement:</dt>
+<dd>Every response is evaluated against both the current turn AND the conversation state — not just "what should Aya say?" but "what does this conversation need right now?"</dd>
+</dl>
+</div>
+</section>
+
+<!-- SECTION 08 -->
+<section class="case-section" data-screen="aya">
+<span class="section-label">Section 08</span>
+<h2>The rules I gave myself before touching any screen.</h2>
+<p>Principles are only useful if they actually cut off options. Every principle here ruled something out.</p>
+
+<table class="principles-table">
+<tbody>
+<tr><td>Verdict before data</td><td>Aya leads with the conclusion, not the numbers. "June was your best month in three" before the breakdown. People need meaning before they can process data.</td></tr>
+<tr><td>One insight per response</td><td>An AI that surfaces three things at once surfaces nothing. Every response has one point. More is available on request.</td></tr>
+<tr><td>One clarifying question</td><td>When Aya needs more information, it asks one question — the most important one. Never two.</td></tr>
+<tr><td>Assume intent, confirm action</td><td>Aya doesn't ask permission to show information. It does ask confirmation before moving money.</td></tr>
+<tr><td>Emotion first, data second</td><td>When a user is stressed, Aya acknowledges the feeling before showing a chart.</td></tr>
+<tr><td>Shariah language is infrastructure</td><td>Aya never says "interest." It says "profit." The language of Islamic finance is woven throughout — not a feature label.</td></tr>
+<tr><td>Financial data is never generated</td><td>Aya only surfaces real numbers. It never estimates or approximates. A plausible-sounding wrong number is worse than no number.</td></tr>
+<tr><td>Proactivity earns its place</td><td>Aya surfaces one proactive insight per session maximum, only when it genuinely adds value.</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- SECTION 09 -->
+<section class="case-section" data-screen="home">
+<span class="section-label">Section 09</span>
+<h2>A complete product, not a concept.</h2>
+
+<div class="built-stats">
+<div class="built-stat"><span class="big-num">42</span><span class="big-label">screens — all navigable and interactive</span></div>
+<div class="built-stat"><span class="big-num">19</span><span class="big-label">conversation flows — domain + pattern flows</span></div>
+</div>
+
+<div class="flow-section">
+<h4>Banking Flows — The tools</h4>
+<p>Login with biometric auth · Home dashboard (balance, quick actions, recent activity) · Send money (3-step: recipient → amount with safe-to-send calculation → Face ID → success) · Pay bills (DEWA, Etisalat, Du) · Cards (credit limit, payment, freeze, spend limits, travel notification) · Accounts (current and savings, IBAN, profit rates, transaction history) · Full transaction history (7 types: groceries, toll, dining, bills, transport, salary, remittance) · Profile (Zakat tracker, savings goals, spending limits, language selection)</p>
+</div>
+
+<div class="flow-section">
+<h4>Aya Conversation Flows — The companion</h4>
+<p>Spending analysis (multi-turn: category → merchant drill-down) · Remittance safety calculation ("how much can I safely send?") · Zakat calculation and payment from real balance · Ramadan budget planning · Bill payment via natural language · Send money with clarification loop · Fraud handling with card blocking · Shariah banking explanation · Travel mode setup · Investment options (Shariah-compliant) · Plus 7 pattern flows: context switch, correction, multi-intent, emotional reframe, interrupted session, confirmation resistance, memory-triggered continuation</p>
+</div>
+
+<div class="annotation-card">
+<div class="ann-label">Why / What / How</div>
+<dl>
+<dt>Why build 42 screens and 19 flows:</dt>
+<dd>Depth over breadth — every flow that exists feels real. Quality of conversation matters more than quantity of coverage.</dd>
+<dt>Why build in HTML/JS (not Figma):</dt>
+<dd>The only way to test whether an AI conversation feels right is to interact with it. A static mockup cannot communicate conversation quality.</dd>
+<dt>How this improves the portfolio:</dt>
+<dd>Hiring managers can try the product, not just read about it.</dd>
+</dl>
+</div>
+</section>
+
+<!-- SECTION 10 -->
+<section class="case-section" data-screen="aya">
+<span class="section-label">Section 10</span>
+<h2>The problems I didn't know I'd have.</h2>
+
+<div class="challenge-cards">
+<div class="challenge-card">
+<h4>01 — Writing AI responses that feel human without feeling fake</h4>
+<p>The line between warmth and sycophancy is thin. "I hear you — that feeling of being out of control with money is stressful" is acknowledgement. "I totally understand how hard this must be!" is performance. Getting that tone consistent across 19 flows took more iteration than the visual design.</p>
+</div>
+<div class="challenge-card">
+<h4>02 — Shariah language as product, not compliance</h4>
+<p>Most products use Islamic finance language defensively. The goal was for Aya to use terms like "profit-sharing" and "Mudarabah" naturally, in context — as a knowledgeable companion would, not because a legal team added them to a word list.</p>
+</div>
+<div class="challenge-card">
+<h4>03 — Designing emotional context without a live language model</h4>
+<p>The emotional reframe pattern — user expresses anxiety, Aya acknowledges before surfacing data — is conceptually clear. Demonstrating emotional sensitivity in a pre-built prototype without actual NLP required building the flow around the most representative, realistic scenario possible.</p>
+</div>
+<div class="challenge-card">
+<h4>04 — Navigation architecture at 42 screens</h4>
+<p>42 screens and 19 multi-turn flows in a single HTML file. Every navigation link, every back button, every flow destination required systematic auditing. Automated checks verified no broken paths before each version was considered final.</p>
+</div>
+</div>
+</section>
+
+<!-- SECTION 11 -->
+<section class="case-section" data-screen="aya">
+<span class="section-label">Section 11</span>
+<h2>What this project changed how I think.</h2>
+
+<div class="learning-grid">
+<div class="learning-card">
+<div class="learn-num">01</div>
+<h4>Conversation design is a discipline</h4>
+<p>Went in to design an AI assistant; came out having built a conversation architecture. The 15 patterns, the state machine, the memory tiers — applicable to any AI product in any domain.</p>
+</div>
+<div class="learning-card">
+<div class="learn-num">02</div>
+<h4>Cultural context is not optional</h4>
+<p>The project required genuinely understanding a financial and cultural context I wasn't already embedded in. Designers who make themselves deeply curious about unfamiliar contexts are more valuable than those who stay within familiar ones.</p>
+</div>
+<div class="learning-card">
+<div class="learn-num">03</div>
+<h4>The prototype is the argument</h4>
+<p>No case study fully communicates what an interaction experience feels like. Only the thing itself does. A significant portion of total project time was spent building something people can actually use.</p>
+</div>
+<div class="learning-card">
+<div class="learn-num">04</div>
+<h4>Iteration is the product</h4>
+<p>The final architecture only emerged because the first two approaches failed and I understood exactly why they failed. If I'd landed on the right answer in iteration one, I'd have built it without understanding it.</p>
+</div>
+</div>
+</section>
+
+<!-- CLOSING -->
+<section class="case-section" data-screen="login">
+<div class="closing-cta">
+<h2>Read enough. Now try it yourself.</h2>
+<p>The prototype is the argument. Open it, tap the Aya tab, and explore a conversation. Try asking about your spending. Try asking how much you can send home. Try telling Aya you're worried. Every flow is connected. Every response is intentional.</p>
+<a href="https://effulgent-rabanadas-44064e.netlify.app/" target="_blank" class="cta-btn-large">Experience AYA →</a>
+<p class="closing-secondary">Opens in a phone-sized window. Use touch or click to navigate. Best experienced on desktop.</p>
+<p class="closing-disclaimer">Mal · Aya — A self-initiated product exploration. Not a client project. Not affiliated with any financial institution. All financial data in the prototype is simulated for demonstration purposes.</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="case-footer">
+<p class="name">Sachin Raj — Product Designer</p>
+<p class="link">sachindesign.designfolio.me</p>
+<p class="avail">Available for Lead / Principal Product Designer roles</p>
+</footer>
+
+</div><!-- end content-column -->
+
+<!-- RIGHT: Phone Column -->
+<div class="phone-column">
+<div class="phone-frame">
+<div class="phone-screen">
+<div class="dynamic-island"></div>
+<div class="home-indicator"></div>
+
+<!-- SCREEN 1: Login -->
+<div id="screen-login" class="phone-screen-content active">
+<div class="screen-dark">
+<div class="s-icon">م</div>
+<div class="s-title">Mal · مال</div>
+<div class="s-subtitle">Your Shariah-compliant AI banking companion</div>
+<div class="s-badge">🏦 CBUAE Regulated</div>
+<div class="s-faceid"><div class="s-faceid-inner"></div></div>
+<div class="s-faceid-label">Sign in with Face ID</div>
+<div class="s-or">OR</div>
+<div class="s-input">demo@mal.ae</div>
+<div class="s-input">••••••••</div>
+<div class="s-btn-login">Sign In</div>
+</div>
+</div>
+
+<!-- SCREEN 2: Home -->
+<div id="screen-home" class="phone-screen-content">
+<div class="screen-light">
+<div class="sh-topbar">
+<span class="sh-greeting">Good morning, Khalid 👋</span>
+<div class="sh-logo">م</div>
+</div>
+<div class="sh-balance-card">
+<div class="sh-balance-label">Current Balance</div>
+<div class="sh-balance-amount">AED 12,480.50</div>
+<div class="sh-balance-badge">CBUAE Regulated · Shariah-Compliant</div>
+</div>
+<div class="sh-actions">
+<div class="sh-action"><div class="sh-action-icon">↗</div><div class="sh-action-label">Send</div></div>
+<div class="sh-action"><div class="sh-action-icon">⚡</div><div class="sh-action-label">Pay Bills</div></div>
+<div class="sh-action"><div class="sh-action-icon">💳</div><div class="sh-action-label">Cards</div></div>
+<div class="sh-action"><div class="sh-action-icon">🏦</div><div class="sh-action-label">Accounts</div></div>
+</div>
+<div class="sh-transactions-label">Recent transactions</div>
+<div class="sh-tx"><div class="sh-tx-icon">🛒</div><div class="sh-tx-info"><div class="sh-tx-name">Groceries</div></div><span class="sh-tx-amount negative">-AED 145</span></div>
+<div class="sh-tx"><div class="sh-tx-icon">🚗</div><div class="sh-tx-info"><div class="sh-tx-name">Salik Toll</div></div><span class="sh-tx-amount negative">-AED 4</span></div>
+<div class="sh-tx"><div class="sh-tx-icon">💰</div><div class="sh-tx-info"><div class="sh-tx-name">Salary</div></div><span class="sh-tx-amount positive">+AED 12,000</span></div>
+</div>
+<div class="sh-navbar">
+<div class="sh-nav-item active"><div class="sh-nav-icon">🏠</div>Home</div>
+<div class="sh-nav-item"><div class="sh-nav-icon">📊</div>Accounts</div>
+<div class="sh-nav-item"><div class="sh-nav-aya">A</div></div>
+<div class="sh-nav-item"><div class="sh-nav-icon">💳</div>Cards</div>
+<div class="sh-nav-item"><div class="sh-nav-icon">📄</div>Bills</div>
+</div>
+</div>
+
+<!-- SCREEN 3: Aya Chat -->
+<div id="screen-aya" class="phone-screen-content">
+<div class="screen-light" style="padding-bottom: 60px;">
+<div class="sa-topbar">
+<span class="sa-back">←</span>
+<div class="sa-title-area"><h3>Aya</h3><span>AI Banking Companion</span></div>
+</div>
+<div class="sa-avatar">A</div>
+<div class="sa-bubble">Good morning, Khalid. Your salary arrived yesterday — AED 12,000. Want to see where last month's money went?</div>
+<div style="text-align: right;"><span class="sa-user-chip">Yes, show me →</span></div>
+<div class="sa-bubble">June was your best savings month in 3 months. You spent AED 8,200 — AED 800 less than May. Dining was up 20% though.</div>
+<div class="sa-chips">
+<span class="sa-chip">Tell me more</span>
+<span class="sa-chip">What about Zakat?</span>
+<span class="sa-chip">How much can I send home?</span>
+</div>
+</div>
+<div class="sa-input-bar">Ask Aya anything...</div>
+<div class="sh-navbar">
+<div class="sh-nav-item"><div class="sh-nav-icon">🏠</div>Home</div>
+<div class="sh-nav-item"><div class="sh-nav-icon">📊</div>Accounts</div>
+<div class="sh-nav-item active"><div class="sh-nav-aya">A</div></div>
+<div class="sh-nav-item"><div class="sh-nav-icon">💳</div>Cards</div>
+<div class="sh-nav-item"><div class="sh-nav-icon">📄</div>Bills</div>
+</div>
+</div>
+
+<!-- SCREEN 4: Bills -->
+<div id="screen-bills" class="phone-screen-content">
+<div class="screen-light">
+<div class="sb-topbar">Pay Bills</div>
+<div class="sb-empty">
+<div class="sb-empty-icon">✓</div>
+<h4>All bills paid</h4>
+<p>Nothing due right now</p>
+</div>
+<div class="sb-tip">
+<div class="sb-tip-icon">A</div>
+<p>Just say "pay my DEWA bill" in the chat — Aya handles it in seconds.</p>
+</div>
+</div>
+<div class="sh-navbar">
+<div class="sh-nav-item"><div class="sh-nav-icon">🏠</div>Home</div>
+<div class="sh-nav-item"><div class="sh-nav-icon">📊</div>Accounts</div>
+<div class="sh-nav-item"><div class="sh-nav-aya">A</div></div>
+<div class="sh-nav-item"><div class="sh-nav-icon">💳</div>Cards</div>
+<div class="sh-nav-item active"><div class="sh-nav-icon">📄</div>Bills</div>
+</div>
+</div>
+
+<!-- SCREEN 5: Send Money -->
+<div id="screen-send" class="phone-screen-content">
+<div class="screen-light" style="padding-bottom: 80px;">
+<div class="ss-topbar">
+<div class="ss-back">←</div>
+<h3>Send Money · Step 1 of 3</h3>
+</div>
+<div class="ss-progress">
+<div class="ss-dot active"></div>
+<div class="ss-dot"></div>
+<div class="ss-dot"></div>
+</div>
+<div class="ss-label">Who are you sending to?</div>
+<div class="ss-search">Search name, IBAN, or phone</div>
+<div class="ss-section-label">Saved Payees</div>
+<div class="ss-payee">
+<div class="ss-payee-avatar">F</div>
+<div class="ss-payee-info">
+<div class="ss-payee-name">Family — India 🇮🇳</div>
+<div class="ss-payee-detail">AED 1,500 / month</div>
+</div>
+<div class="ss-payee-btn">Transfer</div>
+</div>
+<div class="ss-rate">Rate: 1 AED = 22.8 INR · Arrives in 1-2 business days</div>
+<div class="ss-aya-tip">Based on your balance, you can safely send up to AED 2,100 this month.</div>
+</div>
+<div class="sh-navbar">
+<div class="sh-nav-item"><div class="sh-nav-icon">🏠</div>Home</div>
+<div class="sh-nav-item"><div class="sh-nav-icon">📊</div>Accounts</div>
+<div class="sh-nav-item"><div class="sh-nav-aya">A</div></div>
+<div class="sh-nav-item"><div class="sh-nav-icon">💳</div>Cards</div>
+<div class="sh-nav-item"><div class="sh-nav-icon">📄</div>Bills</div>
+</div>
+</div>
+
+</div><!-- end phone-screen -->
+</div><!-- end phone-frame -->
+
+<div class="phone-cta">
+<a href="https://effulgent-rabanadas-44064e.netlify.app/" target="_blank" class="phone-cta-btn">Experience AYA →</a>
+<p class="phone-disclaimer">High-fidelity concept prototype using simulated financial data · Not a production banking application</p>
+</div>
+</div><!-- end phone-column -->
+
+</div><!-- end page-wrapper -->
+
+<script>
+const sections = document.querySelectorAll('[data-screen]');
+const screens = document.querySelectorAll('.phone-screen-content');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const targetScreen = entry.target.dataset.screen;
+      screens.forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + targetScreen);
+      if (target) target.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
+
+<!-- SUMMARY: A premium split-screen HTML case study for Sachin Raj's AYA project — AI-first banking companion for the UAE. Left column contains the full scrollable case study with 11 sections covering problem framing, UAE context, competitive analysis, persona, three architectural approaches (2 rejected, 1 final), conversation design patterns, design principles, what was built, challenges, and learnings. Right column features a sticky CSS-only iPhone mockup with 5 HTML screens (login, home dashboard, Aya chat, bills, send money) that switch via IntersectionObserver as the user scrolls. Inter font throughout, JetBrains Mono for labels/metrics, #0057e6 blue accent. Includes prominent CTA linking to the live prototype, disclaimers about simulated data, and responsive/print styles. -->
