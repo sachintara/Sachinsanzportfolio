@@ -92,10 +92,16 @@ export function Navbar() {
       <motion.header
         className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-6 md:px-16 lg:px-24 py-5"
         style={{
-          background: "hsl(var(--background) / 0.92)",
+          // Light: pure white — clearly distinct from the lavender-gray page bg
+          // Dark:  elevated dark — slightly lighter than the near-black page bg
+          background: isDark
+            ? "hsl(240 22% 11% / 0.96)"
+            : "rgba(255, 255, 255, 0.97)",
           backdropFilter: "blur(20px) saturate(1.4)",
           WebkitBackdropFilter: "blur(20px) saturate(1.4)",
-          borderBottom: "1px solid hsl(var(--border) / 0.35)",
+          borderBottom: isDark
+            ? "1px solid hsl(240 18% 22% / 0.7)"
+            : "1px solid hsl(240 20% 88% / 0.8)",
           transition: "background 0.35s ease",
         }}
         initial={{ y: -72, opacity: 0 }}

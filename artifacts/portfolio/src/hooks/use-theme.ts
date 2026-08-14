@@ -9,7 +9,8 @@ function getInitialTheme(): Theme {
   } catch {
     // localStorage unavailable
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  // Always default to light — user must explicitly choose dark
+  return "light";
 }
 
 function applyTheme(theme: Theme) {

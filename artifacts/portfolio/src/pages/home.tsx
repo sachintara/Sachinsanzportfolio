@@ -153,9 +153,9 @@ export default function Home() {
                     whileHover={{ scale: 1.03 }}
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm cursor-pointer"
                     style={{
-                      background: "hsl(var(--foreground))",
-                      color: "#fff",
-                      boxShadow: "0 4px 16px rgba(20,20,40,0.2)",
+                      background: "hsl(var(--primary))",
+                      color: "hsl(var(--primary-foreground))",
+                      boxShadow: "0 4px 16px hsl(var(--primary) / 0.35)",
                     }}
                   >
                     View My Work <ArrowRight size={16} />
@@ -166,9 +166,9 @@ export default function Home() {
                     whileHover={{ scale: 1.03 }}
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-medium text-sm cursor-pointer"
                     style={{
-                      border: "1px solid hsl(var(--foreground) / 0.2)",
+                      border: "1px solid hsl(var(--primary) / 0.35)",
                       color: "hsl(var(--foreground))",
-                      background: "hsl(var(--foreground) / 0.07)",
+                      background: "hsl(var(--primary) / 0.08)",
                       backdropFilter: "blur(8px)",
                     }}
                   >
