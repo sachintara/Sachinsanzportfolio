@@ -275,9 +275,9 @@ export default function Home() {
               </motion.div>
             </div>
 
-            {/* 2 × 2 card grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {projects.slice(0, 4).map((project, i) => {
+            {/* 5-card editorial grid — 3 cols on desktop */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {projects.map((project, i) => {
                 const vis = projectVisuals[project.id] ?? {
                   gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
                   accent: "#a0a0ff",
