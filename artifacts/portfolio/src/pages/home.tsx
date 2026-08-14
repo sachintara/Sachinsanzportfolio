@@ -441,7 +441,7 @@ export default function Home() {
               <motion.span
                 whileHover={{ scale: 1.05 }}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-lg mb-20 cursor-pointer"
-                style={{ background: "#fff", color: "hsl(var(--foreground))" }}
+                style={{ background: "#fff", color: "hsl(238 29% 8%)" }}
               >
                 Send a message <ArrowRight size={20} />
               </motion.span>
