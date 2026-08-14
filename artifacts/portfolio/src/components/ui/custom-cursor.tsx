@@ -7,6 +7,11 @@ export function CustomCursor() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
+    document.body.classList.add("custom-cursor-active");
+    return () => document.body.classList.remove("custom-cursor-active");
+  }, []);
+
+  useEffect(() => {
     const updatePosition = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
       if (hidden) setHidden(false);

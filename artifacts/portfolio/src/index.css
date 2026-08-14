@@ -172,10 +172,15 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body {
+  body.custom-cursor-active {
     cursor: none;
   }
-  a, button, [role="button"], input, select, textarea {
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"],
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea {
     cursor: none;
   }
 }
