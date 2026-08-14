@@ -191,6 +191,55 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "orgaease",
+    slug: "orgaease",
+    title: "OrgaEase",
+    role: "End-to-end — Research, Personas, IA, Interaction Design, Visual Design",
+    year: "2024",
+    category: "Mobile Product Design · Independent Design Challenge",
+    impact: "End-to-end mobile event management designed in 2–3 days",
+    description:
+      "A mobile-first event management experience for a Marketing and PR team of 5,000+ internal users — designed end-to-end as a focused 2–3 day independent challenge.",
+    heroImage: "/images/orgaease-thumbnail.png",
+    timeline: "2–3 Days · Independent Challenge",
+    teamSize: "Solo — End-to-end",
+    gradient: "#3d1f8a",
+    accent: "#8B73FF",
+    narrative: {
+      background:
+        "A Marketing and PR team of 5,000+ users needed a mobile-first event management tool. Their existing tools were web-only, fragmented, and frustrating — no real-time visibility, too many manual steps, inconsistent navigation.",
+      problem:
+        "The team had tools. The tools weren't working. Five consistent friction points emerged: complex registration flows, no real-time tracking, poor analytics visibility, inconsistent navigation, and manual processes causing data errors.",
+      research:
+        "Day one: spoke with five people from the Marketing team. Competitive analysis across Eventbrite, Cvent, Meetup, Hopin, and Zoho Backstage. No existing tool offered mobile-first analytics, a simple creation flow, and real-time tracking all in one place.",
+      insights: [
+        "The team needed a system that surfaced what data means — not just stored it.",
+        "Registration funnel visibility (Viewed → Clicked → Completed) changes the first question from 'how many?' to 'where are people dropping off?'",
+        "AI fits best where the blank page problem is real — two contextual touchpoints, not everywhere.",
+      ],
+      principles: [
+        { title: "Proactive intelligence, not reactive data", desc: "Surface 'Need Attention' events with AI-framed questions — organisers shouldn't have to hunt for problems." },
+        { title: "Progressive disclosure in complexity", desc: "Single price field by default; 'Enable Multiple Ticket Types' reveals the full configuration only when needed." },
+        { title: "Constraint forces prioritisation", desc: "A 2–3 day window meant choosing what not to design. Focusing on the organiser entirely made everything sharper." },
+      ],
+      iterations:
+        "Three structural directions explored: web-adapted layout (rejected — missed the mobile-first brief), tab-based navigation (adopted — clear hierarchy), and single-scroll dashboard (rejected — buried critical analytics). The funnel metric replaced a simple count after recognising it changes user behaviour.",
+      tradeoffs:
+        "Choosing to focus entirely on the organiser meant the attendee experience was descoped. The 'Need Attention' AI section required careful framing — too alarming and it damages trust; too gentle and it loses utility.",
+      businessImpact: [
+        { metric: "25", label: "Navigable prototype screens across the full event lifecycle" },
+        { metric: "5", label: "Design decisions with clear rationale documented" },
+        { metric: "2–3", label: "Days from brief to complete end-to-end design" },
+      ],
+      learnings: [
+        "Constraint forces prioritisation — deciding what not to design is the hardest and most valuable design skill.",
+        "The most useful thing analytics can do is ask a question — 'Need Attention' started as a list, became better framed as a specific question.",
+        "AI fits best where the blank page problem is real — two targeted touchpoints beat arbitrary AI everywhere.",
+        "Emotional moments are product decisions — the confetti success screen builds trust in tools used repeatedly over time.",
+      ],
+    },
+  },
+  {
     id: "kissflow-app-builder",
     slug: "kissflow-app-builder",
     title: "Kissflow App Builder Revamp",
