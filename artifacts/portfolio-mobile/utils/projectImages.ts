@@ -8,9 +8,8 @@
  */
 const projectImages: Record<string, number> = {
   '/images/aya-hero.jpg': require('../assets/images/aya-hero.jpg') as number,
+  '/images/orgaease-thumbnail.png': require('../assets/images/orgaease-thumbnail.png') as number,
   '/images/kissflow-hero.jpg': require('../assets/images/kissflow-hero.jpg') as number,
-  '/images/onboarding-hero.jpg': require('../assets/images/onboarding-hero.jpg') as number,
-  '/images/hrm-hero.jpg': require('../assets/images/hrm-hero.jpg') as number,
 };
 
 /**

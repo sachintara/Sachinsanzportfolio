@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, Linkedin } from "lucide-react";
-import { projects } from "@/data/projects";
+import { useProjects } from "@/hooks/use-projects";
 import { SACHIN_LINKEDIN, HOME_EYEBROW_BADGE } from "@workspace/content";
 
 // ─── Video hero background ────────────────────────────────────────────────────
@@ -56,6 +56,7 @@ const stats = [
 ];
 
 export default function Home() {
+  const projects = useProjects();
   return (
     <div
       className="min-h-screen relative"

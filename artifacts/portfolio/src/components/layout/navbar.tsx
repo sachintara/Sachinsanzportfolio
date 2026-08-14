@@ -72,6 +72,7 @@ export function Navbar() {
     { href: "/work",    label: "Work"    },
     { href: "/about",   label: "About"   },
     { href: "/contact", label: "Contact" },
+    { href: "/resume",  label: "Resume"  },
   ];
 
   /** A link is active if location starts with its href, or for Work — also case study pages */
