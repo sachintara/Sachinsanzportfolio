@@ -8,7 +8,7 @@ import { Link } from "wouter";
 const RESUME_PDF = "/resume.pdf";
 
 export default function Resume() {
-  const [pdfLoaded, setPdfLoaded] = React.useState<boolean | null>(null); // null = loading
+  const [pdfLoaded, setPdfLoaded] = React.useState<boolean | null>(true); // embed renders synchronously
 
   return (
     <div
@@ -106,17 +106,15 @@ export default function Resume() {
           </div>
         )}
 
-        <iframe
+        <embed
           src={RESUME_PDF}
-          title="Sachin Raj — Resume"
-          className="w-full h-full"
+          type="application/pdf"
+          className="w-full"
           style={{
-            minHeight: "calc(100vh - 72px)",
+            height: "calc(100vh - 72px)",
             border: "none",
             display: pdfLoaded === false ? "none" : "block",
           }}
-          onLoad={() => setPdfLoaded(true)}
-          onError={() => setPdfLoaded(false)}
         />
       </motion.div>
     </div>
