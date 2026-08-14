@@ -149,6 +149,48 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "kissflow-ai-workflow",
+    slug: "kissflow-ai-workflow",
+    title: "Conversational Workflow AI",
+    role: "Senior Product Designer",
+    year: "2023",
+    category: "AI Interaction Design · Conversational UI",
+    impact: "~100 scenarios · 3 roles · 6 interaction domains",
+    description:
+      "An internal exploration into whether natural language could replace manual workflow configuration — and what it would actually take to design that conversation well.",
+    heroImage: "/images/kissflow-ai-hero.jpg",
+    timeline: "Internal exploration · 2023",
+    teamSize: "Partnered with Product Owner",
+    gradient: "#0a1628",
+    accent: "#0057e6",
+    narrative: {
+      background: "Kissflow is built for citizen developers — people who need to digitise their business processes without writing code. But powerful and accessible are not always the same thing.",
+      problem: "A manager wanting to create a vendor approval workflow still had to decide: Process, Board, or App? These are technical configuration questions dressed up in a low-code interface. Most of the people who needed workflows most couldn't build them without asking someone else.",
+      research: "The team mapped the complete conversational surface area of the platform — every type of request a user might make, across every role, across the full lifecycle of a workflow. ~100 distinct scenarios, 5–10 phrasings each.",
+      insights: [
+        "The AI's hardest challenge wasn't building the workflow — it was understanding what the user actually meant before any building began.",
+        "Users phrase the same request in wildly different ways — from vague to hyper-specific. The AI needed to handle the full spectrum without breaking on either end.",
+        "Trust is earned through transparency, not capability.",
+      ],
+      principles: [
+        { title: "Confirm before building", desc: "One confirmation turn prevents building the wrong thing entirely." },
+        { title: "Transparent pipeline", desc: "When the AI builds, users see exactly what's happening. This builds trust." },
+        { title: "One clarifying question at a time", desc: "Never a form masquerading as a conversation." },
+      ],
+      iterations: "The interaction model was refined across creation, management, and reporting tasks. The same conversational pattern — state intent, AI confirms or asks one question, AI acts, user refines — remained consistent regardless of task type.",
+      tradeoffs: "Scoping to common use cases first wasn't a limitation — it was the right sequencing strategy. Leave management, vendor approvals, and task queries covered 80% of real usage.",
+      businessImpact: [
+        { metric: "~100", label: "Scenarios documented across 3 roles and 6 interaction domains" },
+        { metric: "3", label: "User roles fully mapped: Flow Admin, End User, Super Admin" },
+      ],
+      learnings: [
+        "Conversation design is a distinct discipline — it has no fixed layout, no standard components, no predictable state.",
+        "Getting the interaction model right required thinking in patterns, not screens.",
+        "Common use cases first, then expand — validated the core before tackling complex scenarios.",
+      ],
+    },
+  },
+  {
     id: "kissflow-app-builder",
     slug: "kissflow-app-builder",
     title: "Kissflow App Builder Revamp",
