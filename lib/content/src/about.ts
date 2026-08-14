@@ -23,15 +23,20 @@ export const HOME_HERO_BIO =
 
 /** First bio paragraph shown on the About screen. */
 export const ABOUT_BIO_1 =
-  `I'm Sachin — a Product Designer with ${YEARS_OF_EXPERIENCE} years of experience building ` +
-  `digital products that feel right to the people who use them. I've worked across ` +
-  `integrations, communities, mobile apps, enterprise platforms, and AI products.`;
+  `I'm Sachin — a product designer with 6+ years turning complex, real-world problems into ` +
+  `products people find obvious to use. I've worked across enterprise platforms, mobile apps, ` +
+  `communities, and integrations, and most recently on AI products — where the hard part isn't ` +
+  `the interface, it's making something intelligent feel clear and trustworthy.`;
 
 /** Second bio paragraph shown on the About screen. */
 export const ABOUT_BIO_2 =
-  `My approach is rooted in human-centered design — understanding context deeply before ` +
-  `touching a single pixel. I believe intuitive design is earned through research, not ` +
-  `assumed through aesthetics.`;
+  `Most recently, I designed AYA — a 0\u21921 AI-first banking concept for the UAE.`;
+
+/** Third bio paragraph shown on the About screen. */
+export const ABOUT_BIO_3 =
+  `I start with context, not aesthetics: how people actually work, where they get stuck, what ` +
+  `they\u2019re really trying to do. I believe intuitive design is earned through research, not ` +
+  `assumed through polish \u2014 and the best compliment my work gets is that it feels obvious.`;
 
 /** Feather icon names used by capability tiles. Extend this union when adding new tiles. */
 export type ExperienceTileIcon = 'layers' | 'cpu' | 'briefcase' | 'smartphone';

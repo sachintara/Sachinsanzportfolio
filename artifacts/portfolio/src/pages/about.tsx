@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { disciplines, principles, experience, SACHIN_ROLE, ABOUT_BIO_1, ABOUT_BIO_2 } from "@workspace/content";
+import { disciplines, principles, experience, SACHIN_ROLE, ABOUT_BIO_1, ABOUT_BIO_2, ABOUT_BIO_3 } from "@workspace/content";
 
 export default function About() {
   return (
@@ -69,6 +69,7 @@ export default function About() {
             >
               <p>{ABOUT_BIO_1}</p>
               <p>{ABOUT_BIO_2}</p>
+              <p>{ABOUT_BIO_3}</p>
             </div>
           </motion.div>
         </section>
