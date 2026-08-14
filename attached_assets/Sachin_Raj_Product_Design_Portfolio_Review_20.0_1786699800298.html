@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational Workflow AI — Sachin Raj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --blue: #0057e6;
+  --blue-light: #e8f0fd;
+  --blue-border: #b3d1f7;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --surface: #ffffff;
+  --surface-alt: #f8f9fa;
+  --page-bg: #f5f5f5;
+  --border: #e5e5e5;
+  --amber-bg: #fef9e7;
+  --amber-border: #f0d86e;
+  --amber-text: #7a6200;
+  --green: #1a8a4a;
+  --green-bg: #e8f7ef;
+  --purple: #6b21a8;
+  --purple-bg: #f3e8ff;
+  --radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(0, 87, 230, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 87, 230, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Cover */
+.cover {
+  background: var(--surface);
+  padding: 80px 24px 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cover .container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.cover-tags {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+
+.cover h1 {
+  font-family: var(--font-body);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.cover-subtitle {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  max-width: 620px;
+}
+
+.cover-author {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue);
+  letter-spacing: 0.02em;
+}
+
+/* Context Card */
+.context-card {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin: 48px auto 0;
+  max-width: 720px;
+}
+
+.context-card-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--amber-text);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.context-card dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px 16px;
+}
+
+.context-card dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--amber-text);
+}
+
+.context-card dd {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Main content */
+main {
+  background: var(--surface);
+  padding: 0 24px 80px;
+}
+
+/* Section */
+.section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 64px;
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.section h2 {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.section p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+
+/* Callout */
+.callout {
+  border-left: 3px solid var(--blue);
+  background: var(--blue-light);
+  padding: 20px 24px;
+  margin: 28px 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.callout p {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.callout-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: block;
+  font-style: normal;
+}
+
+/* Persona */
+.persona-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin: 28px 0;
+}
+
+.persona-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.persona-card p {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+/* Contrast cards */
+.contrast-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.contrast-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.contrast-card h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+
+.contrast-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contrast-card ul li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  padding: 4px 0;
+  padding-left: 14px;
+  position: relative;
+}
+
+.contrast-card ul li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* Role cards */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.role-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.role-card h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.role-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Interaction domain grid */
+.domain-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.domain-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.domain-card .domain-num {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.domain-card h5 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.domain-card p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Phrasing columns */
+.phrasing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.phrasing-col {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.phrasing-col h5 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.phrasing-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.phrasing-col ul li {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.phrasing-col ul li:last-child {
+  border-bottom: none;
+}
+
+/* Stat row */
+.stat-row {
+  display: flex;
+  gap: 32px;
+  margin: 28px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-item .stat-num {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--blue);
+  display: block;
+}
+
+.stat-item .stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Table */
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0;
+  font-size: 14px;
+}
+
+.styled-table thead th {
+  background: var(--surface-alt);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+
+.styled-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.styled-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Conversation cards */
+.convo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.convo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  border-left: 4px solid var(--blue);
+}
+
+.convo-card.green {
+  border-left-color: var(--green);
+}
+
+.convo-card.purple {
+  border-left-color: var(--purple);
+}
+
+.convo-card-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.convo-card .convo-user,
+.convo-card .convo-ai {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.convo-card .convo-user {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.convo-card .convo-user::before {
+  content: "User: ";
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.convo-card .convo-ai {
+  color: var(--text-secondary);
+}
+
+.convo-card .convo-ai::before {
+  content: "AI: ";
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.convo-card .convo-caption {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* Image blocks */
+.image-block {
+  margin: 28px 0;
+}
+
+.image-block .image-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.image-block img {
+  width: 100%;
+  border-radius: var(--radius);
+  display: block;
+  border: 1px solid var(--border);
+}
+
+.image-block .image-caption {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Note */
+.note {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 28px 0;
+}
+
+.note p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Learning cards */
+.learning-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.learning-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.learning-card .learning-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.learning-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.learning-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Points list */
+.points-list {
+  margin: 28px 0;
+}
+
+.point-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.point-item:last-child {
+  border-bottom: none;
+}
+
+.point-item h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.point-item p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Stats inline */
+.stats-inline {
+  display: flex;
+  gap: 32px;
+  margin: 28px 0;
+}
+
+.stats-inline .stat-box {
+  background: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  text-align: center;
+  flex: 1;
+}
+
+.stats-inline .stat-box .stat-num {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--blue);
+  display: block;
+}
+
+.stats-inline .stat-box .stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Footer */
+.footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.footer p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.footer .footer-cta {
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cover {
+    padding: 48px 20px 40px;
+  }
+
+  .cover h1 {
+    font-size: 28px;
+  }
+
+  .contrast-grid,
+  .role-grid,
+  .domain-grid,
+  .phrasing-grid,
+  .convo-grid,
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stats-inline {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .styled-table {
+    font-size: 12px;
+  }
+
+  .styled-table thead th,
+  .styled-table tbody td {
+    padding: 10px 12px;
+  }
+
+  .section {
+    padding-top: 48px;
+  }
+
+  main {
+    padding: 0 16px 48px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .cover {
+    break-after: page;
+  }
+
+  .section {
+    break-inside: avoid;
+  }
+
+  .image-block img {
+    max-height: 400px;
+    object-fit: contain;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<header class="cover">
+  <div class="container">
+    <div class="cover-tags">Kissflow · Internal Exploration · AI Interaction Design · Conversational UI · 2023</div>
+    <h1>Conversational Workflow AI</h1>
+    <p class="cover-subtitle">An internal exploration into whether natural language could replace manual workflow configuration — and what it would actually take to design that conversation well.</p>
+    <div class="cover-author">Sachin Raj — Senior Product Designer</div>
+  </div>
+</header>
+
+<!-- Context Card -->
+<div class="container">
+  <div class="context-card">
+    <div class="context-card-label">Project Context</div>
+    <dl>
+      <dt>Project type</dt>
+      <dd>Internal experimental exploration — not a shipped product</dd>
+      <dt>Role</dt>
+      <dd>Senior Product Designer — from early stages, closely partnered with Product Owner</dd>
+      <dt>Company</dt>
+      <dd>Kissflow — workflow automation platform for citizen developers</dd>
+      <dt>Status</dt>
+      <dd>Concept and prototype — wireframe fidelity</dd>
+      <dt>Purpose</dt>
+      <dd>Demonstrates design thinking around conversational AI, human-AI interaction, and NLP-driven product creation</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main>
+
+  <!-- SECTION 01 -->
+  <section class="section">
+    <span class="section-number">SECTION 01 — THE CONTEXT</span>
+    <h2>A question worth taking seriously</h2>
+
+    <p>Kissflow is built for citizen developers — people who need to digitise their business processes without writing code. The platform is powerful. But powerful and accessible are not always the same thing.</p>
+
+    <p>A manager wanting to create a vendor approval workflow still had to decide: Process, Board, or App? How many approval stages? What notification rules? These are technical configuration questions dressed up in a low-code interface.</p>
+
+    <p>Most of the people who needed workflows most couldn't build them without asking someone else. The question that started this exploration: what if you didn't have to?</p>
+
+    <div class="callout">
+      <span class="callout-label">The starting question</span>
+      <p>"Why can't workflow creation be as easy as having a conversation?"</p>
+    </div>
+  </section>
+
+  <!-- SECTION 02 -->
+  <section class="section">
+    <span class="section-number">SECTION 02 — THE PROBLEM</span>
+    <h2>Configuration isn't the same as understanding</h2>
+
+    <div class="persona-card">
+      <h4>Ravi's story</h4>
+      <p>Ravi is a manager at a mid-sized company. He needs to create a vendor approval process. He isn't a developer, and while Kissflow's low-code tools are user-friendly, he still finds himself stopped at the first decision.</p>
+      <p style="margin:0;">His honest response: "Why does this feel so hard? Why can't I just tell the system what I need?"</p>
+    </div>
+
+    <div class="contrast-grid">
+      <div class="contrast-card">
+        <h4>What Ravi needed to do</h4>
+        <ul>
+          <li>Create a three-level vendor approval workflow</li>
+          <li>Finance approves first</li>
+          <li>Procurement second</li>
+          <li>CEO final</li>
+          <li>Notify the vendor when approved</li>
+        </ul>
+      </div>
+      <div class="contrast-card">
+        <h4>What the interface asked of him</h4>
+        <ul>
+          <li>Choose between Process, Board, or App</li>
+          <li>Configure approval stages</li>
+          <li>Set task assignments</li>
+          <li>Define notification rules</li>
+          <li>Map field types</li>
+          <li>Set due dates</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>He wasn't complaining about features. He was pointing at a structural gap — the distance between describing a process in business language and configuring it in a tool built for technical logic.</p>
+  </section>
+
+  <!-- SECTION 03 -->
+  <section class="section">
+    <span class="section-number">SECTION 03 — THE HYPOTHESIS</span>
+    <h2>A conversation, not a configuration</h2>
+
+    <div class="callout">
+      <p>"A user should be able to describe what they want, have a brief conversation that surfaces exactly what the system needs to know, and receive a working workflow — without ever touching a configuration form."</p>
+    </div>
+
+    <p>This was more ambitious than adding a chatbot. A chatbot answers questions. This required an AI that could interpret intent, ask targeted clarifying questions, make intelligent defaults, produce structured output, and allow refinement — while keeping the user in control and building trust through transparency.</p>
+
+    <div class="image-block">
+      <div class="image-label">KF Assist — the initial prompt</div>
+      <img src="https://raw.githubusercontent.com/sachintara/KF_Ai-conversational-workflow/main/1%20-%20Prompt%20box%20with%20text.png" alt="KF Assist chat interface showing initial conversation" />
+      <p class="image-caption">The user describes what they want. The AI confirms its understanding before building anything.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 04 -->
+  <section class="section">
+    <span class="section-number">SECTION 04 — THE SCOPE OF WHAT WAS EXPLORED</span>
+    <h2>Beyond workflow creation — mapping the full conversational surface</h2>
+
+    <p>The exploration didn't stop at "build me a workflow." The team asked a more ambitious question: what if natural language became the primary interface for everything a Kissflow user does?</p>
+
+    <p>This required mapping the complete conversational surface area of the platform — every type of request a user might make, across every role, across the full lifecycle of a workflow.</p>
+
+    <div class="role-grid">
+      <div class="role-card">
+        <h4>Flow Admin</h4>
+        <p>Creates workflows and applications. Configures field properties — conditional styling, visibility rules, validation logic. Manages permissions, reports, and integrations.</p>
+      </div>
+      <div class="role-card">
+        <h4>End User</h4>
+        <p>Starts new requests. Approves, rejects, and reassigns tasks. Follows up on submissions. Checks status and progress. Accesses shared reports.</p>
+      </div>
+      <div class="role-card">
+        <h4>Super Admin</h4>
+        <p>Manages account settings, users, and groups. Configures integrations (Salesforce, QuickBooks). Conducts audits. Oversees system health.</p>
+      </div>
+    </div>
+
+    <div class="domain-grid">
+      <div class="domain-card">
+        <span class="domain-num">1</span>
+        <h5>Create & Configure</h5>
+        <p>Build applications, configure field behaviour, set conditional logic</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-num">2</span>
+        <h5>Start & Submit</h5>
+        <p>Initiate requests for leave, travel, purchases, vendor registration</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-num">3</span>
+        <h5>Approve & Reject</h5>
+        <p>Review and act on pending tasks across all workflow types</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-num">4</span>
+        <h5>Manage & Act</h5>
+        <p>Reassign, update, close, and track tasks through conversation</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-num">5</span>
+        <h5>Track & Communicate</h5>
+        <p>Follow up on submissions, check progress, manage notifications</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-num">6</span>
+        <h5>Report & Analyse</h5>
+        <p>Query data, surface reports, analyse trends — conversationally</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05 -->
+  <section class="section">
+    <span class="section-number">SECTION 05 — THE RESEARCH FOUNDATION</span>
+    <h2>Understanding how people actually describe what they want</h2>
+
+    <p>Before designing the interface, the team needed to understand how people naturally phrase workflow requests — and how unpredictably they do it.</p>
+
+    <div class="phrasing-grid">
+      <div class="phrasing-col">
+        <h5>"Overdue tasks"</h5>
+        <ul>
+          <li>"What tasks are overdue?"</li>
+          <li>"Show me my pending tasks that are late"</li>
+          <li>"Which of my tasks have passed their deadline?"</li>
+          <li>"List everything overdue"</li>
+          <li>"I need to see tasks I haven't completed on time"</li>
+        </ul>
+      </div>
+      <div class="phrasing-col">
+        <h5>"Vendor approval workflow"</h5>
+        <ul>
+          <li>"Build a vendor approval process"</li>
+          <li>"I need to create a vendor onboarding workflow"</li>
+          <li>"Set up a workflow for approving new vendors"</li>
+          <li>"Create an approval process for vendor registration"</li>
+        </ul>
+      </div>
+      <div class="phrasing-col">
+        <h5>"Sales report"</h5>
+        <ul>
+          <li>"Show me the sales report for the USA"</li>
+          <li>"What are the US sales figures?"</li>
+          <li>"Pull up the latest sales data for America"</li>
+          <li>"Give me sales numbers by US region"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">User roles</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Interaction domains</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">~100</span>
+        <span class="stat-label">Distinct scenarios</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5–10</span>
+        <span class="stat-label">Phrasings each</span>
+      </div>
+    </div>
+
+    <p>For every scenario, the team documented: the job-to-be-done, a user story capturing motivation and context, and 5–10 alternative phrasings. This NLP training corpus was the research foundation for every design decision about what the AI would need to understand.</p>
+
+    <div class="callout">
+      <span class="callout-label">Key insight</span>
+      <p>This research revealed something important: the AI's hardest challenge wasn't building the workflow. It was understanding what the user actually meant — before any building began.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 06 -->
+  <section class="section">
+    <span class="section-number">SECTION 06 — THE INTERACTION MODEL</span>
+    <h2>What the conversation needed to do</h2>
+
+    <p>Designing this conversation required working through problems that screen design doesn't prepare you for. The principles that emerged:</p>
+
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Principle</th>
+          <th>Reasoning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Confirm before building</strong></td>
+          <td>The AI restates its understanding before taking action. One confirmation turn prevents building the wrong thing entirely.</td>
+        </tr>
+        <tr>
+          <td><strong>Transparent pipeline</strong></td>
+          <td>When the AI builds, users see exactly what's happening: Collecting requirements → Validating → Building → Ready. This builds the trust needed for users to believe the output.</td>
+        </tr>
+        <tr>
+          <td><strong>Dual output: spec and preview</strong></td>
+          <td>Every generated component offers a structured specification AND a live preview simultaneously. The spec is for understanding and refinement; the preview is for confidence.</td>
+        </tr>
+        <tr>
+          <td><strong>One clarifying question at a time</strong></td>
+          <td>When the AI needs more information, it asks one question — the most important one. Never a form masquerading as a conversation.</td>
+        </tr>
+        <tr>
+          <td><strong>Iterative refinement through chat</strong></td>
+          <td>Users don't have to get it right in the first prompt. "Add an attachment field" after the initial build is handled as naturally as the first message.</td>
+        </tr>
+        <tr>
+          <td><strong>Graceful scope management</strong></td>
+          <td>For requests the AI cannot fully handle, it acknowledges the limit explicitly, handles what it can, and routes appropriately.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="image-block">
+      <div class="image-label">The transparent build pipeline</div>
+      <img src="https://raw.githubusercontent.com/sachintara/KF_Ai-conversational-workflow/main/5%20-%20Loading.png" alt="KF Assist build pipeline showing four steps: Collecting requirements, Validating, Building, Ready" />
+      <p class="image-caption">Collecting requirements → Validating → Building → Ready. The pipeline makes the AI's process legible — not decorative.</p>
+    </div>
+
+    <div class="image-block">
+      <div class="image-label">Structured specification alongside generated UI</div>
+      <img src="https://raw.githubusercontent.com/sachintara/KF_Ai-conversational-workflow/main/4%20-%20Expand%20view%20of%20User%20story.png" alt="User Story Map modal showing roles (Employee, Manager, HR) and structured functionalities and actions" />
+      <p class="image-caption">The AI generates a structured role-based specification (Employee → Manager → HR, with actions per functionality) alongside the live app — making its interpretation visible and correctable.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 07 -->
+  <section class="section">
+    <span class="section-number">SECTION 07 — THE AI ACROSS DIFFERENT TASKS</span>
+    <h2>The same interface — three completely different types of work</h2>
+
+    <p>The most distinctive design decision was not limiting the AI to workflow creation. The exploration asked: what if this became the primary interface for everything — building, managing, tracking, and analysing?</p>
+
+    <div class="convo-grid">
+      <div class="convo-card">
+        <div class="convo-card-label">Workflow Creation</div>
+        <p class="convo-user">"I need a vendor approval workflow. Three levels — Finance, then Procurement, then CEO."</p>
+        <p class="convo-ai">"Got it. Who should be notified when each level approves? Should the vendor receive confirmation on final approval?"</p>
+        <p class="convo-caption">AI extracts missing pieces through targeted questions — not a form.</p>
+      </div>
+      <div class="convo-card green">
+        <div class="convo-card-label">Task Management</div>
+        <p class="convo-user">"What are the items I have to work today?"</p>
+        <p class="convo-ai">Surfaces overdue tasks with initiated-by, status, and due date — plus inline action chips: Change due date · Reassign · Show status · Change priority</p>
+        <p class="convo-caption">AI surfaces context and enables action in the same turn.</p>
+      </div>
+      <div class="convo-card purple">
+        <div class="convo-card-label">Data & Reporting</div>
+        <p class="convo-user">"Show me the sales annual report shared with me?"</p>
+        <p class="convo-ai">Surfaces a regional data table (UAE, North America, Australia, Tokyo, USA) with relevant follow-up questions</p>
+        <p class="convo-caption">Data queries handled conversationally — no navigation, no filter menus.</p>
+      </div>
+    </div>
+
+    <div class="image-block">
+      <div class="image-label">Task management — overdue items with inline actions</div>
+      <img src="https://i.ibb.co/N63sSSk1/Screenshot-2026-08-13-at-9-38-01-PM.png" alt="Kissflow AI showing overdue task list with inline action chips: Change due date, Reassign, Show the status, Change priority" />
+      <p class="image-caption">"What are the items I have to work today?" — the AI surfaces overdue tasks and exposes contextual actions inline. No navigation required.</p>
+    </div>
+
+    <div class="image-block">
+      <div class="image-label">Data analysis — sales report queried conversationally</div>
+      <img src="https://i.ibb.co/GQ8GsG88/Screenshot-2026-08-13-at-9-36-56-PM.png" alt="Kissflow AI showing sales report split-screen: chart panel on left, conversational data query on right with table and follow-up suggestions" />
+      <p class="image-caption">"Show me the sales annual report shared with me?" — the AI surfaces a regional data table, generates a trends chart, and proactively suggests relevant follow-up questions.</p>
+    </div>
+
+    <div class="note">
+      <p>The same conversational model handled creation, management, and analysis. The interaction pattern — state intent, AI confirms or asks one question, AI acts, user refines — remained consistent regardless of task type. That consistency was a deliberate design decision.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 08 -->
+  <section class="section">
+    <span class="section-number">SECTION 08 — WHAT WAS DESIGNED</span>
+    <h2>A complete concept, at wireframe fidelity</h2>
+
+    <div class="stats-inline">
+      <div class="stat-box">
+        <span class="stat-num">~100</span>
+        <span class="stat-label">Scenarios documented</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">3</span>
+        <span class="stat-label">User roles fully mapped</span>
+      </div>
+    </div>
+
+    <div class="image-block">
+      <div class="image-label">The full interface — conversation, specification, and generated application</div>
+      <img src="https://raw.githubusercontent.com/sachintara/KF_Ai-conversational-workflow/main/3%20-%20Builder%20with%20user%20stories.png" alt="Three-panel Kissflow AI interface: KF Assist chat on left, User Story Map in centre, generated Leave Management dashboard on right" />
+      <p class="image-caption">Three panels working together: the conversation (left), the AI-generated structured specification (centre), and the live application output (right). Each serves a different user need simultaneously.</p>
+    </div>
+
+    <p>The design work covered: the conversational interface model, the transparent build pipeline, dual output (structured spec + live preview), the full interaction pattern for creation, management, and reporting tasks, iterative refinement through continued conversation, and graceful handling of ambiguous requests.</p>
+
+    <div class="note">
+      <p>All designs were at wireframe fidelity. The goal was to validate the interaction model and conversation patterns — not produce a production UI.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 09 -->
+  <section class="section">
+    <span class="section-number">SECTION 09 — KEY DESIGN DECISIONS</span>
+    <h2>The choices that shaped the concept</h2>
+
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Decision</th>
+          <th>Trade-off</th>
+          <th>Reasoning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Confirm before building, not after</strong></td>
+          <td>Slower initial response vs. building the wrong thing</td>
+          <td>An AI that confidently builds the wrong workflow is worse than one that pauses to check. Confirmation adds one turn but eliminates rebuild cost.</td>
+        </tr>
+        <tr>
+          <td><strong>Transparent build pipeline</strong></td>
+          <td>Visual complexity vs. feels like a black box</td>
+          <td>Users needed to trust an AI making consequential decisions about their workflows. The checklist made the AI's process legible — not decorative.</td>
+        </tr>
+        <tr>
+          <td><strong>Dual output: spec and preview simultaneously</strong></td>
+          <td>More to design vs. a single output format</td>
+          <td>Different users needed different things from the same output. Non-technical users needed the preview. Anyone wanting to modify needed the spec.</td>
+        </tr>
+        <tr>
+          <td><strong>Common use cases first, then expand</strong></td>
+          <td>Limited initial scope vs. trying to handle everything</td>
+          <td>Leave management, vendor approvals, task queries covered 80% of real usage. Validating the interaction model here before expanding to complex scenarios reduced risk.</td>
+        </tr>
+        <tr>
+          <td><strong>Conversation as editing interface</strong></td>
+          <td>Unconventional vs. familiar edit-in-place UI</td>
+          <td>"Add an attachment field to the leave request form" is faster and more intuitive than finding the field in a form builder. The conversation is the editing surface.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 10 -->
+  <section class="section">
+    <span class="section-number">SECTION 10 — CHALLENGES AND LEARNINGS</span>
+    <h2>What the exploration revealed</h2>
+
+    <div class="learning-grid">
+      <div class="learning-card">
+        <span class="learning-num">01</span>
+        <h4>Interpreting intent is harder than it looks</h4>
+        <p>The NLP research revealed users phrase the same request in wildly different ways — from vague ("update my request") to hyper-specific ("change the start date on leave request #4521 to next Monday"). The AI needed to handle the full spectrum without breaking on either end.</p>
+      </div>
+      <div class="learning-card">
+        <span class="learning-num">02</span>
+        <h4>Simplicity and complexity are in genuine tension</h4>
+        <p>A leave request form is simple. A vendor approval workflow with conditional escalation, SLA tracking, and Salesforce integration is not. Scoping to common use cases first wasn't a limitation — it was the right sequencing strategy.</p>
+      </div>
+      <div class="learning-card">
+        <span class="learning-num">03</span>
+        <h4>Trust is earned through transparency, not capability</h4>
+        <p>Users were more comfortable with an AI that showed its work than one that produced perfect output silently. The transparent build pipeline mattered not because it was technically necessary, but because it made the AI feel accountable.</p>
+      </div>
+      <div class="learning-card">
+        <span class="learning-num">04</span>
+        <h4>Conversation design is a distinct discipline</h4>
+        <p>Designing a conversation is not like designing a form or a flow. It has no fixed layout, no standard components, no predictable state. Getting this right required thinking in patterns — not screens — and documenting those patterns systematically before any interface design began.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11 -->
+  <section class="section">
+    <span class="section-number">SECTION 11 — WHERE THIS POINTS</span>
+    <h2>What this exploration pointed toward</h2>
+
+    <div class="points-list">
+      <div class="point-item">
+        <h4>A production v1 would start narrow</h4>
+        <p>The right first scope is workflow creation for the two or three most common process types — not all six interaction domains simultaneously. Validating the core creation conversation before expanding to management, reporting, and administration reduces risk and builds user confidence.</p>
+      </div>
+      <div class="point-item">
+        <h4>The AI needs to make its reasoning visible</h4>
+        <p>A production version should show not just the build pipeline but the decisions the AI made — "I added a manager escalation step because you mentioned a three-level process." This moves from transparency to genuine interpretability.</p>
+      </div>
+      <div class="point-item">
+        <h4>The conversation is the product</h4>
+        <p>In most software, the interface is the product and AI is a feature. In this model, the relationship inverts — the conversation is the product and the traditional interface becomes a layer that conversation makes accessible. That's a fundamentally different design challenge, and one worth continuing to explore.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <h3>Sachin Raj</h3>
+  <p>Senior Product Designer</p>
+  <p>sachindesign.designfolio.me</p>
+  <p class="footer-cta">Available for Lead / Principal Product Designer roles</p>
+</footer>
+
+</body>
+</html>
+
+<!-- SUMMARY: A single-file HTML case study for "Conversational Workflow AI" — an internal experimental exploration at Kissflow by Sachin Raj. Uses the specified visual system (Inter, JetBrains Mono, #0057e6 blue accent, 720px centered column, white backgrounds). Includes all 11 sections with section numbers in monospace blue, context card with amber background, all embedded images with original i.ibb.co URLs, 2×3 interaction domain grid, 3-column conversation cards with colored left borders, two-column principles table, three-column decisions table, persona card, contrast cards, NLP phrasing columns, stat row, learning cards, and points list. All paragraphs kept to 2 sentences max. Responsive and print-ready. -->

@@ -190,7 +190,7 @@ export default function KissflowAICaseStudy() {
 
           <ImageBlock
             label="KF Assist — the initial prompt"
-            src="https://i.ibb.co/Y4vgfHt5/1-Prompt-box-with-text.png"
+            src="https://raw.githubusercontent.com/sachintara/KF_Ai-conversational-workflow/main/1%20-%20Prompt%20box%20with%20text.png"
             alt="KF Assist chat interface showing initial conversation"
             caption="The user describes what they want. The AI confirms its understanding before building anything."
           />
@@ -321,14 +321,14 @@ export default function KissflowAICaseStudy() {
 
           <ImageBlock
             label="The transparent build pipeline"
-            src="https://i.ibb.co/3y8JRn1X/5-Loading.png"
+            src="https://raw.githubusercontent.com/sachintara/KF_Ai-conversational-workflow/main/5%20-%20Loading.png"
             alt="KF Assist build pipeline showing four steps: Collecting requirements, Validating, Building, Ready"
             caption="Collecting requirements → Validating → Building → Ready. The pipeline makes the AI's process legible — not decorative."
           />
 
           <ImageBlock
             label="Structured specification alongside generated UI"
-            src="https://i.ibb.co/SDXSZrzW/4-Expand-view-of-User-story.png"
+            src="https://raw.githubusercontent.com/sachintara/KF_Ai-conversational-workflow/main/4%20-%20Expand%20view%20of%20User%20story.png"
             alt="User Story Map modal showing roles and structured functionalities"
             caption="The AI generates a structured role-based specification alongside the live app — making its interpretation visible and correctable."
           />
@@ -420,7 +420,7 @@ export default function KissflowAICaseStudy() {
 
           <ImageBlock
             label="The full interface — conversation, specification, and generated application"
-            src="https://i.ibb.co/130W8PL/3-Builder-with-user-stories.png"
+            src="https://raw.githubusercontent.com/sachintara/KF_Ai-conversational-workflow/main/3%20-%20Builder%20with%20user%20stories.png"
             alt="Three-panel Kissflow AI interface: KF Assist chat, User Story Map, and generated dashboard"
             caption="Three panels working together: the conversation (left), the AI-generated structured specification (centre), and the live application output (right). Each serves a different user need simultaneously."
           />
