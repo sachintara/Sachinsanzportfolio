@@ -261,6 +261,10 @@ const SCREENS: Record<ScreenId, ScreenData> = {
     hotspots: [
       { top: 12, left: 82, width: 13, height: 5, to: "dashboard" },
       { top: 0, left: 0, width: 100, height: 12, to: "dashboard" },
+      { top: 89, left: 0, width: 25, height: 11, to: "dashboard" },
+      { top: 89, left: 25, width: 25, height: 11, to: "filter-updated" },
+      { top: 89, left: 50, width: 25, height: 11, to: "reports" },
+      { top: 89, left: 75, width: 25, height: 11, to: "notifications" },
     ],
   },
   "kpis": {
@@ -392,6 +396,12 @@ function InteractivePrototype() {
   const screen = SCREENS[current];
   const canGoBack = history.length > 0;
 
+  // phone inner screen: 280 × 620 → matches 390:844 iPhone ratio at this width
+  // (280 × 844/390 ≈ 606, cover scales up to fill 620, no vertical clip)
+  const PHONE_W = 300;
+  const PHONE_H = 648; // outer; inner screen = 628px → covers 390:844 ratio cleanly
+  const PADDING  = 10;
+
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
       {/* Screen label */}
@@ -401,72 +411,109 @@ function InteractivePrototype() {
 
       {/* Phone frame */}
       <div style={{
-        width: 300, height: 620,
+        width: PHONE_W, height: PHONE_H,
         background: "#111",
-        borderRadius: 44,
-        padding: 10,
-        boxShadow: "0 24px 48px rgba(0,0,0,0.30), 0 0 0 1px rgba(255,255,255,0.05) inset",
+        borderRadius: 48,
+        padding: PADDING,
+        boxShadow: "0 28px 56px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.06) inset",
         position: "relative",
         flexShrink: 0,
+        userSelect: "none",
       }}>
-        {/* Notch */}
+        {/* Dynamic island / notch */}
         <div style={{
-          position: "absolute", top: 10, left: "50%", transform: "translateX(-50%)",
-          width: 88, height: 26, background: "#111", borderRadius: 13, zIndex: 20,
+          position: "absolute", top: PADDING + 8, left: "50%", transform: "translateX(-50%)",
+          width: 90, height: 26, background: "#111", borderRadius: 14, zIndex: 20,
+          pointerEvents: "none",
         }} />
 
-        {/* Screen */}
-        <div style={{ width: "100%", height: "100%", borderRadius: 36, overflow: "hidden", background: "#f0f0f0", position: "relative" }}>
-          <div style={{ position: "relative", width: "100%", height: "100%" }}>
-            <img
-              src={imgSrc}
-              alt={screen.label}
-              loading="lazy"
-              style={{ width: "100%", display: "block", opacity: imgOpacity, transition: "opacity 0.15s" }}
-              onLoad={() => setImgOpacity(1)}
-              onError={() => setImgOpacity(1)}
-            />
-            {/* Hotspots */}
-            <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", zIndex: 10 }}>
-              {screen.hotspots.map((h, i) => (
-                <div
-                  key={i}
-                  role="button"
-                  aria-label={`Navigate to ${SCREENS[h.to].label}`}
-                  onClick={() => navigate(h.to)}
-                  onMouseDown={(e) => { (e.currentTarget as HTMLDivElement).style.background = "rgba(107,78,255,0.12)"; }}
-                  onMouseUp={(e) => { (e.currentTarget as HTMLDivElement).style.background = ""; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = ""; }}
-                  style={{
-                    position: "absolute",
-                    top: `${h.top}%`, left: `${h.left}%`,
-                    width: `${h.width}%`, height: `${h.height}%`,
-                    cursor: "pointer", zIndex: 10, borderRadius: 4,
-                  }}
-                />
-              ))}
-            </div>
+        {/* Screen — fills frame, clips cleanly */}
+        <div style={{
+          width: "100%", height: "100%",
+          borderRadius: 40, overflow: "hidden",
+          background: "#fff",
+          position: "relative",
+        }}>
+          {/* Image — object-fit cover + top-anchor: fills frame, no bottom clip */}
+          <img
+            src={imgSrc}
+            alt={screen.label}
+            loading="lazy"
+            draggable={false}
+            style={{
+              width: "100%", height: "100%",
+              objectFit: "cover", objectPosition: "top center",
+              display: "block",
+              opacity: imgOpacity,
+              transition: "opacity 0.18s ease",
+              pointerEvents: "none",
+            }}
+            onLoad={() => setImgOpacity(1)}
+            onError={() => setImgOpacity(1)}
+          />
+
+          {/* Hotspot overlay — same size as screen */}
+          <div style={{ position: "absolute", inset: 0, zIndex: 10 }}>
+            {screen.hotspots.map((h, i) => (
+              <div
+                key={i}
+                role="button"
+                aria-label={`Go to ${SCREENS[h.to].label}`}
+                onClick={() => navigate(h.to)}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.background = "rgba(107,78,255,0.07)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.background = "transparent";
+                }}
+                onMouseDown={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.background = "rgba(107,78,255,0.20)";
+                }}
+                onMouseUp={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.background = "rgba(107,78,255,0.07)";
+                }}
+                onTouchStart={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.background = "rgba(107,78,255,0.20)";
+                }}
+                onTouchEnd={(e) => {
+                  (e.currentTarget as HTMLDivElement).style.background = "transparent";
+                  navigate(h.to);
+                }}
+                style={{
+                  position: "absolute",
+                  top: `${h.top}%`, left: `${h.left}%`,
+                  width: `${h.width}%`, height: `${h.height}%`,
+                  cursor: "pointer",
+                  borderRadius: 6,
+                  background: "transparent",
+                  transition: "background 0.1s",
+                  WebkitTapHighlightColor: "transparent",
+                }}
+              />
+            ))}
           </div>
         </div>
 
-        {/* Home indicator */}
+        {/* Home indicator bar */}
         <div style={{
-          position: "absolute", bottom: 6, left: "50%", transform: "translateX(-50%)",
-          width: 80, height: 4, background: "rgba(255,255,255,0.3)", borderRadius: 2, zIndex: 20,
+          position: "absolute", bottom: 7, left: "50%", transform: "translateX(-50%)",
+          width: 90, height: 4, background: "rgba(255,255,255,0.35)", borderRadius: 2, zIndex: 20,
+          pointerEvents: "none",
         }} />
       </div>
 
       {/* Controls */}
-      <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+      <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 2 }}>
         <button
           onClick={goBack}
           disabled={!canGoBack}
           style={{
             fontFamily: mono, fontSize: 11, fontWeight: 600,
-            padding: "7px 14px", borderRadius: 8,
-            border: `1px solid ${purple}`,
+            padding: "7px 16px", borderRadius: 9,
+            border: `1.5px solid ${purple}`,
             background: "transparent", cursor: canGoBack ? "pointer" : "not-allowed",
-            color: purple, opacity: canGoBack ? 1 : 0.3,
+            color: purple, opacity: canGoBack ? 1 : 0.28,
+            transition: "opacity 0.15s",
           }}
         >
           ← Back
@@ -475,8 +522,8 @@ function InteractivePrototype() {
           onClick={reset}
           style={{
             fontFamily: mono, fontSize: 11, fontWeight: 600,
-            padding: "7px 14px", borderRadius: 8,
-            border: "1px solid hsl(var(--border))",
+            padding: "7px 16px", borderRadius: 9,
+            border: "1.5px solid hsl(var(--border))",
             background: "hsl(var(--card))", cursor: "pointer",
             color: txt,
           }}
@@ -484,7 +531,7 @@ function InteractivePrototype() {
           ↺ Reset
         </button>
       </div>
-      <div style={{ fontFamily: mono, fontSize: 10, color: txtMuted, textAlign: "center", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+      <div style={{ fontFamily: mono, fontSize: 10, color: txtMuted, textAlign: "center", letterSpacing: "0.06em", textTransform: "uppercase" }}>
         Tap elements to navigate
       </div>
     </div>
