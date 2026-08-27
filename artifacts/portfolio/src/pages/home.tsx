@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { useProjects } from "@/hooks/use-projects";
-import { SACHIN_LINKEDIN, HOME_EYEBROW_BADGE } from "@workspace/content";
+import { SACHIN_LINKEDIN, HOME_EYEBROW_BADGE, HOME_HERO_BIO } from "@workspace/content";
 
 // ─── Video hero background ────────────────────────────────────────────────────
 function PremiumHeroBg() {
@@ -144,7 +144,7 @@ export default function Home() {
               </h1>
 
               <p className="text-lg leading-relaxed mb-10 max-w-xl" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                A product designer with 6+ years designing end-to-end experiences. These days I work closely with AI — it's part of how I design, prototype, and build. I recently challenged myself to take a finance app from just an idea to a working mobile prototype, designing and building it end-to-end with AI tools. I like working this way. It lets me move from thinking to something real, fast.
+                {HOME_HERO_BIO}
               </p>
 
               <div className="flex flex-wrap gap-4">

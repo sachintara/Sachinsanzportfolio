@@ -1,7 +1,7 @@
 /** Single source of truth for Sachin's About page content. */
 
 /** Years of experience shown in eyebrow badges and bios across all screens. */
-export const YEARS_OF_EXPERIENCE = '6+';
+export const YEARS_OF_EXPERIENCE = '7+';
 
 /**
  * Role title used in eyebrow badges and bios across all screens.
@@ -23,7 +23,7 @@ export const HOME_HERO_BIO =
 
 /** First bio paragraph shown on the About screen. */
 export const ABOUT_BIO_1 =
-  `I'm Sachin — a product designer with 6+ years turning complex, real-world problems into ` +
+  `I'm Sachin — a product designer with ${YEARS_OF_EXPERIENCE} years turning complex, real-world problems into ` +
   `products people find obvious to use. I've worked across enterprise platforms, mobile apps, ` +
   `communities, and integrations, and most recently on AI products — where the hard part isn't ` +
   `the interface, it's making something intelligent feel clear and trustworthy.`;
