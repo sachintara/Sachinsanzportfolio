@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { useProjects } from "@/hooks/use-projects";
-import { SACHIN_LINKEDIN, HOME_EYEBROW_BADGE, HOME_HERO_BIO } from "@workspace/content";
+import { SACHIN_LINKEDIN, HOME_EYEBROW_BADGE, HOME_HERO_BIO, YEARS_OF_EXPERIENCE } from "@workspace/content";
 
 // ─── Video hero background ────────────────────────────────────────────────────
 function PremiumHeroBg() {
@@ -50,7 +50,7 @@ const projectVisuals: Record<string, { gradient: string; accent: string; thumbna
 };
 
 const stats = [
-  { value: "6+",  label: "Years of\nExperience" },
+  { value: YEARS_OF_EXPERIENCE, label: "Years of\nExperience" },
   { value: "20+", label: "Products\nDesigned"   },
   { value: "2",   label: "Companies\nWorked At" },
 ];
