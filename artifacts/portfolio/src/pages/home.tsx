@@ -267,12 +267,6 @@ export default function Home() {
                 >
                   View all projects <ArrowRight size={14} />
                 </Link>
-                <span
-                  className="text-xs font-mono"
-                  style={{ color: "hsl(var(--border))" }}
-                >
-                  2022 — 2024
-                </span>
               </motion.div>
             </div>
 

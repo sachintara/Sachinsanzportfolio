@@ -110,9 +110,6 @@ export default function WorkScreen() {
             <Text style={[styles.headerTitle, { color: colors.foreground }]}>
               Work.
             </Text>
-            <Text style={[styles.headerMeta, { color: colors.mutedForeground }]}>
-              2022 — 2024
-            </Text>
           </View>
         }
         renderItem={({ item, index }) => (
