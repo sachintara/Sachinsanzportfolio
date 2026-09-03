@@ -3,6 +3,21 @@ import { Link } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
+// ─── Responsive CSS ──────────────────────────────────────────────────────────
+const RESPONSIVE_CSS = `
+  .kf-2col { display: grid; grid-template-columns: 1fr 1fr; }
+  .kf-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .kf-metrics-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .kf-scroll-hint { display: none; text-align: center; font-size: 10px; color: #888; padding: 4px 0 8px; font-style: italic; }
+
+  @media (max-width: 639px) {
+    .kf-2col { grid-template-columns: 1fr; }
+    .kf-3col { grid-template-columns: 1fr; }
+    .kf-metrics-grid { grid-template-columns: 1fr 1fr; }
+    .kf-scroll-hint { display: block; }
+  }
+`;
+
 // ─── Shared primitives ───────────────────────────────────────────────────────
 
 const kf = "#0057e6";
@@ -58,7 +73,10 @@ const TradeOff = ({ children }: { children: React.ReactNode }) => (
 
 function AppBuilderMockup() {
   return (
-    <div style={{ border: "1px solid #e5e5e5", borderRadius: 12, overflow: "hidden", margin: "28px 0", fontSize: 13 }}>
+    <div style={{ margin: "28px 0" }}>
+      <div className="kf-scroll-hint">← scroll to see full mockup →</div>
+      <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" as any }}>
+      <div style={{ border: "1px solid #e5e5e5", borderRadius: 12, overflow: "hidden", fontSize: 13, minWidth: 520 }}>
       {/* Topbar */}
       <div style={{ background: slate800, padding: "9px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <span style={{ fontSize: 11, fontWeight: 600, color: "white" }}>Employee Management</span>
@@ -146,6 +164,8 @@ function AppBuilderMockup() {
         </div>
       </div>
       <p style={{ fontSize: 11, color: gray700, textAlign: "center", margin: "8px 0 12px", fontStyle: "italic" }}>The redesigned App Builder — tab model, categorised left strip, AI-assisted field palette, contextual property panel</p>
+      </div>
+      </div>
     </div>
   );
 }
@@ -153,7 +173,7 @@ function AppBuilderMockup() {
 function BeforeAfterTabs() {
   return (
     <div style={{ border: "1px solid #e5e5e5", borderRadius: 12, overflow: "hidden", margin: "24px 0", fontSize: 13 }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+      <div className="kf-2col">
         {/* Before */}
         <div style={{ borderRight: "1px solid #e5e5e5" }}>
           <div style={{ background: redBg, borderBottom: `1px solid ${redBorder}`, padding: "8px 14px" }}>
@@ -219,7 +239,7 @@ function BeforeAfterTabs() {
 function BeforeAfterIA() {
   return (
     <div style={{ border: "1px solid #e5e5e5", borderRadius: 12, overflow: "hidden", margin: "20px 0", fontSize: 13 }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+      <div className="kf-2col">
         {/* Before */}
         <div style={{ borderRight: "1px solid #e5e5e5" }}>
           <div style={{ background: redBg, borderBottom: `1px solid ${redBorder}`, padding: "8px 14px" }}>
@@ -272,7 +292,10 @@ function BeforeAfterIA() {
 
 function SolutionMockup() {
   return (
-    <div style={{ border: "1px solid #e5e5e5", borderRadius: 12, overflow: "hidden", margin: "28px 0", fontSize: 13 }}>
+    <div style={{ margin: "28px 0" }}>
+      <div className="kf-scroll-hint">← scroll to see full mockup →</div>
+      <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" as any }}>
+      <div style={{ border: "1px solid #e5e5e5", borderRadius: 12, overflow: "hidden", fontSize: 13, minWidth: 560 }}>
       <div style={{ background: slate800, padding: "10px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <span style={{ fontSize: 12, fontWeight: 600, color: "white" }}>Employee Management</span>
         <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
