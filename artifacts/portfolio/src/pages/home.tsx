@@ -12,11 +12,11 @@ function PremiumHeroBg() {
       aria-hidden="true"
       style={{ position: "absolute", inset: 0, overflow: "hidden", zIndex: 0, background: "#160810" }}
     >
-      {/* Base layer — clean Luma Dot video, no text */}
+      {/* Base layer — the video is decorative; the CSS orbs below are the reliable animated fallback. */}
       <video
         autoPlay muted loop playsInline
         style={{
-          position: "absolute", inset: 0,
+          position: "absolute", inset: 0, zIndex: 0,
           width: "100%", height: "100%",
           objectFit: "cover",
           filter: "brightness(0.88)",
@@ -25,15 +25,43 @@ function PremiumHeroBg() {
         <source src="/hero-bg-luma-clean.mp4" type="video/mp4" />
       </video>
 
+      {/* Production-safe animated blobs — rendered inside the hero so they are never hidden behind the video stack. */}
+      <div style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none" }}>
+        <div
+          style={{
+            position: "absolute", top: "-10%", left: "20%", width: "80vw", height: "80vw",
+            borderRadius: "50%", background: "hsl(var(--orb-primary) / 0.28)",
+            filter: "blur(90px)", animation: "glass-drift1 40s ease-in-out infinite alternate",
+            willChange: "transform",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute", top: "5%", right: "-15%", width: "65vw", height: "65vw",
+            borderRadius: "50%", background: "hsl(var(--orb-pink) / 0.18)",
+            filter: "blur(90px)", animation: "glass-drift2 55s ease-in-out infinite alternate",
+            willChange: "transform",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute", bottom: "-20%", left: "5%", width: "70vw", height: "70vw",
+            borderRadius: "50%", background: "hsl(var(--orb-teal) / 0.14)",
+            filter: "blur(90px)", animation: "glass-drift3 70s ease-in-out infinite alternate",
+            willChange: "transform",
+          }}
+        />
+      </div>
+
       {/* Subtle dark vignette — top keeps nav legible, bottom anchors content */}
       <div style={{
-        position: "absolute", inset: 0, pointerEvents: "none",
+        position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none",
         background: "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, transparent 30%, rgba(0,0,0,0.15) 100%)",
       }} />
 
       {/* Right-edge fade — hides Jitter watermark, blends into page background (theme-aware) */}
       <div style={{
-        position: "absolute", inset: 0, pointerEvents: "none",
+        position: "absolute", inset: 0, zIndex: 3, pointerEvents: "none",
         background: "linear-gradient(to right, transparent 65%, hsl(var(--background) / 0.35) 80%, hsl(var(--background) / 0.80) 90%, hsl(var(--background)) 100%)",
       }} />
     </div>
@@ -62,37 +90,6 @@ export default function Home() {
       className="min-h-screen relative"
       style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
     >
-      {/* Animated Gradient Orbs */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute rounded-full"
-          style={{
-            top: "-10%", left: "20%", width: "80vw", height: "80vw",
-            background: "hsl(var(--orb-primary) / 0.28)",
-            filter: "blur(90px)",
-            animation: "glass-drift1 40s ease-in-out infinite alternate",
-          }}
-        />
-        <div
-          className="absolute rounded-full"
-          style={{
-            top: "5%", right: "-15%", width: "65vw", height: "65vw",
-            background: "hsl(var(--orb-pink) / 0.18)",
-            filter: "blur(90px)",
-            animation: "glass-drift2 55s ease-in-out infinite alternate",
-          }}
-        />
-        <div
-          className="absolute rounded-full"
-          style={{
-            bottom: "-20%", left: "5%", width: "70vw", height: "70vw",
-            background: "hsl(var(--orb-teal) / 0.14)",
-            filter: "blur(90px)",
-            animation: "glass-drift3 70s ease-in-out infinite alternate",
-          }}
-        />
-      </div>
-
       <main className="relative z-10">
 
         {/* ── Hero ── */}
