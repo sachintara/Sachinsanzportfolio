@@ -375,6 +375,8 @@ function SolutionMockup() {
       </div>
       <p style={{ fontSize: 11, color: gray700, textAlign: "center", margin: "8px 0 12px", fontStyle: "italic" }}>Employee Management app — Employee Master tab active, persistent left strip, AI-assisted field palette, field properties panel</p>
     </div>
+      </div>
+    </div>
   );
 }
 
