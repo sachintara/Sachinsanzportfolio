@@ -12,6 +12,8 @@ const RESPONSIVE_CSS = `
   .cs-builder-outer { display: flex; }
   .cs-builder-sidebar { width: 152px; background: hsl(var(--surface-alt)); border-right: 1px solid hsl(var(--border)); padding: 11px; flex-shrink: 0; }
   .cs-canvas-area { flex: 1; padding: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .cs-table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 24px 0; }
+  .cs-table { width: 100%; min-width: 560px; }
   .cs-scroll-hint { display: none; }
 
   @media (max-width: 639px) {
@@ -243,21 +245,24 @@ export default function SuperopsCaseStudy() {
           {/* 03 — Research */}
           <Section num="03 — Research and Discovery">
             <H2>Research, a key reframe, and one insight that changed the brief</H2>
-            <table style={{ width: "100%", borderCollapse: "collapse" as const, margin: "24px 0", fontSize: 14 }}>
-              <tbody>
-                {[
-                  ["Competitive analysis", "ServiceNow, Jira, Notion, Zapier, Linear — workflow and execution patterns studied"],
-                  ["Customer call listening", "Regular sessions on MSP customer calls — listening for friction patterns"],
-                  ["Sales team input", "Recurring 'we already have SOPs' objection from prospects"],
-                  ["PM alignment", "Understanding edge cases and previous SOP digitisation failures"],
-                ].map(([label, value]) => (
-                  <tr key={label} style={{ borderBottom: `1px solid ${border}` }}>
-                    <td style={{ padding: "12px 16px", fontWeight: 600, color: txtPrimary, width: 200, whiteSpace: "nowrap" as const, verticalAlign: "top" }}>{label}</td>
-                    <td style={{ padding: "12px 16px", color: txtSecondary }}>{value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="cs-table-wrap">
+              <table className="cs-table" style={{ borderCollapse: "collapse" as const, fontSize: 14 }}>
+                <tbody>
+                  {[
+                    ["Competitive analysis", "ServiceNow, Jira, Notion, Zapier, Linear — workflow and execution patterns studied"],
+                    ["Customer call listening", "Regular sessions on MSP customer calls — listening for friction patterns"],
+                    ["Sales team input", "Recurring 'we already have SOPs' objection from prospects"],
+                    ["PM alignment", "Understanding edge cases and previous SOP digitisation failures"],
+                  ].map(([label, value]) => (
+                    <tr key={label} style={{ borderBottom: `1px solid ${border}` }}>
+                      <td style={{ padding: "12px 16px", fontWeight: 600, color: txtPrimary, width: 200, verticalAlign: "top" }}>{label}</td>
+                      <td style={{ padding: "12px 16px", color: txtSecondary }}>{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="cs-scroll-hint">Swipe horizontally to view the full table</div>
             <UserQuote quote="Every time I need to check a step, I lose my place on the ticket." attr="Senior technician, mid-size MSP" />
             <UserQuote quote="New hires cost me two hours a day in questions I've answered 50 times." attr="Operations Manager, enterprise MSP" />
             <UserQuote quote="We have documentation. Nobody reads it." attr="IT Manager, regional MSP" />
@@ -394,30 +399,33 @@ export default function SuperopsCaseStudy() {
               ))}
             </div>
             <h3 style={{ fontSize: 16, fontWeight: 600, color: txtPrimary, margin: "32px 0 16px" }}>Measurement framework</h3>
-            <table style={{ width: "100%", borderCollapse: "collapse" as const, margin: "24px 0", fontSize: 13, border: `1px solid ${border}`, borderRadius: 10, overflow: "hidden" }}>
-              <thead>
-                <tr>
-                  {["Event", "What it measures"].map(h => (
-                    <th key={h} style={{ background: surfaceAlt, fontFamily: mono, fontSize: 10, fontWeight: 600, color: txtMuted, textTransform: "uppercase" as const, letterSpacing: "0.06em", padding: "10px 16px", textAlign: "left" as const, borderBottom: `1px solid ${border}` }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["Clicked Create Runbook", "Creation intent — admin side"],
-                  ["Created an action (node type in source)", "Node type adoption — which types are used most"],
-                  ["Runbook associated to ticket (auto/manual)", "Usage activation — is it being applied?"],
-                  ["Triggered an action", "Step execution — which steps are used"],
-                  ["Marked a step complete", "Progress tracking — completion patterns"],
-                  ["Completed a Runbook", "Full resolution success — end-to-end metric"],
-                ].map(([ev, what]) => (
-                  <tr key={ev} style={{ borderBottom: `1px solid ${border}` }}>
-                    <td style={{ padding: "10px 16px", fontWeight: 500, color: txtPrimary }}>{ev}</td>
-                    <td style={{ padding: "10px 16px", color: txtSecondary }}>{what}</td>
+            <div className="cs-table-wrap" style={{ border: `1px solid ${border}`, borderRadius: 10 }}>
+              <table className="cs-table" style={{ borderCollapse: "collapse" as const, fontSize: 13 }}>
+                <thead>
+                  <tr>
+                    {["Event", "What it measures"].map(h => (
+                      <th key={h} style={{ background: surfaceAlt, fontFamily: mono, fontSize: 10, fontWeight: 600, color: txtMuted, textTransform: "uppercase" as const, letterSpacing: "0.06em", padding: "10px 16px", textAlign: "left" as const, borderBottom: `1px solid ${border}` }}>{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {[
+                    ["Clicked Create Runbook", "Creation intent — admin side"],
+                    ["Created an action (node type in source)", "Node type adoption — which types are used most"],
+                    ["Runbook associated to ticket (auto/manual)", "Usage activation — is it being applied?"],
+                    ["Triggered an action", "Step execution — which steps are used"],
+                    ["Marked a step complete", "Progress tracking — completion patterns"],
+                    ["Completed a Runbook", "Full resolution success — end-to-end metric"],
+                  ].map(([ev, what]) => (
+                    <tr key={ev} style={{ borderBottom: `1px solid ${border}` }}>
+                      <td style={{ padding: "10px 16px", fontWeight: 500, color: txtPrimary }}>{ev}</td>
+                      <td style={{ padding: "10px 16px", color: txtSecondary }}>{what}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="cs-scroll-hint">Swipe horizontally to view the full table</div>
             <div style={{ background: greenBg, border: `1px solid ${greenBd}`, borderRadius: 10, padding: "20px 24px", margin: "28px 0" }}>
               <div style={{ fontFamily: mono, fontSize: 10, fontWeight: 600, color: green, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 8 }}>Qualitative Signal</div>
               <p style={{ fontSize: 14, color: txtPrimary, lineHeight: 1.65, fontStyle: "italic", marginBottom: 0 }}>"The feature changed how the CS team framed the product in sales conversations — from 'we have SOPs' to 'we turn your SOPs into guided workflows your technicians actually follow.'"</p>
