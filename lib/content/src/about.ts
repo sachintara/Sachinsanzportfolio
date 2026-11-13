@@ -18,7 +18,7 @@ export const HOME_EYEBROW_BADGE = SACHIN_ROLE.toUpperCase();
  */
 export const HOME_HERO_BIO =
   `A product designer with ${YEARS_OF_EXPERIENCE} years designing end-to-end experiences. ` +
-  `These days I work closely with AI — it's part of how I design, prototype, and build. ` +
+  `These days, I work closely with AI as I design, prototype, and build. ` +
   `I like working this way. It lets me move from thinking to something real, fast.`;
 
 /** First bio paragraph shown on the About screen. */
