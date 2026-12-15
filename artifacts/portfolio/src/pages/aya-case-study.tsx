@@ -330,16 +330,8 @@ const Annotation = ({ items }: { items: [string, string][] }) => (
   </div>
 );
 
-// ─── Prototype launcher — popup with new-tab fallback ─────────────────────────
-const PROTO_URL = "https://proto-evolve-1.preview.emergentagent.com/home";
-function openProto(e: React.MouseEvent<HTMLAnchorElement>) {
-  e.preventDefault();
-  const popup = window.open(PROTO_URL, "proto", "width=430,height=900");
-  // If the browser blocked the popup, fall back to a normal new tab
-  if (!popup || popup.closed || typeof popup.closed === "undefined") {
-    window.open(PROTO_URL, "_blank", "noopener,noreferrer");
-  }
-}
+// Public AYA web demo: desktop phone frame, full screen on handsets.
+const PROTO_URL = "https://aya-portfolio-demo.vercel.app/";
 
 // ─── Main component ────────────────────────────────────────────────────────────
 export default function AyaCaseStudy() {
@@ -454,7 +446,7 @@ export default function AyaCaseStudy() {
               <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
                 <a
                   href={PROTO_URL}
-                  onClick={openProto}
+                  target="_blank"
                   rel="noopener noreferrer"
                   style={{
                     display: "inline-flex", alignItems: "center", gap: 10,
@@ -470,7 +462,7 @@ export default function AyaCaseStudy() {
                   Launch Live Prototype <ArrowRight size={16} />
                 </a>
                 <span style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>
-                  Opens in a phone-sized window · No sign-up · Simulated data
+                  Opens in a new tab · No sign-up · Simulated data
                 </span>
               </div>
             </div>
@@ -887,7 +879,7 @@ export default function AyaCaseStudy() {
               </p>
               <a
                 href={PROTO_URL}
-                onClick={openProto}
+                target="_blank"
                 rel="noopener noreferrer"
                 style={{ display: "inline-flex", alignItems: "center", gap: 8, background: gradBlue, color: "#fff", textDecoration: "none", fontSize: 15, fontWeight: 600, padding: "14px 44px", borderRadius: 11, boxShadow: "0 4px 16px rgba(0,87,230,0.3)", transition: "opacity 0.2s" }}
                 onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
@@ -895,7 +887,7 @@ export default function AyaCaseStudy() {
               >
                 Experience AYA <ArrowRight size={16} />
               </a>
-              <p style={{ fontSize: 12, color: txtMuted, marginTop: 14 }}>Opens in a phone-sized window. Best experienced on desktop.</p>
+              <p style={{ fontSize: 12, color: txtMuted, marginTop: 14 }}>Opens in a new tab. Framed on desktop and tablet, full screen on phones.</p>
               <p style={{ fontSize: 11, color: txtMuted, marginTop: 8, fontStyle: "italic" }}>A self-initiated product exploration. Not a client project. All financial data is simulated.</p>
             </div>
           </section>
@@ -907,7 +899,7 @@ export default function AyaCaseStudy() {
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, width: "100%" }}>
             <a
               href={PROTO_URL}
-              onClick={openProto}
+              target="_blank"
               rel="noopener noreferrer"
               style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, background: gradBlue, color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 600, padding: "11px 28px", borderRadius: 10, transition: "opacity 0.2s", boxShadow: "0 4px 14px rgba(0,87,230,0.28)", width: "100%" }}
               onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
