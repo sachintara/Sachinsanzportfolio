@@ -141,7 +141,7 @@ export default function SuperopsCaseStudy() {
             transition={{ duration: 0.5 }}
             style={{ fontFamily: mono, fontSize: 11, fontWeight: 500, color: txtMuted, letterSpacing: "0.02em", marginBottom: 24 }}
           >
-            SuperOps · 2025 · Cross-functional team · Web · PSA/RMM SaaS
+            SuperOps · Dec 2025–Mar 2026 · Cross-functional team · Web · PSA/RMM SaaS
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
@@ -165,7 +165,7 @@ export default function SuperopsCaseStudy() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <div style={{ fontSize: 14, fontWeight: 500, color: txtPrimary, marginBottom: 4 }}>Sachin Raj — Lead Product Designer</div>
-            <div style={{ fontFamily: mono, fontSize: 11, color: txtMuted }}>Shipped 2025 · Sole design owner</div>
+            <div style={{ fontFamily: mono, fontSize: 11, color: txtMuted }}>Dec 2025–Mar 2026 · Sole design owner</div>
           </motion.div>
         </div>
       </header>
@@ -180,13 +180,14 @@ export default function SuperopsCaseStudy() {
               ["Role", "Lead Product Designer — sole design owner for Runbooks"],
               ["Team", "Cross-functional · PM, Design, Engineering"],
               ["Platform", "Web · Ticketing / Workflow SaaS"],
+              ["Project timeline", "Dec 2025–Mar 2026"],
               ["Tools", "Figma · Miro"],
               ["Status", "shipped"],
             ].map(([label, value]) => (
               <div key={label}>
                 <span style={{ fontWeight: 600, color: txtPrimary }}>{label}:{" "}</span>
                 {value === "shipped"
-                  ? <span style={{ display: "inline-block", background: greenBg, color: green, fontSize: 12, fontWeight: 600, padding: "2px 10px", borderRadius: 4 }}>Shipped · 2025</span>
+                  ? <span style={{ display: "inline-block", background: greenBg, color: green, fontSize: 12, fontWeight: 600, padding: "2px 10px", borderRadius: 4 }}>Shipped</span>
                   : <span style={{ color: txtSecondary }}>{value}</span>
                 }
               </div>
@@ -382,11 +383,11 @@ export default function SuperopsCaseStudy() {
 
           {/* 07 — Outcomes */}
           <Section num="07 — Outcomes">
-            <H2>What we designed to measure at launch</H2>
-            <div style={{ background: amberBg, border: `1px solid ${amberBd}`, borderRadius: 6, padding: "12px 16px", margin: "20px 0", fontSize: 13, color: amber }}>Formal quantitative measurement was not available at launch. The technician example above is not a measured result of the redesign.</div>
+            <H2>Post-launch observation and measurement plan</H2>
+            <div style={{ background: amberBg, border: `1px solid ${amberBd}`, borderRadius: 6, padding: "12px 16px", margin: "20px 0", fontSize: 13, color: amber }}>After launch, typical issues covered by a configured runbook were measured at about 15–20 minutes to resolve. The pre-launch technician example above is a separate comparison, not a matched before-and-after baseline.</div>
             <div className="cs-2col" style={{ margin: "28px 0" }}>
               {[
-                { title: "Resolution Speed", metric: "Time to resolve", desc: "Compare recurring tickets with and without a configured runbook." },
+                { title: "Resolution Speed", metric: "~15–20 min", desc: "Measured post-launch resolution time for typical issues covered by a configured runbook." },
                 { title: "Volume Throughput", metric: "Tickets per day", desc: "Track tickets completed per technician when runbooks are available." },
                 { title: "Knowledge Dependency", metric: "Escalations", desc: "Assess whether technicians rely less on colleagues for recurring tickets." },
                 { title: "Tracking Ready", metric: "Event plan", desc: "Mixpanel tracking was designed for creation, association, triggers and completions." },
