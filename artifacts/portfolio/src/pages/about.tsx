@@ -1,188 +1,71 @@
-import React from "react";
 import { motion } from "framer-motion";
-import { disciplines, principles, experience, SACHIN_ROLE, ABOUT_BIO_1, ABOUT_BIO_2, ABOUT_BIO_3 } from "@workspace/content";
+import { Link } from "wouter";
+import { ABOUT_BIO_1, ABOUT_BIO_2, ABOUT_BIO_3, principles, experience } from "@workspace/content";
+
+const labelClass = "mb-6 text-xs font-semibold uppercase tracking-widest text-muted-foreground";
 
 export default function About() {
   return (
-    <div
-      className="min-h-screen relative"
-      style={{ background: "hsl(var(--background))", fontFamily: "Inter, sans-serif" }}
-    >
-      {/* Animated Gradient Orbs */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div
-          className="absolute rounded-full"
-          style={{
-            top: "-10%", left: "20%", width: "80vw", height: "80vw",
-            background: "hsl(var(--orb-primary) / 0.28)",
-            filter: "blur(90px)",
-            animation: "glass-drift1 40s ease-in-out infinite alternate",
-          }}
-        />
-        <div
-          className="absolute rounded-full"
-          style={{
-            top: "5%", right: "-15%", width: "65vw", height: "65vw",
-            background: "hsl(var(--orb-pink) / 0.18)",
-            filter: "blur(90px)",
-            animation: "glass-drift2 55s ease-in-out infinite alternate",
-          }}
-        />
-        <div
-          className="absolute rounded-full"
-          style={{
-            bottom: "-20%", left: "5%", width: "70vw", height: "70vw",
-            background: "hsl(var(--orb-teal) / 0.14)",
-            filter: "blur(90px)",
-            animation: "glass-drift3 70s ease-in-out infinite alternate",
-          }}
-        />
+    <div className="relative min-h-screen bg-background" style={{ fontFamily: "Inter, sans-serif" }}>
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute rounded-full motion-safe:[animation:glass-drift1_40s_ease-in-out_infinite_alternate]"
+          style={{ top: "-10%", left: "20%", width: "80vw", height: "80vw", background: "hsl(var(--orb-primary) / 0.28)", filter: "blur(90px)" }} />
+        <div className="absolute rounded-full motion-safe:[animation:glass-drift2_55s_ease-in-out_infinite_alternate]"
+          style={{ top: "5%", right: "-15%", width: "65vw", height: "65vw", background: "hsl(var(--orb-pink) / 0.18)", filter: "blur(90px)" }} />
+        <div className="absolute rounded-full motion-safe:[animation:glass-drift3_70s_ease-in-out_infinite_alternate]"
+          style={{ bottom: "-20%", left: "5%", width: "70vw", height: "70vw", background: "hsl(var(--orb-teal) / 0.14)", filter: "blur(90px)" }} />
       </div>
 
-      <main className="relative z-10 px-6 md:px-16 lg:px-24 pt-36 pb-32 max-w-6xl mx-auto">
-
-        {/* ── Header ── */}
-        <section className="mb-28">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div
-              className="inline-block px-4 py-1.5 mb-8 rounded-full text-xs font-semibold tracking-widest uppercase"
-              style={{ border: "1px solid rgba(30,30,60,0.18)", color: "hsl(var(--foreground-subtle))" }}
-            >
-              {SACHIN_ROLE}
-            </div>
-            <h1
-              className="text-5xl lg:text-7xl font-semibold leading-[1.05] tracking-tight mb-10"
-              style={{ color: "hsl(var(--foreground))" }}
-            >
-              Designer who sees<br />
-              <span style={{ color: "hsl(var(--primary))" }}>
-                through users' eyes.
-              </span>
-            </h1>
-            <div
-              className="max-w-2xl space-y-5 text-xl leading-relaxed"
-              style={{ color: "hsl(var(--foreground-subtle))" }}
-            >
-              <p>{ABOUT_BIO_1}</p>
-              <p>{ABOUT_BIO_2}</p>
-              <p>{ABOUT_BIO_3}</p>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* ── Skills ── */}
-        <section className="mb-28">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-xs uppercase tracking-widest font-semibold mb-8"
-            style={{ color: "hsl(var(--muted-foreground))" }}
-          >
-            Disciplines
-          </motion.p>
-          <div className="flex flex-wrap gap-3">
-            {disciplines.map((skill) => (
-              <motion.span
-                key={skill}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                className="glass-card px-4 py-2 rounded-full text-sm font-medium"
-                style={{ color: "hsl(var(--primary))" }}
-              >
-                {skill}
-              </motion.span>
-            ))}
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-8 pt-28 md:px-16 md:pt-36 lg:px-24">
+        <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}
+          className="mb-16 md:mb-24">
+          <p className={labelClass}>About</p>
+          <h1 className="mb-6 text-5xl font-semibold leading-tight tracking-tight text-foreground lg:text-7xl">
+            I’m <span className="text-primary">Sachin Raj.</span>
+          </h1>
+          <div className="max-w-2xl space-y-4 text-base leading-relaxed md:text-xl"
+            style={{ color: "hsl(var(--foreground-subtle))" }}>
+            <p>{ABOUT_BIO_1}</p>
+            <p>{ABOUT_BIO_2}</p>
+            <p>{ABOUT_BIO_3}</p>
           </div>
-        </section>
+          <Link href="/resume" className="mt-6 inline-block font-medium text-primary underline underline-offset-4">
+            View my résumé
+          </Link>
+        </motion.header>
 
-        {/* ── Principles ── */}
-        <section className="mb-28">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-xs uppercase tracking-widest font-semibold mb-10"
-            style={{ color: "hsl(var(--muted-foreground))" }}
-          >
-            Operating Principles
-          </motion.p>
-          <div className="space-y-6">
-            {principles.map((p, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ delay: i * 0.08 }}
-                className="glass-card rounded-3xl p-8 lg:p-10 flex flex-col md:flex-row gap-6 md:gap-16"
-              >
-                <h3
-                  className="text-xl font-semibold md:w-1/3 shrink-0"
-                  style={{ color: "hsl(var(--foreground))" }}
-                >
-                  {p.title}
-                </h3>
-                <p className="text-lg leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                  {p.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── Experience ── */}
-        <section>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-xs uppercase tracking-widest font-semibold mb-10"
-            style={{ color: "hsl(var(--muted-foreground))" }}
-          >
-            Experience
-          </motion.p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {experience.map((job, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ delay: i * 0.08 }}
-                className="glass-card rounded-3xl p-8"
-              >
-                <div className="flex justify-between items-baseline mb-3">
-                  <h3 className="font-semibold text-lg" style={{ color: "hsl(var(--foreground))" }}>
-                    {job.company}
-                  </h3>
-                  <span
-                    className="text-xs font-mono"
-                    style={{ color: "hsl(var(--muted-foreground))" }}
-                  >
-                    {job.year}
-                  </span>
+        <section aria-labelledby="about-experience" className="mb-16 md:mb-24">
+          <h2 id="about-experience" className={labelClass}>Experience</h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+            {experience.map((job) => (
+              <article key={job.company} className="glass-card rounded-3xl p-6 md:p-7">
+                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-lg font-semibold text-foreground">{job.company}</h3>
+                  <p className="text-xs font-medium text-muted-foreground">{job.year}</p>
                 </div>
-                <span
-                  className="text-sm font-semibold block mb-3"
-                  style={{ color: "hsl(var(--primary))" }}
-                >
-                  {job.role}
-                </span>
-                <p className="text-sm leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>
-                  {job.desc}
-                </p>
-              </motion.div>
+                <p className="mb-2 text-sm font-semibold text-primary">{job.role}</p>
+                <p className="text-sm leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>{job.desc}</p>
+              </article>
             ))}
           </div>
         </section>
 
-      </main>
+        <section aria-labelledby="about-approach" className="max-w-3xl">
+          <h2 id="about-approach" className={labelClass}>How I work</h2>
+          <div className="divide-y divide-border border-y border-border">
+            {principles.map((principle) => (
+              <div key={principle.title} className="grid gap-2 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-8">
+                <h3 className="text-base font-semibold text-foreground">{principle.title}</h3>
+                <p className="text-base leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>{principle.desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-base leading-relaxed" style={{ color: "hsl(var(--foreground-subtle))" }}>
+            I also make things on my own. <Link href="/work/aya" className="font-medium text-primary underline underline-offset-4">AYA</Link> is
+            an independent banking prototype where I explored how a conversation could help someone understand their spending.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }
