@@ -85,6 +85,11 @@ const stats = [
 
 export default function Home() {
   const projects = useProjects();
+  const featuredSlugs = ["aya", "kissflow-app-builder", "superops-runbooks"];
+  const homepageProjects = [
+    ...featuredSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug)),
+    ...projects.filter((project) => !featuredSlugs.includes(project.slug)),
+  ];
   return (
     <div
       className="min-h-screen relative"
@@ -269,7 +274,7 @@ export default function Home() {
 
             {/* 2-column card grid — 5 projects, last row has 1 card */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {projects.map((project, i) => {
+              {homepageProjects.map((project, i) => {
                 const vis = projectVisuals[project.id] ?? {
                   gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
                   accent: "#a0a0ff",
