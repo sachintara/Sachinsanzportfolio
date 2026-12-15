@@ -488,7 +488,7 @@ export default function AyaCaseStudy() {
             <div className="aya-grid-2" style={{ margin: "22px 0" }}>
               <div style={{ padding: 18, borderRadius: 8, border: `1px solid ${border}`, background: surfaceAlt }}>
                 <h4 style={{ fontSize: 13, fontWeight: 600, marginBottom: 7, color: txt }}>The standard approach</h4>
-                <p style={{ fontSize: 13, color: txtSub, margin: 0, lineHeight: 1.65 }}>AI as a floating button in the corner. A secondary feature positioned after the main dashboard. Users build habits around the dashboard. The AI becomes the thing they never tapped by week three.</p>
+                <p style={{ fontSize: 13, color: txtSub, margin: 0, lineHeight: 1.65 }}>AI as a floating button in the corner. A secondary feature positioned after the main dashboard. Making the dashboard primary can make the AI assistant easy to miss.</p>
               </div>
               <div style={{ padding: 18, borderRadius: 8, border: `1px solid rgba(0,87,230,0.35)`, background: blueLt }}>
                 <h4 style={{ fontSize: 13, fontWeight: 600, marginBottom: 7, color: txt }}>The question worth answering</h4>
@@ -632,8 +632,8 @@ export default function AyaCaseStudy() {
           {/* §06 — Approaches */}
           <section data-section-id="s07" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 06 — Approach</SectionLabel>
-            <H2>Three attempts. Two that taught me more than the one that worked.</H2>
-            <Body>Understanding exactly why something breaks is more valuable than getting it right by instinct. Three distinct architectures were explored. The two that didn't work were the most useful thinking done on the project.</Body>
+            <H2>Three approaches and the tradeoffs behind the final concept</H2>
+            <Body>I explored three architectures in the concept. The tradeoffs below explain the design decisions; they are not production usage or adoption results.</Body>
 
             {[
               {
@@ -643,11 +643,11 @@ export default function AyaCaseStudy() {
                 rows: [
                   ["What it was", "Chat-only. No balance visible. Just a clean conversation interface — ask Aya anything."],
                   ["Why it felt right", "Felt pure. Matched the vision of AI as the primary interaction model."],
-                  ["Why it failed", "Nobody trusted it. The single most important thing a banking app communicates isn't AI capability — it's your balance. Removing the balance removed the anchor of trust. An AI that didn't show your balance wasn't a companion. It was a black box."],
+                  ["Why it failed", "A chat-only entry point could make it harder to verify your balance without asking. That was a trust risk in the concept."],
                 ],
                 annotation: [
-                  ["Why this was tested:", "Trust in an AI-only interface needed validation — not assumption."] as [string, string],
-                  ["What it revealed:", "Balance visibility isn't a UI preference — it's a trust prerequisite in banking."] as [string, string],
+                  ["Why this was explored:", "Trust in an AI-only interface needed validation — not assumption."] as [string, string],
+                  ["What it revealed:", "Keeping balances visible gives users a reference they can verify directly."] as [string, string],
                   ["Design implication:", "Any AI-first architecture must preserve financial anchors, not remove them."] as [string, string],
                 ],
               },
@@ -658,11 +658,11 @@ export default function AyaCaseStudy() {
                 rows: [
                   ["What it was", "Conventional home screen with balance, traditional navigation, AI floating action button in the corner."],
                   ["Why it felt right", "Familiar. Safe. Matched user expectations for a banking app."],
-                  ["Why it failed", "The AI was used once and forgotten. When AI is positioned as secondary, it behaves like secondary. Users built dashboard habits. The AI button became the thing they'd never tapped by week three."],
+                  ["Why it failed", "Placing Aya behind a floating button made it easy to overlook in the design. Sustained usage was not measured."],
                 ],
                 annotation: [
-                  ["Why this was tested:", "Familiarity reduces friction — a valid hypothesis to explore."] as [string, string],
-                  ["What it revealed:", "Position signals priority. Secondary placement produces secondary behaviour."] as [string, string],
+                  ["Why this was explored:", "Familiarity reduces friction — a valid hypothesis to explore."] as [string, string],
+                  ["What it revealed:", "A secondary control signals a lower priority in the interface."] as [string, string],
                   ["Design implication:", "You cannot make AI the product experience with a floating button."] as [string, string],
                 ],
               },
@@ -675,9 +675,9 @@ export default function AyaCaseStudy() {
                   ["Why it works", "Both problems solved simultaneously. The balance is always accessible. Aya's central position in the navigation makes her the primary feature — not because of a button, but because of her position in the architecture itself."],
                 ],
                 annotation: [
-                  ["Why this approach:", "Central navigation position creates habit — users build their banking behaviour around the central tab."] as [string, string],
-                  ["Problem solved:", "Resolves both trust collapse (balance visible) and AI abandonment (structural priority)."] as [string, string],
-                  ["UX improvement:", "Aya becomes the entry point users open instinctively — not an option they consider occasionally."] as [string, string],
+                  ["Why this approach:", "A central tab gives Aya a consistent, prominent entry point."] as [string, string],
+                  ["Problem solved:", "Keeps the balance visible and makes Aya prominent in navigation."] as [string, string],
+                  ["UX improvement:", "The design aims to make Aya easy to discover and return to."] as [string, string],
                 ],
               },
             ].map((a) => {
@@ -795,7 +795,7 @@ export default function AyaCaseStudy() {
           {/* §09 — What was built */}
           <section data-section-id="s10" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 09 — Output</SectionLabel>
-            <H2>A complete product, not a concept.</H2>
+            <H2>An interactive banking concept.</H2>
 
             <div className="aya-grid-2-dark" style={{ margin: "22px 0" }}>
               {[{ n: "42", l: "screens — all navigable and interactive" }, { n: "19", l: "conversation flows — domain + pattern flows" }].map(s => (
