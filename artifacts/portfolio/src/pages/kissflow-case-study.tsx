@@ -515,7 +515,7 @@ export default function KissflowCaseStudy() {
                 Kissflow App Builder Revamp
               </h1>
               <p className="text-xl md:text-2xl text-white/75 max-w-3xl font-light">
-                Rebuilding a low-code enterprise builder from 5% adoption into a product growth driver
+                Redesigning a low-code enterprise builder to make building and publishing apps easier
               </p>
             </motion.div>
           </div>
@@ -578,7 +578,7 @@ export default function KissflowCaseStudy() {
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 96, fontWeight: 500, color: kf, lineHeight: 1, letterSpacing: "-0.04em" }}>5%</div>
               <div style={{ fontSize: 15, color: "#555", marginTop: 12 }}>Of all Kissflow customers actively using the App Builder</div>
             </div>
-            <P>Kissflow's entire value proposition rests on customers building apps. But 19 out of 20 customers paid, tried it once, and quietly walked away. Not because of missing features — because the experience had no coherent structure.</P>
+            <P>Only 5% of customers were actively using the App Builder at the start. The redesign focused on giving builders a clearer path from the first form to a deployed app.</P>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
               <div style={{ background: "white", border: "1px solid #e5e5e5", borderRadius: 8, padding: 24 }}>
                 <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 500, color: kf, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 10 }}>What the product set out to do</div>
@@ -1022,7 +1022,7 @@ export default function KissflowCaseStudy() {
               ))}
             </div>
             <div style={{ background: kf, borderRadius: 12, padding: "28px 32px", margin: "32px 0" }}>
-              <p style={{ fontSize: 15, color: "white", margin: 0, lineHeight: 1.7, opacity: 0.95 }}>The project started with 5% active usage. That was the brief, the north star, and the measure by which everything was evaluated. Every metric that moved is downstream of closing that gap.</p>
+              <p style={{ fontSize: 15, color: "white", margin: 0, lineHeight: 1.7, opacity: 0.95 }}>The 5% baseline measures active usage across customers. The 65% → 90% result measures completion of a standard page-building task. They report different measures, not a before-and-after adoption comparison.</p>
             </div>
             <div style={{ background: greenBg, borderLeft: `4px solid ${green}`, borderRadius: "0 8px 8px 0", padding: "20px 24px", margin: "24px 0" }}>
               <p style={{ fontSize: 15, color: green, margin: 0, lineHeight: 1.6, fontStyle: "italic" }}>"The App Builder went from a feature the CS team cautioned trial customers about — 'it's complex, give it time' — to one they led with in every onboarding call."</p>
