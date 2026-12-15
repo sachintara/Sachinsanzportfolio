@@ -1003,8 +1003,8 @@ export default function KissflowCaseStudy() {
 
           {/* 10 — Outcomes */}
           <Section num="10 — Outcomes">
-            <H2>Every metric moved — measured in the first 90 days</H2>
-            <P>The redesign shipped in mid-2023. Results measured in the first 90 days post-launch.</P>
+            <H2>What changed across the app-building journey</H2>
+            <P>The redesign shipped in mid-2023. These results distinguish task completion, app publishing and overall platform engagement.</P>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, margin: "28px 0" }}>
               {[
                 ["Task Completion", "72% → 90%", "Building a standard page (18-percentage-point improvement)"],
