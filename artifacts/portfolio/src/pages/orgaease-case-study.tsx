@@ -1,3 +1,4 @@
+import { ExpandableScreenshot } from "@/components/ExpandableScreenshot";
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
@@ -584,7 +585,7 @@ function PhoneImg({ src, alt, width = 220 }: { src: string; alt: string; width?:
         verticalAlign: "top", flexShrink: 0,
       }}
     >
-      <img src={src} alt={alt} loading="lazy" decoding="async" style={{ width: "100%", display: "block" }} />
+      <ExpandableScreenshot src={src} alt={alt} loading="lazy" decoding="async" style={{ width: "100%", display: "block" }} />
     </div>
   );
 }

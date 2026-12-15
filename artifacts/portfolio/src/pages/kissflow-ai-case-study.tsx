@@ -1,3 +1,4 @@
+import { ExpandableScreenshot } from "@/components/ExpandableScreenshot";
 import React, { useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -74,7 +75,7 @@ const Callout = ({ label, children }: { label?: string; children: React.ReactNod
 const ImageBlock = ({ label, src, alt, caption }: { label: string; src: string; alt: string; caption: string }) => (
   <div style={{ margin: "28px 0" }}>
     <div style={{ fontFamily: mono, fontSize: 10, fontWeight: 600, color: txtSub, textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 10 }}>{label}</div>
-    <img src={src} alt={alt} loading="lazy" decoding="async" style={{ width: "100%", borderRadius: 8, display: "block", border: `1px solid ${border}` }} />
+    <ExpandableScreenshot src={src} alt={alt} loading="lazy" decoding="async" style={{ width: "100%", borderRadius: 8, display: "block", border: `1px solid ${border}` }} />
     <p style={{ fontSize: 12, color: txtMuted, textAlign: "center", marginTop: 8, fontStyle: "italic" }}>{caption}</p>
   </div>
 );

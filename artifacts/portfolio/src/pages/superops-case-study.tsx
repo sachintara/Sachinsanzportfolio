@@ -1,3 +1,4 @@
+import { ExpandableScreenshot } from "@/components/ExpandableScreenshot";
 import React, { useEffect } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -288,7 +289,7 @@ export default function SuperopsCaseStudy() {
               <P style={{ marginBottom: 0 }}><strong>Why:</strong> By making the runbook an execution state within the ticket — not a document alongside it — we eliminated the gap entirely. The technician doesn't read and then act; they are guided through actions as they work.</P>
               <TradeOff>An execution model requires structured data — node types, dependency states, completion tracking, audit trails — rather than rich text. Engineering scope expanded substantially. Making this case required showing that a better document would still fail for the same structural reason existing documents were failing.</TradeOff>
             </div>
-            <img src="/images/superops/ticket-widget.png" alt="Shipped UI — Runbook widget embedded in the ticket INSIGHTS panel" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "28px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <ExpandableScreenshot src="/images/superops/ticket-widget.png" alt="Shipped UI — Runbook widget embedded in the ticket INSIGHTS panel" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "28px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 28, fontStyle: "italic" }}>Shipped UI — Runbook widget embedded in the ticket's INSIGHTS panel · technician never leaves the ticket context</p>
 
             {/* Decision 02 */}
@@ -304,19 +305,19 @@ export default function SuperopsCaseStudy() {
               <P style={{ marginBottom: 0 }}><strong>What I chose:</strong> Sequential (horizontal, left-to-right): completing one node unlocks the next — "Upon Completion: Unlock" arrow between nodes. Parallel (vertical, top-to-bottom): nodes are independent. Three widget execution modes: Free Flow (all steps active simultaneously), Sequential (only the first step active — completing it unlocks the next), Partially Sequential (some steps free, some dependent — with "Prior step had to be completed to execute this step" tooltip on blocked steps).</P>
               <TradeOff>Managers must understand two layout modes. Mitigated by defaulting to parallel for new runbooks — sequential is opt-in.</TradeOff>
             </div>
-            <img src="/images/superops/builder-canvas-final.png" alt="Shipped builder — sequential node canvas with Upon Completion: Unlock arrows and parallel nodes below" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <ExpandableScreenshot src="/images/superops/builder-canvas-final.png" alt="Shipped builder — sequential node canvas with Upon Completion: Unlock arrows and parallel nodes below" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "24px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 20, fontStyle: "italic" }}>Shipped builder — horizontal chain = sequential ("Upon Completion: Unlock") · nodes dropped below = parallel/independent · drag to reorder</p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "0 0 8px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 20, margin: "0 0 8px" }}>
               <div>
-                <img src="/images/superops/builder-action-picker.jpg" alt="Builder empty state — Select action dropdown listing available action types" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+                <ExpandableScreenshot src="/images/superops/builder-action-picker.jpg" alt="Builder empty state — Select action dropdown listing available action types" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
                 <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", margin: "8px 0 0", fontStyle: "italic" }}>Empty canvas · "Select action" picker shows available action types with distinct icons</p>
               </div>
               <div>
-                <img src="/images/superops/builder-node-canvas.jpg" alt="Populated builder — vertical list of real nodes, Request Approval tooltip, Upon Completion: Unlock connector" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+                <ExpandableScreenshot src="/images/superops/builder-node-canvas.jpg" alt="Populated builder — vertical list of real nodes, Request Approval tooltip, Upon Completion: Unlock connector" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
                 <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", margin: "8px 0 0", fontStyle: "italic" }}>Live runbook — checklist, script, and approval nodes · tooltip shows role assignment · "Upon Completion: Unlock" connector visible</p>
               </div>
             </div>
-            <img src="/images/superops/execution-modes.png" alt="Three widget execution modes — Free flow, Sequential, Partially Sequential" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "8px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <ExpandableScreenshot src="/images/superops/execution-modes.png" alt="Three widget execution modes — Free flow, Sequential, Partially Sequential" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "8px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 8, fontStyle: "italic" }}>Three execution modes as seen by the technician · Sequential locks steps until prior is complete ("Complete the previous action to proceed")</p>
 
             {/* Decision 03 */}
@@ -339,7 +340,7 @@ export default function SuperopsCaseStudy() {
               ))}
             </div>
             <TradeOff>Managers must classify each step. Mitigated by defaulting to Checklist (lowest commitment) and surfacing Bulk Action only when explicitly navigated to.</TradeOff>
-            <img src="/images/superops/run-script-variables.png" alt="Run Script node — Windows/Mac/Linux script selection with runtime variable mapping to ticket fields" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "28px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <ExpandableScreenshot src="/images/superops/run-script-variables.png" alt="Run Script node — Windows/Mac/Linux script selection with runtime variable mapping to ticket fields" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "28px 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 0, fontStyle: "italic" }}>Action Node depth — Run Script with cross-platform support (Win/Mac/Linux) · runtime variables bound to ticket fields at authoring time</p>
           </Section>
 
@@ -356,9 +357,9 @@ export default function SuperopsCaseStudy() {
               </div>
             ))}
             <div style={{ fontFamily: mono, fontSize: 11, fontWeight: 600, color: blue, letterSpacing: "0.04em", textTransform: "uppercase" as const, margin: "40px 0 12px" }}>Ticket + Runbook in action</div>
-            <img src="/images/superops/ticket-reply-action.png" alt="Step executed — Send Reply action triggered from runbook, reply composer pre-populated in the ticket" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "0 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <ExpandableScreenshot src="/images/superops/ticket-reply-action.png" alt="Step executed — Send Reply action triggered from runbook, reply composer pre-populated in the ticket" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "0 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 20, fontStyle: "italic" }}>Action Node triggered — "Email Acknowledgement" reply template surfaces directly in the ticket composer · technician reviews and sends without leaving the ticket</p>
-            <img src="/images/superops/widget-progress.png" alt="Widget execution states — completed steps, in-progress script, cancelled step shown in-line" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "0 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            <ExpandableScreenshot src="/images/superops/widget-progress.png" alt="Widget execution states — completed steps, in-progress script, cancelled step shown in-line" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, margin: "0 0 8px", display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 0, fontStyle: "italic" }}>Widget execution states — completed (strikethrough), in-progress script with "Check output" link, cancelled step shown in-line</p>
           </Section>
 

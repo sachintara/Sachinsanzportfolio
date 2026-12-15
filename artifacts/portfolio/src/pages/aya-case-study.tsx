@@ -1,3 +1,4 @@
+import { ScreenshotDialog } from "@/components/ExpandableScreenshot";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -896,6 +897,11 @@ export default function AyaCaseStudy() {
         {/* ─── RIGHT: Sticky phone column ─────────────────────────────────────── */}
         <div className="aya-phone-col">
           <PhoneMockup activeScreen={activeScreen} />
+              <ScreenshotDialog title="AYA phone screen" trigger="↗ Enlarge phone screen" style={{ borderRadius: 6, padding: "6px 10px", background: surfaceAlt, color: txt, border: "1px solid " + border, fontSize: 12 }}>
+                <div style={{ overflowX: "auto", padding: 12 }}>
+                  <div style={{ width: "max-content", marginInline: "auto", zoom: 1.25 }}><PhoneMockup activeScreen={activeScreen} /></div>
+                </div>
+              </ScreenshotDialog>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, width: "100%" }}>
             <a
               href={PROTO_URL}
