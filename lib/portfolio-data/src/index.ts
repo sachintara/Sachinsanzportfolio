@@ -33,13 +33,13 @@ export const projects: Project[] = [
     slug: "superops-runbooks",
     title: "SuperOps Runbooks",
     role: "Lead Product Designer — Sole Design Owner",
-    year: "2025",
+    year: "2025–2026",
     category: "Workflow Design · PSA/RMM SaaS",
-    impact: "Guided runbook execution inside the ticket",
+    impact: "~15–20 min to resolve typical issues covered by a runbook post-launch",
     description:
       "Turning tribal knowledge into executable workflows — redesigning how MSP technicians resolve tickets by embedding runbooks directly inside the ticket, not alongside it.",
     heroImage: "/images/superops-hero.jpg",
-    timeline: "Shipped 2025",
+    timeline: "Dec 2025–Mar 2026",
     teamSize: "Cross-functional · PM, Design, Engineering",
     gradient: "#0a1628",
     accent: "#3b82f6",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
       tradeoffs:
         "An execution model requires structured data — node types, dependency states, completion tracking, audit trails — rather than rich text. Engineering scope expanded substantially. Making this case required showing that a better document would still fail for the same structural reason existing documents were failing. Managers must also classify each step by node type — mitigated by defaulting to Checklist and surfacing Bulk Action only when explicitly navigated to.",
       businessImpact: [
-        { metric: "Planned", label: "Compare recurring-ticket resolution time with and without runbooks" },
+        { metric: "~15–20 min", label: "Measured post-launch resolution time for typical issues covered by a configured runbook" },
         { metric: "Planned", label: "Track tickets completed per technician per day" },
         { metric: "Planned", label: "Assess how often technicians need help with recurring tickets" },
         { metric: "Event plan", label: "Mixpanel events designed for creation, triggers and completions" },
@@ -236,7 +236,7 @@ export const projects: Project[] = [
     role: "Senior Product Designer — Sole Design Owner",
     year: "2023",
     category: "Enterprise UX · Low-code SaaS",
-    impact: "65% → 90% completion of a standard page-building task",
+    impact: "72% → 90% completion of a standard page-building task",
     description:
       "Rebuilding a low-code enterprise builder from 5% adoption into a product growth driver — through three structural decisions that changed how 70,000+ users across 70+ countries build internal apps.",
     heroImage: "/images/kissflow-hero.jpg",
@@ -289,10 +289,12 @@ export const projects: Project[] = [
       tradeoffs:
         "The intent-based structure didn't map cleanly to the backend architecture, which increased routing complexity. A navigation test showing failure rate dropping from ~60% to under 10% made the engineering cost worth defending. Tab proliferation was a real concern — mitigated with sub-labels, overflow dropdown, and close-all. Calibrating 'base vs advanced' is an ongoing decision, not a one-time one.",
       businessImpact: [
-        { metric: "65→90%", label: "Task completion building a standard page — 25-point improvement" },
+        { metric: "72% → 90%", label: "Task completion building a standard page — 18-percentage-point improvement" },
         { metric: "20→55%", label: "Advanced feature adoption — more than doubled in 90 days" },
-        { metric: "+35%", label: "Platform-wide App Builder engagement" },
-        { metric: "+25%", label: "User retention post-launch" },
+        { metric: "+40%", label: "Overall Kissflow platform engagement" },
+        { metric: "+25%", label: "End-to-end app publishing completion: build, configure, deploy and publish" },
+        { metric: "9,000–10,000", label: "Enterprise users signed up, logged in and began building in the first 2–3 months; distinct from the 70,000–75,000 company-wide Kissflow user base" },
+        { metric: "$2M+ ARR", label: "App Builder product revenue; not incremental revenue attributed to the redesign" },
         { metric: "+15%", label: "Trial → paid conversion within 3 months of launch" },
         { metric: "−20%", label: "Customization-related support queries" },
       ],
