@@ -1,7 +1,7 @@
 /** Single source of truth for Sachin's About page content. */
 
 /** Years of experience shown in eyebrow badges and bios across all screens. */
-export const YEARS_OF_EXPERIENCE = '7+';
+export const YEARS_OF_EXPERIENCE = '8+';
 
 /**
  * Role title used in eyebrow badges and bios across all screens.
@@ -115,10 +115,10 @@ export const experience: ExperienceEntry[] = [
     role: 'Product Designer',
     company: 'AI Banking (Aya Project)',
     year: '2024',
-    desc: 'Designed an AI companion experience for Islamic banking in the UAE — from brief to working prototype, with Sharia-compliance woven into every interaction.',
+    desc: 'Created an independent AI-first banking concept for the UAE, with an interactive prototype using simulated financial data.',
   },
   {
-    role: 'Product Designer',
+    role: 'Senior Product Designer',
     company: 'Kissflow',
     year: '2022 — 2024',
     desc: 'Led product design across the App Builder revamp and HRM suite. Shipped to 10,000+ enterprise users across 500+ organizations globally.',
