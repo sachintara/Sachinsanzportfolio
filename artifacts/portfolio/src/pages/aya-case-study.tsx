@@ -462,7 +462,7 @@ export default function AyaCaseStudy() {
                   Launch Live Prototype <ArrowRight size={16} />
                 </a>
                 <span style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", lineHeight: 1.5 }}>
-                  Opens in a phone-sized window · No sign-up · Simulated data
+                  Opens in a new tab · No sign-up · Simulated data
                 </span>
               </div>
             </div>
@@ -887,7 +887,7 @@ export default function AyaCaseStudy() {
               >
                 Experience AYA <ArrowRight size={16} />
               </a>
-              <p style={{ fontSize: 12, color: txtMuted, marginTop: 14 }}>Opens in a phone-sized window. Best experienced on desktop.</p>
+              <p style={{ fontSize: 12, color: txtMuted, marginTop: 14 }}>Opens in a new tab. Framed on desktop and tablet, full screen on phones.</p>
               <p style={{ fontSize: 11, color: txtMuted, marginTop: 8, fontStyle: "italic" }}>A self-initiated product exploration. Not a client project. All financial data is simulated.</p>
             </div>
           </section>
