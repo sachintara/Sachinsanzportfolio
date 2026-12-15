@@ -1,3 +1,4 @@
+import { ExpandableScreenshot } from "@/components/ExpandableScreenshot";
 import React, { useEffect } from "react";
 import { Link } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -448,23 +449,23 @@ function ScreenCapture({ src, caption, label, labelColor }: { src: string; capti
             <span style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", fontFamily: "'JetBrains Mono', monospace" }}>{label}</span>
           </div>
         )}
-        <img src={src} alt={caption} style={{ width: "100%", display: "block" }} />
+        <ExpandableScreenshot src={src} alt={caption} style={{ width: "100%", display: "block" }} />
       </div>
       <p style={{ fontSize: 12, color: "#888", textAlign: "center", margin: "10px 0 0", fontStyle: "italic", lineHeight: 1.5 }}>{caption}</p>
     </div>
   );
 }
 
-function ScreenPair({ left, right }: { left: { src: string; caption: string }; right: { src: string; caption: string } }) {
+function ScreenPair({ left, right, stack = false }: { left: { src: string; caption: string }; right: { src: string; caption: string }; stack?: boolean }) {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
+    <div style={{ display: "grid", gridTemplateColumns: stack ? "minmax(0, 1fr)" : "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: 20, margin: "28px 0" }}>
       {[left, right].map(({ src, caption }) => (
         <div key={src}>
           <div style={{ border: "1px solid #e5e5e5", borderRadius: 10, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
             <div style={{ background: "#1e293b", padding: "7px 12px", display: "flex", gap: 5, alignItems: "center" }}>
               {["#ff5f57", "#febc2e", "#28c840"].map(c => <div key={c} style={{ width: 8, height: 8, borderRadius: "50%", background: c }} />)}
             </div>
-            <img src={src} alt={caption} style={{ width: "100%", display: "block" }} />
+            <ExpandableScreenshot src={src} alt={caption} style={{ width: "100%", display: "block" }} />
           </div>
           <p style={{ fontSize: 11, color: "#888", textAlign: "center", margin: "8px 0 0", fontStyle: "italic", lineHeight: 1.4 }}>{caption}</p>
         </div>
@@ -929,7 +930,7 @@ export default function KissflowCaseStudy() {
             />
 
             {/* Navigation and integrations */}
-            <ScreenPair
+            <ScreenPair stack
               left={{ src: "/case-study/new-nav-editor.png", caption: "Visual navigation tree — role-specific menus defined in a drag-and-drop tree without code; visibility rules control which roles see which paths" }}
               right={{ src: "/case-study/new-integrations.png", caption: "Integration picker — 15+ native connectors (Kissflow Process, Dataset, Gmail, Microsoft Outlook, Quickbooks, Slack) wired up in a few clicks" }}
             />
