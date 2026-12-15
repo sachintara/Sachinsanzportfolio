@@ -336,7 +336,7 @@ const Annotation = ({ items }: { items: [string, string][] }) => (
 );
 
 // Public AYA web demo: desktop phone frame, full screen on handsets.
-const PROTO_URL = "https://aya-portfolio-demo.vercel.app/";
+const PROTO_URL = "/aya-prototype.html";
 
 // ─── Main component ────────────────────────────────────────────────────────────
 export default function AyaCaseStudy() {
