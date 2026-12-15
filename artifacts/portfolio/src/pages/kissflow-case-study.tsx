@@ -1007,10 +1007,10 @@ export default function KissflowCaseStudy() {
             <P>The redesign shipped in mid-2023. Results measured in the first 90 days post-launch.</P>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, margin: "28px 0" }}>
               {[
-                ["Task Completion", "65→90%", "Building a standard page (25-point improvement)"],
+                ["Task Completion", "72% → 90%", "Building a standard page (18-percentage-point improvement)"],
                 ["Feature Adoption", "20→55%", "Advanced customization (more than doubled)"],
-                ["Engagement", "+35%", "Platform-wide App Builder engagement"],
-                ["User Retention", "+25%", "Post-launch retention improvement"],
+                ["Engagement", "+40%", "Overall Kissflow platform engagement"],
+                ["App Publishing Completion", "+25%", "End-to-end: build, configure, deploy and publish an app"],
                 ["Trial → Paid", "+15%", "Conversion within 3 months of launch"],
                 ["Support Queries", "−20%", "Customization-related support contacts"],
               ].map(([label, value, detail]) => (
@@ -1022,7 +1022,7 @@ export default function KissflowCaseStudy() {
               ))}
             </div>
             <div style={{ background: kf, borderRadius: 12, padding: "28px 32px", margin: "32px 0" }}>
-              <p style={{ fontSize: 15, color: "white", margin: 0, lineHeight: 1.7, opacity: 0.95 }}>The 5% baseline measures active usage across customers. The 65% → 90% result measures completion of a standard page-building task. They report different measures, not a before-and-after adoption comparison.</p>
+              <p style={{ fontSize: 15, color: "white", margin: 0, lineHeight: 1.7, opacity: 0.95 }}>In the first 2–3 months after launch, 9,000–10,000 enterprise users signed up, logged in and began building. The 70,000–75,000 company-wide Kissflow user base is a separate population. The App Builder product had $2M+ in annual recurring revenue, not incremental revenue attributed to the redesign. The 5% baseline measures active usage across customers. The 72% → 90% result measures completion of a standard page-building task. They report different measures, not a before-and-after adoption comparison.</p>
             </div>
             <div style={{ background: greenBg, borderLeft: `4px solid ${green}`, borderRadius: "0 8px 8px 0", padding: "20px 24px", margin: "24px 0" }}>
               <p style={{ fontSize: 15, color: green, margin: 0, lineHeight: 1.6, fontStyle: "italic" }}>"The App Builder went from a feature the CS team cautioned trial customers about — 'it's complex, give it time' — to one they led with in every onboarding call."</p>
