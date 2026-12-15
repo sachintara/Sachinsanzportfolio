@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { useProjects } from "@/hooks/use-projects";
+import { useFeaturedProjects } from "@/hooks/use-projects";
 
 // Per-project visual identity — mirrors home.tsx so the pages feel like one system
 const projectVisuals: Record<string, { gradient: string; accent: string; thumbnail?: string }> = {
@@ -14,7 +14,7 @@ const projectVisuals: Record<string, { gradient: string; accent: string; thumbna
 };
 
 export default function Work() {
-  const projects = useProjects();
+  const projects = useFeaturedProjects();
   return (
     <div
       className="min-h-screen relative"
