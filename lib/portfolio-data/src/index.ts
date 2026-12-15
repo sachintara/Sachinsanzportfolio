@@ -33,13 +33,13 @@ export const projects: Project[] = [
     slug: "superops-runbooks",
     title: "SuperOps Runbooks",
     role: "Lead Product Designer — Sole Design Owner",
-    year: "2025",
+    year: "2025–2026",
     category: "Workflow Design · PSA/RMM SaaS",
-    impact: "2–3 hrs → minutes for recurring ticket resolution",
+    impact: "~15–20 min to resolve typical issues covered by a runbook post-launch",
     description:
       "Turning tribal knowledge into executable workflows — redesigning how MSP technicians resolve tickets by embedding runbooks directly inside the ticket, not alongside it.",
     heroImage: "/images/superops-hero.jpg",
-    timeline: "Jan – Apr 2024 · 4 months",
+    timeline: "Dec 2025–Mar 2026",
     teamSize: "Cross-functional · PM, Design, Engineering",
     gradient: "#0a1628",
     accent: "#3b82f6",
@@ -47,7 +47,7 @@ export const projects: Project[] = [
       background:
         "SuperOps is a PSA and RMM platform for Managed Service Providers. MSPs run on ticket resolution speed — their commercial value is measured in SLAs, in minutes. The biggest cause of slow resolution had nothing to do with tools or infrastructure. It had to do with knowledge distribution.",
       problem:
-        "A recurring ticket that an experienced technician could close in 15–20 minutes was taking new hires 2–3 hours — not because the problem was harder, but because the knowledge required was locked in someone else's head. Documentation existed. The problem persisted anyway. As long as reading and doing are two separate acts, the cognitive gap exists regardless of document quality.",
+        "In one pre-launch example, an experienced technician could close a recurring ticket in 15–20 minutes while a new hire could take 2–3 hours — not because the problem was harder, but because the knowledge required was locked in someone else's head. Documentation existed. The problem persisted anyway. As long as reading and doing are two separate acts, the cognitive gap exists regardless of document quality.",
       research:
         "Competitive analysis across ServiceNow, Jira, Notion, and Zapier. Regular customer call listening sessions to map friction patterns. Sales team input surfaced a recurring 'we already have SOPs' objection from prospects. The reframe came from a PM discussion: the problem wasn't missing documentation — it was the wrong type of artifact.",
       insights: [
@@ -78,10 +78,10 @@ export const projects: Project[] = [
       tradeoffs:
         "An execution model requires structured data — node types, dependency states, completion tracking, audit trails — rather than rich text. Engineering scope expanded substantially. Making this case required showing that a better document would still fail for the same structural reason existing documents were failing. Managers must also classify each step by node type — mitigated by defaulting to Checklist and surfacing Bulk Action only when explicitly navigated to.",
       businessImpact: [
-        { metric: "2–3 hrs → mins", label: "Recurring ticket resolution time when a configured runbook was available" },
-        { metric: "↑ Meaningful", label: "Tickets per technician per day with runbooks active" },
-        { metric: "↓ Measurable", label: "Knowledge-dependency interruptions on teams with a built-out runbook library" },
-        { metric: "Day 1", label: "Full Mixpanel event suite live from launch — creation, triggers, completions" },
+        { metric: "~15–20 min", label: "Measured post-launch resolution time for typical issues covered by a configured runbook" },
+        { metric: "Planned", label: "Track tickets completed per technician per day" },
+        { metric: "Planned", label: "Assess how often technicians need help with recurring tickets" },
+        { metric: "Event plan", label: "Mixpanel events designed for creation, triggers and completions" },
       ],
       learnings: [
         "Problem frame is the most important decision. Getting it wrong — designing a better document viewer — would have produced a polished failure. The investment in correctly framing the problem before committing to design direction is the highest-leverage activity in any design process.",
@@ -98,53 +98,43 @@ export const projects: Project[] = [
     role: "Product Designer",
     year: "2024",
     category: "AI Product Design",
-    impact: "From brief to working AI banking prototype",
+    impact: "Independent interactive concept · Simulated financial data",
     description:
-      "What happens when you take an AI banking brief seriously — not as a design exercise, but as a real product problem worth thinking through.",
+      "A self-initiated concept exploring how an AI companion could fit into everyday banking in the UAE.",
     heroImage: "/images/aya-hero.jpg",
-    timeline: "3 Months",
-    teamSize: "Cross-functional team",
+    timeline: "Concept exploration",
+    teamSize: "Self-initiated",
     gradient: "#0f0c29",
     accent: "#a0a0ff",
     narrative: {
       background:
-        "An Islamic banking platform in the UAE wanted to explore how AI could serve as a financial companion for their customers — guiding them through compliant financial products while respecting cultural and religious nuance.",
+        "An independent exploration of AI-first everyday banking in the UAE, not a commissioned or production banking project.",
       problem:
-        "Generic AI financial tools don't account for Sharia-compliant constraints. Users were bouncing between the app and external advisors to validate whether products were halal-compliant, eroding trust and increasing drop-off at decision points.",
+        "The concept asks how a banking interface can make conversational assistance discoverable while keeping important information, such as balances, directly accessible.",
       research:
-        "Conducted contextual interviews with Islamic banking customers across the UAE. Mapped the decision-making journey from initial inquiry to product selection, identifying where religious compliance anxiety caused the most friction.",
+        "The design exploration considers existing banking interfaces and how they position conversational assistance.",
       insights: [
-        "Trust is the primary conversion driver in Islamic finance — not features.",
-        "Users needed reassurance at the moment of decision, not at the start of the flow.",
-        "An AI companion framed as an advisor (not a bot) dramatically increased willingness to engage.",
+        "A visible balance can give visitors a direct reference point.",
+        "Conversational assistance should be easy to find when needed.",
+        "Prototype choices are hypotheses rather than measured user outcomes.",
       ],
       principles: [
-        {
-          title: "Compliance first, then features",
-          desc: "Every interaction had to reinforce Sharia-compliance before surfacing product details.",
-        },
-        {
-          title: "Advisor tone, not assistant tone",
-          desc: "Language and interaction patterns modeled a knowledgeable advisor, not a FAQ bot.",
-        },
-        {
-          title: "Graceful human handoff",
-          desc: "The AI should know when to escalate to a human — without friction or shame.",
-        },
+        { title: "Keep balances visible", desc: "Keep financial context accessible without requiring a conversation." },
+        { title: "Give Aya a clear entry point", desc: "Place the companion in the central navigation." },
+        { title: "Distinguish the demo from banking", desc: "Use simulated financial data and actions." },
       ],
       iterations:
-        "Early concepts leaned heavily on chat UI patterns. Testing revealed users found open-ended chat anxiety-inducing for financial decisions. We pivoted to a guided, conversational wizard with AI-generated summaries at each step, giving users control while reducing cognitive load.",
+        "Explored a chat-only interface, a conventional dashboard with a secondary AI button, and a hybrid layout with visible balances and a central Aya tab.",
       tradeoffs:
-        "We simplified the AI's scope significantly — it only handled common queries rather than complex portfolio advice. This made it far more reliable and trustworthy than an ambitious but error-prone general model.",
+        "The hybrid layout preserves familiar banking navigation while giving the companion a prominent place.",
       businessImpact: [
-        { metric: "AI", label: "Companion for UAE banking" },
-        { metric: "3×", label: "Increase in product inquiry completion" },
-        { metric: "Sharia", label: "Compliance built into every touchpoint" },
+        { metric: "Concept", label: "Independent AI banking exploration" },
+        { metric: "Simulated", label: "Financial data and prototype actions" },
       ],
       learnings: [
-        "Cultural context shapes AI design more than the technology itself.",
-        "Users don't want AI to make decisions for them — they want it to make them feel confident in their own decisions.",
-        "Simplicity in AI interactions is a feature, not a limitation.",
+        "Navigation communicates which actions matter.",
+        "An AI-first concept can retain direct access to core information.",
+        "Prototype interactions demonstrate intent rather than production impact.",
       ],
     },
   },
@@ -246,9 +236,9 @@ export const projects: Project[] = [
     role: "Senior Product Designer — Sole Design Owner",
     year: "2023",
     category: "Enterprise UX · Low-code SaaS",
-    impact: "5% → 90% task completion · $2M+ ARR impact",
+    impact: "72% → 90% completion of a standard page-building task",
     description:
-      "Rebuilding a low-code enterprise builder from 5% adoption into a product growth driver — through three structural decisions that changed how 70,000+ users across 70+ countries build internal apps.",
+      "Redesigning a low-code enterprise builder to help teams build and publish internal apps.",
     heroImage: "/images/kissflow-hero.jpg",
     timeline: "Jan – Jun 2023 · 6 months",
     teamSize: "16-person cross-functional team",
@@ -299,10 +289,12 @@ export const projects: Project[] = [
       tradeoffs:
         "The intent-based structure didn't map cleanly to the backend architecture, which increased routing complexity. A navigation test showing failure rate dropping from ~60% to under 10% made the engineering cost worth defending. Tab proliferation was a real concern — mitigated with sub-labels, overflow dropdown, and close-all. Calibrating 'base vs advanced' is an ongoing decision, not a one-time one.",
       businessImpact: [
-        { metric: "65→90%", label: "Task completion building a standard page — 25-point improvement" },
+        { metric: "72% → 90%", label: "Task completion building a standard page — 18-percentage-point improvement" },
         { metric: "20→55%", label: "Advanced feature adoption — more than doubled in 90 days" },
-        { metric: "+35%", label: "Platform-wide App Builder engagement" },
-        { metric: "+25%", label: "User retention post-launch" },
+        { metric: "+40%", label: "Overall Kissflow platform engagement" },
+        { metric: "+25%", label: "End-to-end app publishing completion: build, configure, deploy and publish" },
+        { metric: "9,000–10,000", label: "Enterprise users signed up, logged in and began building in the first 2–3 months; distinct from the 70,000–75,000 company-wide Kissflow user base" },
+        { metric: "$2M+ ARR", label: "App Builder product revenue; not incremental revenue attributed to the redesign" },
         { metric: "+15%", label: "Trial → paid conversion within 3 months of launch" },
         { metric: "−20%", label: "Customization-related support queries" },
       ],

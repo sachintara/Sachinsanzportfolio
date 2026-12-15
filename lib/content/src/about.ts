@@ -1,13 +1,13 @@
 /** Single source of truth for Sachin's About page content. */
 
 /** Years of experience shown in eyebrow badges and bios across all screens. */
-export const YEARS_OF_EXPERIENCE = '7+';
+export const YEARS_OF_EXPERIENCE = '9+';
 
 /**
  * Role title used in eyebrow badges and bios across all screens.
  * Update once here to keep all pages in sync.
  */
-export const SACHIN_ROLE = `Lead Product Designer · ${YEARS_OF_EXPERIENCE} Years`;
+export const SACHIN_ROLE = `Lead Product Designer · ${YEARS_OF_EXPERIENCE} Years in Design`;
 
 /** Eyebrow badge text used on the Home hero card. Derived from SACHIN_ROLE so both screens share one source of truth. */
 export const HOME_EYEBROW_BADGE = SACHIN_ROLE.toUpperCase();
@@ -17,13 +17,13 @@ export const HOME_EYEBROW_BADGE = SACHIN_ROLE.toUpperCase();
  * References YEARS_OF_EXPERIENCE so both screens always agree.
  */
 export const HOME_HERO_BIO =
-  `A product designer with ${YEARS_OF_EXPERIENCE} years designing end-to-end experiences. ` +
+  `I’m a product designer with ${YEARS_OF_EXPERIENCE} years of experience across graphic, UI, and product design. ` +
   `These days, I work closely with AI as I design, prototype, and build. ` +
   `I like working this way. It lets me move from thinking to something real, fast.`;
 
 /** First bio paragraph shown on the About screen. */
 export const ABOUT_BIO_1 =
-  `I'm Sachin — a product designer with ${YEARS_OF_EXPERIENCE} years turning complex, real-world problems into ` +
+  `I'm Sachin, a product designer with ${YEARS_OF_EXPERIENCE} years across graphic, UI, and product design. I turn complex, real-world problems into ` +
   `products people find obvious to use. I've worked across enterprise platforms, mobile apps, ` +
   `communities, and integrations, and most recently on AI products — where the hard part isn't ` +
   `the interface, it's making something intelligent feel clear and trustworthy.`;
@@ -113,15 +113,27 @@ export interface ExperienceEntry {
 export const experience: ExperienceEntry[] = [
   {
     role: 'Product Designer',
-    company: 'AI Banking (Aya Project)',
-    year: '2024',
-    desc: 'Designed an AI companion experience for Islamic banking in the UAE — from brief to working prototype, with Sharia-compliance woven into every interaction.',
+    company: 'Techie Bag · Freelance',
+    year: 'Sep 2026 — Present',
+    desc: 'Independent product design work.',
+  },
+  {
+    role: 'Lead Product Designer',
+    company: 'SuperOps',
+    year: 'Jun 2025 — Mar 2026',
+    desc: 'Led design for Runbooks, bringing guided ticket resolution into the technician workflow.',
   },
   {
     role: 'Product Designer',
+    company: 'AI Banking (Aya Project)',
+    year: '2024',
+    desc: 'Created an independent AI-first banking concept for the UAE, with an interactive prototype using simulated financial data.',
+  },
+  {
+    role: 'Senior Product Designer',
     company: 'Kissflow',
-    year: '2022 — 2024',
-    desc: 'Led product design across the App Builder revamp and HRM suite. Shipped to 10,000+ enterprise users across 500+ organizations globally.',
+    year: 'Aug 2019 — Apr 2025',
+    desc: 'Led product design across the App Builder revamp and HRM suite. In the first 2–3 months after launch, 9,000–10,000 enterprise users signed up, logged in and began building apps.',
   },
   {
     role: 'Product Designer',

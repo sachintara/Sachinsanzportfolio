@@ -515,7 +515,7 @@ export default function KissflowCaseStudy() {
                 Kissflow App Builder Revamp
               </h1>
               <p className="text-xl md:text-2xl text-white/75 max-w-3xl font-light">
-                Rebuilding a low-code enterprise builder from 5% adoption into a product growth driver
+                Redesigning a low-code enterprise builder to make building and publishing apps easier
               </p>
             </motion.div>
           </div>
@@ -578,7 +578,7 @@ export default function KissflowCaseStudy() {
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 96, fontWeight: 500, color: kf, lineHeight: 1, letterSpacing: "-0.04em" }}>5%</div>
               <div style={{ fontSize: 15, color: "#555", marginTop: 12 }}>Of all Kissflow customers actively using the App Builder</div>
             </div>
-            <P>Kissflow's entire value proposition rests on customers building apps. But 19 out of 20 customers paid, tried it once, and quietly walked away. Not because of missing features — because the experience had no coherent structure.</P>
+            <P>Only 5% of customers were actively using the App Builder at the start. The redesign focused on giving builders a clearer path from the first form to a deployed app.</P>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "28px 0" }}>
               <div style={{ background: "white", border: "1px solid #e5e5e5", borderRadius: 8, padding: 24 }}>
                 <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, fontWeight: 500, color: kf, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 10 }}>What the product set out to do</div>
@@ -1003,14 +1003,14 @@ export default function KissflowCaseStudy() {
 
           {/* 10 — Outcomes */}
           <Section num="10 — Outcomes">
-            <H2>Every metric moved — measured in the first 90 days</H2>
-            <P>The redesign shipped in mid-2023. Results measured in the first 90 days post-launch.</P>
+            <H2>What changed across the app-building journey</H2>
+            <P>The redesign shipped in mid-2023. These results distinguish task completion, app publishing and overall platform engagement.</P>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, margin: "28px 0" }}>
               {[
-                ["Task Completion", "65→90%", "Building a standard page (25-point improvement)"],
+                ["Task Completion", "72% → 90%", "Building a standard page (18-percentage-point improvement)"],
                 ["Feature Adoption", "20→55%", "Advanced customization (more than doubled)"],
-                ["Engagement", "+35%", "Platform-wide App Builder engagement"],
-                ["User Retention", "+25%", "Post-launch retention improvement"],
+                ["Engagement", "+40%", "Overall Kissflow platform engagement"],
+                ["App Publishing Completion", "+25%", "End-to-end: build, configure, deploy and publish an app"],
                 ["Trial → Paid", "+15%", "Conversion within 3 months of launch"],
                 ["Support Queries", "−20%", "Customization-related support contacts"],
               ].map(([label, value, detail]) => (
@@ -1022,7 +1022,7 @@ export default function KissflowCaseStudy() {
               ))}
             </div>
             <div style={{ background: kf, borderRadius: 12, padding: "28px 32px", margin: "32px 0" }}>
-              <p style={{ fontSize: 15, color: "white", margin: 0, lineHeight: 1.7, opacity: 0.95 }}>The project started with 5% active usage. That was the brief, the north star, and the measure by which everything was evaluated. Every metric that moved is downstream of closing that gap.</p>
+              <p style={{ fontSize: 15, color: "white", margin: 0, lineHeight: 1.7, opacity: 0.95 }}>In the first 2–3 months after launch, 9,000–10,000 enterprise users signed up, logged in and began building. The 70,000–75,000 company-wide Kissflow user base is a separate population. The App Builder product had $2M+ in annual recurring revenue, not incremental revenue attributed to the redesign. The 5% baseline measures active usage across customers. The 72% → 90% result measures completion of a standard page-building task. They report different measures, not a before-and-after adoption comparison.</p>
             </div>
             <div style={{ background: greenBg, borderLeft: `4px solid ${green}`, borderRadius: "0 8px 8px 0", padding: "20px 24px", margin: "24px 0" }}>
               <p style={{ fontSize: 15, color: green, margin: 0, lineHeight: 1.6, fontStyle: "italic" }}>"The App Builder went from a feature the CS team cautioned trial customers about — 'it's complex, give it time' — to one they led with in every onboarding call."</p>
