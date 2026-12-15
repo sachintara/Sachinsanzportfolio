@@ -238,7 +238,7 @@ export const projects: Project[] = [
     category: "Enterprise UX · Low-code SaaS",
     impact: "72% → 90% completion of a standard page-building task",
     description:
-      "Rebuilding a low-code enterprise builder from 5% adoption into a product growth driver — through three structural decisions that changed how 70,000+ users across 70+ countries build internal apps.",
+      "Redesigning a low-code enterprise builder to help teams build and publish internal apps.",
     heroImage: "/images/kissflow-hero.jpg",
     timeline: "Jan – Jun 2023 · 6 months",
     teamSize: "16-person cross-functional team",
