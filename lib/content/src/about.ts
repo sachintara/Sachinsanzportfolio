@@ -21,22 +21,14 @@ export const HOME_HERO_BIO =
   `These days, I work closely with AI as I design, prototype, and build. ` +
   `I like working this way. It lets me move from thinking to something real, fast.`;
 
-/** First bio paragraph shown on the About screen. */
 export const ABOUT_BIO_1 =
-  `I'm Sachin, a product designer with ${YEARS_OF_EXPERIENCE} years across graphic, UI, and product design. I turn complex, real-world problems into ` +
-  `products people find obvious to use. I've worked across enterprise platforms, mobile apps, ` +
-  `communities, and integrations, and most recently on AI products — where the hard part isn't ` +
-  `the interface, it's making something intelligent feel clear and trustworthy.`;
+  'I have over nine years of experience across graphic, UI and product design. I started in graphic design at a 3D visualisation studio, moved into mobile UI, and began working in product design in 2019.';
 
-/** Second bio paragraph shown on the About screen. */
 export const ABOUT_BIO_2 =
-  `Most recently, I designed AYA — a 0\u21921 AI-first banking concept for the UAE.`;
+  'I’m drawn to software people rely on to get their work done. I spent nearly six years at Kissflow designing low-code tools, then moved to SuperOps, where I worked on software for IT service teams. Today, I design and prototype products for clients at Techie Bag.';
 
-/** Third bio paragraph shown on the About screen. */
 export const ABOUT_BIO_3 =
-  `I start with context, not aesthetics: how people actually work, where they get stuck, what ` +
-  `they\u2019re really trying to do. I believe intuitive design is earned through research, not ` +
-  `assumed through polish \u2014 and the best compliment my work gets is that it feels obvious.`;
+  'I like getting involved before the requirements are set and staying close through implementation. I’m equally comfortable setting the design direction and doing the work myself.';
 
 /** Feather icon names used by capability tiles. Extend this union when adding new tiles. */
 export type ExperienceTileIcon = 'layers' | 'cpu' | 'briefcase' | 'smartphone';
@@ -90,16 +82,16 @@ export interface Principle {
 
 export const principles: Principle[] = [
   {
-    title: 'Human-centered above all',
-    desc: 'Every decision starts with the user. Not the stakeholder, not the metric — the person trying to get something done.',
+    title: 'Start with the task',
+    desc: 'I look at what people already do, including the workarounds. On Runbooks, that meant bringing the procedure into the ticket so technicians could follow the steps without switching back to a separate document.',
   },
   {
-    title: 'Reduce cognitive load',
-    desc: "Every element on screen demands a fraction of the user's attention. Make sure it's earning its place.",
+    title: 'Build something we can try',
+    desc: 'When we’re choosing between two directions, I’d rather put a real task in a prototype than compare static screens. It gives clients and engineers something specific to react to.',
   },
   {
-    title: 'Intuition is earned, not assumed',
-    desc: "Something only feels obvious after you've done the research. Intuitive design is the result of understanding, not guessing.",
+    title: 'Make room for critique',
+    desc: 'At Kissflow I started Thought Jams, a monthly session for sharing work and learning from guest speakers. I also mentored four designers in research, prototyping and critique.',
   },
 ];
 
@@ -112,39 +104,33 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    role: 'Product Designer',
-    company: 'Techie Bag · Freelance',
-    year: 'Sep 2026 — Present',
-    desc: 'Independent product design work.',
+    role: 'Freelance Product Designer',
+    company: 'Techie Bag',
+    year: 'September 2026 to Present',
+    desc: 'I turn client briefs into interfaces and working prototypes so clients can try the flows and give feedback early.',
   },
   {
     role: 'Lead Product Designer',
     company: 'SuperOps',
-    year: 'Jun 2025 — Mar 2026',
-    desc: 'Led design for Runbooks, bringing guided ticket resolution into the technician workflow.',
-  },
-  {
-    role: 'Product Designer',
-    company: 'AI Banking (Aya Project)',
-    year: '2024',
-    desc: 'Created an independent AI-first banking concept for the UAE, with an interactive prototype using simulated financial data.',
+    year: 'Jun 2025 to Mar 2026',
+    desc: 'I led design across ticketing, contracts, reporting and automation. For Runbooks, I designed how managers set up procedures and how technicians followed them inside a ticket.',
   },
   {
     role: 'Senior Product Designer',
     company: 'Kissflow',
-    year: 'Aug 2019 — Apr 2025',
-    desc: 'Led product design across the App Builder revamp and HRM suite. In the first 2–3 months after launch, 9,000–10,000 enterprise users signed up, logged in and began building apps.',
+    year: 'Aug 2019 to Apr 2025',
+    desc: 'I led work on App Builder and helped build a shared design system across products. The builder had to work for teams creating their first app and developers who needed more control.',
   },
   {
-    role: 'Product Designer',
-    company: 'Integrations & Communities',
-    year: '2019 — 2022',
-    desc: 'Designed intuitive integration flows and community-facing products, focused on reducing friction for non-technical users.',
+    role: 'UI Designer',
+    company: 'Tranxit Technology',
+    year: 'Oct 2017 to Aug 2019',
+    desc: 'I designed mobile flows for a ride-hailing app and worked on making digital wallet transactions easier to follow.',
   },
   {
-    role: 'UX Designer',
-    company: 'Mobile & No-Code Products',
-    year: '2016 — 2019',
-    desc: 'Built early career experience on mobile-first, no-code/low-code platforms — developing a deep appreciation for user-centric constraint.',
+    role: 'Graphic Designer',
+    company: 'Pamz3D',
+    year: 'Oct 2015 to Nov 2016',
+    desc: 'I worked on colour grading, catalogues and marketing materials for a 3D visualisation studio.',
   },
 ];
