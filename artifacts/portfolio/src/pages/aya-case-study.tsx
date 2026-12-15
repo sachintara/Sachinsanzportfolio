@@ -28,6 +28,9 @@ const mono      = "'JetBrains Mono', monospace";
 
 // ─── Responsive CSS ────────────────────────────────────────────────────────────
 const RESPONSIVE_CSS = `
+  @media (prefers-reduced-motion: reduce) {
+    .aya-static-pane { transition: none !important; }
+  }
   .aya-wrapper {
     max-width: 1200px; margin: 0 auto;
     display: grid; grid-template-columns: 1fr 320px; gap: 64px;
@@ -81,7 +84,7 @@ function LoginScreen() {
     <div style={{ background: "#0d1219", padding: "48px 20px 20px", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, height: "100%" }}>
       <div style={{ width: 44, height: 44, background: gradBlue, borderRadius: 11, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 20, fontWeight: 700, marginTop: 16 }}>م</div>
       <div style={{ color: "#fff", fontSize: 20, fontWeight: 700, textAlign: "center" }}>Mal · مال</div>
-      <div style={{ color: "#9ca3af", fontSize: 11, textAlign: "center", lineHeight: 1.4 }}>Your Shariah-compliant AI banking companion</div>
+      <div style={{ color: "#9ca3af", fontSize: 11, textAlign: "center", lineHeight: 1.4 }}>Sample AI banking companion</div>
       <div style={{ background: "#1f2937", color: "#6b7280", fontSize: 10, padding: "4px 10px", borderRadius: 12 }}>🏦 Simulated banking</div>
       <div style={{ width: 60, height: 60, border: "2px solid #2563eb", borderRadius: 15, display: "flex", alignItems: "center", justifyContent: "center", marginTop: 8 }}>
         <div style={{ width: 28, height: 28, border: "2px solid #2563eb", borderRadius: 7 }} />
@@ -278,8 +281,8 @@ function PhoneMockup({ activeScreen }: { activeScreen: ScreenId }) {
     ["send",  <SendScreen />],
   ];
   return (
-    <div style={{ width: 260, height: 540, background: "#111827", borderRadius: 42, padding: 10, boxShadow: "0 28px 56px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05) inset" }}>
-      <div style={{ width: "100%", height: "100%", borderRadius: 34, overflow: "hidden", position: "relative", background: "#0d1219" }}>
+    <div role="img" aria-label={"Static AYA phone mockup: " + ({ login: "sign-in", home: "home dashboard", aya: "Aya conversation", bills: "bills", send: "send money" }[activeScreen])} style={{ width: 260, height: 540, background: "#111827", borderRadius: 42, padding: 10, boxShadow: "0 28px 56px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.05) inset" }}>
+      <div aria-hidden="true" style={{ width: "100%", height: "100%", borderRadius: 34, overflow: "hidden", position: "relative", background: "#0d1219" }}>
         {/* Dynamic Island */}
         <div style={{ position: "absolute", top: 10, left: "50%", transform: "translateX(-50%)", width: 80, height: 24, background: "#111827", borderRadius: 12, zIndex: 20 }} />
         {/* Home Indicator */}
@@ -288,6 +291,7 @@ function PhoneMockup({ activeScreen }: { activeScreen: ScreenId }) {
         {allScreens.map(([id, node]) => (
           <div
             key={id}
+            className="aya-static-pane"
             style={{
               position: "absolute", inset: 0, overflow: "hidden",
               opacity: id === activeScreen ? 1 : 0,
@@ -383,12 +387,12 @@ export default function AyaCaseStudy() {
               ))}
             </div>
             <div style={{ background: cautionBg, border: `1px solid ${cautionBd}`, borderRadius: 7, padding: "11px 15px", fontSize: 12, color: cautionFg, lineHeight: 1.5, marginBottom: 32 }}>
-              Self-initiated product exploration. Not a client project. Not affiliated with any financial institution. All financial data in the prototype is simulated.
+              Self-initiated product exploration. Not a client project. Not affiliated with any financial institution. All financial data and banking actions in the demo are simulated. It does not move money, connect to banks, or offer financial advice.
             </div>
 
             {/* Stats */}
             <div className="aya-grid-2" style={{ gap: 10, marginBottom: 52 }}>
-              {[{ n: "42", l: "screens" }, { n: "19", l: "conversation flows" }, { n: "15", l: "conversation patterns" }, { n: "3", l: "architectural approaches" }].map(s => (
+              {[{ n: "42", l: "design screens" }, { n: "19", l: "explored flows" }, { n: "15", l: "conversation patterns" }, { n: "3", l: "architectural approaches" }].map(s => (
                 <div key={s.n} style={{ textAlign: "center", padding: "18px 10px", background: surface, border: `1px solid ${border}`, borderRadius: 8 }}>
                   <span style={{ fontFamily: mono, fontSize: 26, fontWeight: 600, color: blue, display: "block" }}>{s.n}</span>
                   <span style={{ fontSize: 11, color: txtMuted, marginTop: 3, display: "block" }}>{s.l}</span>
@@ -426,14 +430,14 @@ export default function AyaCaseStudy() {
                 Experience AYA before reading about it.
               </h2>
               <p style={{ fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: "0 0 24px", maxWidth: 500 }}>
-                This is a fully interactive, high-fidelity prototype — not a slide deck or a mockup image. Tap the Aya tab, ask about spending, request a remittance. Every flow is connected. Every response is intentional.
+                Open the interactive demo to explore sample activity and try a conversation in the Aya tab. The demo uses fictional data and simulated responses; the wider design exploration below is not a list of live features.
               </p>
 
               {/* Stats row */}
               <div style={{ display: "flex", flexWrap: "wrap", gap: 20, marginBottom: 26 }}>
                 {[
-                  { n: "42", l: "screens" },
-                  { n: "19", l: "conversation flows" },
+                  { n: "42", l: "design screens" },
+                  { n: "19", l: "explored flows" },
                   { n: "15", l: "patterns" },
                 ].map(s => (
                   <div key={s.n} style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
@@ -500,7 +504,7 @@ export default function AyaCaseStudy() {
             <Callout>"The opportunity wasn't a feature — it was an architecture problem. Not 'where do we put the AI?' but 'what if the AI was the product?'"</Callout>
             <Annotation items={[
               ["Why this framing:", "Most AI banking products fail at the architecture level, not the technology level."],
-              ["What it revealed:", "The real design challenge is structural — where AI lives in the product hierarchy determines whether users adopt it."],
+              ["What it revealed:", "The real design challenge is structural — the placement of AI in the product hierarchy can affect how easy it is to discover."],
               ["Design implication:", "The architecture must be designed AI-first, not AI-added."],
             ]} />
           </section>
@@ -509,15 +513,15 @@ export default function AyaCaseStudy() {
           <section data-section-id="s04" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 03 — Context</SectionLabel>
             <H2>A specific geography creates specific design problems.</H2>
-            <Body>The UAE's financial context creates five conditions that don't appear in most banking product discussions — and each represents a real design problem that existing products haven't solved.</Body>
+            <Body>The concept uses five UAE-relevant scenarios to explore how an assistant might support everyday financial decisions.</Body>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 10, margin: "22px 0" }}>
               {[
-                { n: "01", h: "~90% of UAE residents are expatriates", p: "People with financial lives spanning countries, currencies, and families abroad. Remittance isn't an edge case — it's one of the highest-frequency banking actions in the country." },
-                { n: "02", h: "Shariah compliance is mandatory", p: "No interest — profit-sharing structures instead. The language throughout a Shariah-compliant product isn't a feature label. It's infrastructure." },
-                { n: "03", h: "Zakat is a financial obligation", p: "The Islamic annual wealth tax, calculated from real account balances. No UAE bank handles this natively — every one either ignores it or links to an external calculator." },
-                { n: "04", h: "Ramadan creates a predictable spending shift", p: "30–40% increase every year, on a known date. No bank proactively helps users prepare for it." },
-                { n: "05", h: "Remittance is buried everywhere", p: "One of the most frequent actions for UAE expats takes 4–6 screens in most apps — and never tells the user how much is actually safe to send." },
+                { n: "01", h: "Cross-border money management", p: "Explore how someone might budget for recurring transfers to family abroad." },
+                { n: "02", h: "Islamic finance terminology", p: "Consider how familiar terms and clear explanations could make a banking interface easier to understand." },
+                { n: "03", h: "Planning for Zakat", p: "Explore how a sample estimate could be presented using fictional balances and transparent inputs." },
+                { n: "04", h: "Planning around Ramadan", p: "Explore a way to prepare a seasonal budget without assuming a particular spending pattern." },
+                { n: "05", h: "Reviewing an international transfer", p: "Design a clear place to review a sample amount, destination and remaining balance." },
               ].map(c => (
                 <div key={c.n} style={{ display: "grid", gridTemplateColumns: "32px 1fr", gap: 12, padding: 15, background: surface, border: `1px solid ${border}`, borderRadius: 8 }}>
                   <span style={{ fontFamily: mono, fontSize: 12, fontWeight: 600, color: blue, paddingTop: 2 }}>{c.n}</span>
@@ -530,7 +534,7 @@ export default function AyaCaseStudy() {
             </div>
 
             <Annotation items={[
-              ["Why the UAE specifically:", "These five constraints create a genuinely unique design problem that no existing product has solved comprehensively."],
+              ["Why the UAE specifically:", "These scenarios provided a specific context for designing and comparing approaches."],
               ["What it means for design:", "Cultural context isn't a localisation layer — it's a structural requirement that shapes every flow."],
               ["How it shaped the product:", "Zakat, Ramadan, and remittance became first-class features, not afterthoughts."],
             ]} />
@@ -539,22 +543,22 @@ export default function AyaCaseStudy() {
           {/* §04 — Competitive Analysis */}
           <section data-section-id="s05" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 04 — Research</SectionLabel>
-            <H2>What no competitor has solved.</H2>
-            <Body>Six products were analysed across UAE and global markets. The research identified a consistent pattern: every product solves part of the problem, but none combine all of it.</Body>
+            <H2>Patterns from a design-market scan.</H2>
+            <Body>I used a small set of banking and finance experiences as design references. This is a directional scan, not a current feature comparison or a claim about market coverage.</Body>
 
             <div style={{ overflowX: "auto", margin: "22px 0" }}>
               <table className="aya-comp-table">
                 <thead>
-                  <tr><th>Competitor</th><th>Strength</th><th>Gap</th></tr>
+                  <tr><th>Reference</th><th>Pattern explored</th><th>Design question</th></tr>
                 </thead>
                 <tbody>
                   {[
-                    ["Emirates NBD EVA", "Scale, Arabic support, human handoff", "Customer-support tool — not a financial insight assistant"],
-                    ["Mashreq NEO", "Spending categorisation, monthly comparisons", "AI and spending features separated — never integrated"],
-                    ["ADIB Money Tracker", "Closest Islamic banking competitor, cash-flow tracking", "Missing Zakat, Ramadan intelligence, AI integration"],
-                    ["Cleo", "Strongest chat-first experience, proactive insights, memory", "Not a bank, not UAE-focused, no Islamic financial context"],
-                    ["Bank of America Erica", "Extremely mature, proactive alerts, refund tracking", "Layer over traditional dashboard — feels generic at scale"],
-                    ["Revolut AIR", "Contextual AI, strong privacy messaging", "Dashboard-adjacent, reactive, no UAE or Islamic localisation"],
+                    ["Emirates NBD EVA","Banking support","When should a handoff be visible?"],
+                    ["Mashreq NEO","Spending overview","How might insight lead to a closer look?"],
+                    ["ADIB Money Tracker","Cash-flow views","How can spending be easy to review?"],
+                    ["Cleo","Chat-first interaction","When is chat more useful than a screen?"],
+                    ["Bank of America Erica","Assistant inside an app","Where should help fit in navigation?"],
+                    ["Revolut AIR","Contextual assistance","How should the interface communicate its limits?"],
                   ].map(([c, s, g]) => (
                     <tr key={c}><td>{c}</td><td>{s}</td><td>{g}</td></tr>
                   ))}
@@ -563,10 +567,10 @@ export default function AyaCaseStudy() {
             </div>
 
             <div style={{ background: positiveBg, border: `1px solid ${positiveBd}`, borderRadius: 7, padding: "14px 18px", margin: "22px 0", fontSize: 13, fontWeight: 500, color: positiveFg, lineHeight: 1.6 }}>
-              No competitor combines chat-native financial insight, full banking capabilities, UAE cultural context, and Islamic financial intelligence. That combination is Mal's opening.
+              The design hypothesis was that visible balances and direct access to conversational help could work together without forcing either interaction.
             </div>
 
-            <p style={{ fontWeight: 600, marginBottom: 10, color: txt, fontSize: 13 }}>Top underserved needs:</p>
+            <p style={{ fontWeight: 600, marginBottom: 10, color: txt, fontSize: 13 }}>Questions used to explore the concept:</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 9, margin: "0 0 8px" }}>
               {[
                 '"How much can I safely send home this month?"',
@@ -585,11 +589,11 @@ export default function AyaCaseStudy() {
           <section data-section-id="s06" style={{ marginBottom: 56, paddingBottom: 56, borderBottom: `1px solid ${border}` }}>
             <SectionLabel>Section 05 — Persona</SectionLabel>
             <H2>Designing for one person, so you can design for many.</H2>
-            <Body>Rather than working with abstract segments, one specific person was defined and held in mind throughout every decision — not as a limitation, but as a precision tool.</Body>
+            <Body>Khalid is a fictional persona, not a customer or research participant. His circumstances and balances are sample details used to make the design scenarios concrete.</Body>
 
             <div style={{ background: surface, border: `1px solid ${border}`, borderRadius: 11, padding: 22, margin: "22px 0" }}>
               <h3 style={{ fontSize: 17, fontWeight: 700, marginBottom: 3, color: txt }}>Khalid Al-Mansoori</h3>
-              <p style={{ fontSize: 12, color: txtMuted, marginBottom: 14 }}>Operations Manager · Emirates Group · Abu Dhabi, UAE</p>
+              <p style={{ fontSize: 12, color: txtMuted, marginBottom: 14 }}>Fictional operations manager · Abu Dhabi, UAE</p>
               <ul style={{ listStyle: "none", padding: 0 }}>
                 {[
                   "AED 12,000/month salary, direct deposit",
@@ -605,7 +609,7 @@ export default function AyaCaseStudy() {
               </ul>
             </div>
 
-            <p style={{ fontWeight: 600, marginBottom: 8, color: txt, fontSize: 13 }}>His real frustrations:</p>
+            <p style={{ fontWeight: 600, marginBottom: 8, color: txt, fontSize: 13 }}>Frictions explored in the fictional scenario:</p>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 18px" }}>
               {[
                 "He doesn't know how much he can safely send home this month.",
@@ -621,11 +625,11 @@ export default function AyaCaseStudy() {
             </ul>
 
             <div style={{ fontSize: 12, color: txtMuted, fontStyle: "italic", margin: "16px 0", paddingLeft: 12, borderLeft: `2px solid ${border}` }}>
-              Every design decision was tested against Khalid's life — "Would this actually help him? Would he understand it? Would he trust it?"
+              I used Khalid’s fictional scenario as a design check — "Would this actually help him? Would he understand it? Would he trust it?"
             </div>
             <Annotation items={[
               ["Why a single persona:", "Precision beats breadth — designing for one specific person produces sharper decisions than designing for 'expats.'"],
-              ["What it enabled:", "Every flow could be validated against a concrete life — remittance frequency, salary timing, Zakat uncertainty."],
+              ["What it enabled:", "The scenario gave the flows a common reference point: remittance frequency, salary timing and uncertainty around a Zakat estimate."],
               ["How it shaped the product:", "Khalid's highest-frequency actions (remittance, bills, balance check) became the product's most accessible flows."],
             ]} />
           </section>
@@ -799,7 +803,7 @@ export default function AyaCaseStudy() {
             <H2>An interactive banking concept.</H2>
 
             <div className="aya-grid-2-dark" style={{ margin: "22px 0" }}>
-              {[{ n: "42", l: "screens — all navigable and interactive" }, { n: "19", l: "conversation flows — domain + pattern flows" }].map(s => (
+              {[{ n: "42", l: "screens in the design exploration" }, { n: "19", l: "conversation flows explored in design" }].map(s => (
                 <div key={s.n} style={{ textAlign: "center", padding: 22, background: "hsl(var(--surface-dark))", borderRadius: 11, color: "#fff" }}>
                   <span style={{ fontFamily: mono, fontSize: 34, fontWeight: 600, display: "block" }}>{s.n}</span>
                   <span style={{ fontSize: 12, color: "#9ca3af", marginTop: 4, display: "block" }}>{s.l}</span>
@@ -809,12 +813,12 @@ export default function AyaCaseStudy() {
 
             {[
               {
-                title: "Banking Flows — The tools",
-                text: "Login with biometric auth · Home dashboard (balance, quick actions, recent activity) · Send money (3-step: recipient → amount with safe-to-send calculation → Face ID → success) · Pay bills (DEWA, Etisalat, Du) · Cards (credit limit, payment, freeze, spend limits, travel notification) · Accounts (current and savings, IBAN, profit rates, transaction history) · Full transaction history (7 types: groceries, toll, dining, bills, transport, salary, remittance) · Profile (Zakat tracker, savings goals, spending limits, language selection)",
+                title: "Try in the web demo",
+                text: "Open the Aya tab and ask about sample spending, or explore fictional transactions and balances. The current demo is a subset of the wider design work.",
               },
               {
-                title: "Aya Conversation Flows — The companion",
-                text: "Spending analysis (multi-turn: category → merchant drill-down) · Remittance safety calculation ('how much can I safely send?') · Zakat calculation and payment from sample balance · Ramadan budget planning · Bill payment via natural language · Send money with clarification loop · Fraud handling with card blocking · Shariah banking explanation · Travel mode setup · Investment options (Shariah-compliant) · Plus 7 pattern flows: context switch, correction, multi-intent, emotional reframe, interrupted session, confirmation resistance, memory-triggered continuation",
+                title: "Explored in the design",
+                text: "The broader work includes remittance guidance, prompts around budgeting and Zakat, and conversation patterns such as clarification and interrupted sessions. These explorations are not a promise of live features.",
               },
             ].map(f => (
               <div key={f.title} style={{ margin: "18px 0" }}>
@@ -840,7 +844,7 @@ export default function AyaCaseStudy() {
                 { t: "01 — Writing AI responses that feel human without feeling fake", p: "The line between warmth and sycophancy is thin. 'I hear you — that feeling of being out of control with money is stressful' is acknowledgement. 'I totally understand how hard this must be!' is performance. Getting that tone consistent across 19 flows took more iteration than the visual design." },
                 { t: "02 — Shariah language as product, not compliance", p: "Most products use Islamic finance language defensively. The goal was for Aya to use terms like 'profit-sharing' and 'Mudarabah' naturally, in context — as a knowledgeable companion would, not because a legal team added them to a word list." },
                 { t: "03 — Designing emotional context without a live language model", p: "The emotional reframe pattern — user expresses anxiety, Aya acknowledges before surfacing data — is conceptually clear. Demonstrating emotional sensitivity in a pre-built prototype without actual NLP required building the flow around the most representative, realistic scenario possible." },
-                { t: "04 — Navigation architecture at 42 screens", p: "42 screens and 19 multi-turn flows in a single HTML file. Every navigation link, every back button, every flow destination required systematic auditing. Automated checks verified no broken paths before each version was considered final." },
+                { t: "04 — Navigation architecture at 42 screens", p: "The design exploration covered 42 screens and 19 conversation flows. Keeping paths, back actions and conversation states consistent mattered as the exploration grew." },
               ].map(c => (
                 <div key={c.t} style={{ padding: 18, background: surface, border: `1px solid ${border}`, borderRadius: 8 }}>
                   <h4 style={{ fontSize: 13, fontWeight: 600, marginBottom: 7, color: txt }}>{c.t}</h4>
@@ -876,7 +880,7 @@ export default function AyaCaseStudy() {
             <div style={{ textAlign: "center", padding: "36px 22px", background: surface, border: `1px solid ${border}`, borderRadius: 11 }}>
               <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 10, color: txt }}>Read enough. Now try it yourself.</h2>
               <p style={{ maxWidth: 480, margin: "0 auto 22px", color: txtSub, fontSize: 14, lineHeight: 1.65 }}>
-                The prototype is the argument. Open it, tap the Aya tab, and explore a conversation. Try asking about your spending. Try asking how much you can send home. Every flow is connected. Every response is intentional.
+                Open the demo, tap the Aya tab, and try asking about sample spending. The examples use fictional data and scripted behavior to show how the interaction could work.
               </p>
               <a
                 href={PROTO_URL}
