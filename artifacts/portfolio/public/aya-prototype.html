@@ -246,7 +246,7 @@ const priorSpendLedger=[
  ['Common Grounds','2026-11-14',16600,'dining'],
  ['Shake Shack','2026-11-16',18500,'dining'],
 ];
-let extraTxns=[], accountScope='', spendPeriod='current';
+let extraTxns=[], accountScope='', cardScope='', spendPeriod='current';
 const previousRange='1–16 Nov 2026';
 function recordExtraTxn(t){
  if(!t||!ac[t.source]||!Number.isSafeInteger(t.n)||t.n<=0||t.n>avail(t.source))return '';
@@ -261,7 +261,11 @@ function periodRows(k='all',period='current'){
 const selectedSpend=(k='all')=>periodRows(k,spendPeriod);
 function openHistoryForAccount(id){
  if(!ac[id])return;
- accountScope=id;open('activity:account');
+ cardScope='';accountScope=id;open('activity:account');
+}
+function openHistoryForCard(id){
+ if(!['current','savings'].includes(id))return;
+ accountScope='';cardScope=id;open('activity:card');
 }
 function openAyaDraft(question){
  if(sheet)close(false,true);
@@ -319,14 +323,14 @@ function activeCategories(){
 }
 const catName=k=>k==='all'?'All':k==='transfers'?'Transfers':categories[k][0];
 function allLedger(){
- const items=[...spendLedger,...priorSpendLedger].map((r,i)=>({id:'s'+i,name:r[0],date:r[1],amt:r[2],category:r[3],source:'current'}));
+ const items=[...spendLedger,...priorSpendLedger].map((r,i)=>({id:'s'+i,name:r[0],date:r[1],amt:r[2],category:r[3],source:'current',card:/Carrefour|Shake Shack|Noon.com/.test(r[0])?'current':''}));
  const extra=extraTxns.map(t=>({id:'b'+t.ref,name:t.name,date:t.date,amt:t.n,category:'bills',source:t.source,ref:t.ref,note:t.note}));
  const tr=txnContext==='history'?transfers.map(t=>({id:'t'+t.ref,name:t.name,date:ledgerToday,amt:t.n,category:'transfers',source:t.source,note:t.note,ref:t.ref})):[];
  return [...tr,...extra,...items].sort((a,b)=>b.date.localeCompare(a.date));
 }
 function queryLedger(){
  const [a,b]=activePeriod(), term=txnFilter.query.trim().toLowerCase();
- return allLedger().filter(r=>(!accountScope||r.source===accountScope)&&(txnFilter.category==='all'||txnFilter.category===r.category)&&r.date>=a&&r.date<=b&&(!term||(r.name+' '+catName(r.category)).toLowerCase().includes(term)));
+ return allLedger().filter(r=>(!accountScope||r.source===accountScope)&&(!cardScope||r.card===cardScope)&&(txnFilter.category==='all'||txnFilter.category===r.category)&&r.date>=a&&r.date<=b&&(!term||(r.name+' '+catName(r.category)).toLowerCase().includes(term)));
 }
 function dateFields(from=txnFilter.from,to=txnFilter.to){
  if(txnFilter.preset!=='custom')return '';
@@ -346,7 +350,7 @@ function spendingSheet(){
  const filters=activeCategories().map(k=>'<button type="button" data-do="spend-filter:'+k+'" aria-pressed="'+(k===txnFilter.category)+'">'+catName(k)+'</button>').join('');
  const options=Object.entries(filterDates).map(([k,v])=>'<option value="'+k+'"'+(k===txnFilter.preset?' selected':'')+'>'+v+'</option>').join('');
  const reset=txnClean()?' disabled':'';
- return (accountScope?'<p class="txn-scope">'+esc(ac[accountScope][0])+' · ••'+esc(ac[accountScope][1])+'</p>':'')+'<div class="spend-filter" role="group" aria-label="Filter transactions by category">'+filters+'</div><div class="txn-date-row"><label>Date range<select id="txnPeriod">'+options+'</select></label><button class="textbtn txn-reset" type="button" data-do="txn-reset"'+reset+'>Reset filters</button></div><div class="txn-custom">'+dateFields()+'</div><p class="txn-range">'+periodCaption()+'</p><label class="txn-search">'+ic('search')+'<input id="txnQuery" type="search" aria-label="Search transactions" placeholder="Search transactions" autocomplete="off" value="'+esc(txnFilter.query)+'"></label><div class="txn-stage"><div class="txn-live" aria-live="polite">'+transactionRows()+'</div></div>';
+ return ((cardScope)?'<p class="txn-scope">'+(cardScope==='current'?'Everyday debit · ••2847':'Savings debit · ••4821')+'</p>':accountScope?'<p class="txn-scope">'+esc(ac[accountScope][0])+' · ••'+esc(ac[accountScope][1])+'</p>':'')+'<div class="spend-filter" role="group" aria-label="Filter transactions by category">'+filters+'</div><div class="txn-date-row"><label>Date range<select id="txnPeriod">'+options+'</select></label><button class="textbtn txn-reset" type="button" data-do="txn-reset"'+reset+'>Reset filters</button></div><div class="txn-custom">'+dateFields()+'</div><p class="txn-range">'+periodCaption()+'</p><label class="txn-search">'+ic('search')+'<input id="txnQuery" type="search" aria-label="Search transactions" placeholder="Search transactions" autocomplete="off" value="'+esc(txnFilter.query)+'"></label><div class="txn-stage"><div class="txn-live" aria-live="polite">'+transactionRows()+'</div></div>';
 }
 
 
@@ -614,7 +618,7 @@ const bkCardTile=c=>'<button type="button" class="bk-card '+(c.frozen?'bk-card-f
 const bkBanner=(label,value,description)=>'<section class="bk-balance"><p>'+bkEscape(label)+'</p><h2>'+bkEscape(value)+'</h2><small>'+bkEscape(description)+'</small></section>';
 const bkStatus=()=>bkFeedback?'<p class="bk-feedback" role="status">'+bkEscape(bkFeedback)+'</p>':'';
 const bkControl=(label,status,action,pressed)=>'<button type="button" class="bk-control" data-do="'+action+'"'+(typeof pressed==='boolean'?' aria-pressed="'+pressed+'"':'')+'><span><strong>'+bkEscape(label)+'</strong><small>'+bkEscape(status)+'</small></span><span aria-hidden="true">›</span></button>';
-const bkDisclosure='<p class="bk-note">Sample data only. Controls update this demo session, not a bank account or real card.</p>';
+const bkDisclosure='';
 const bankViews={
   cardslist:()=>wrap(bar('Cards','home')+'<p class="bk-kicker">PERSONAL BANKING · DEMO</p><section class="bk-stack" aria-label="Sample cards">'+Object.values(bkCards).map(bkCardTile).join('')+'</section>'+bkDisclosure,'bk-page'),
   carddetail:()=>{
@@ -626,7 +630,7 @@ const bankViews={
       bkControl('International payments',c.international?'Allowed':'Blocked','bk-international',c.international)+
       '</section><h3 class="bk-section">Daily spending limit</h3><form class="bk-rows bk-limit" data-bank="limit"><label for="bk-limit">Sample limit (AED)</label><div><input id="bk-limit" name="limit" type="number" inputmode="decimal" min="0" max="50000" step="0.01" required value="'+(c.limit/100).toFixed(2)+'"><button class="bk-save" type="submit">Save limit</button></div></form>'+
       '<h3 class="bk-section">Activity</h3><section class="bk-rows">'+
-      bkControl('Card history','Per-card activity is not tracked in this demo','bk-card-history')+
+      bkControl('Card history','View transactions for this card','bk-card-history')+
       bkControl('Linked account','Show balance and account activity','bk-card-account')+'</section>'+bkDisclosure,'bk-page');
   },
   bkcardhistory(){
@@ -651,7 +655,7 @@ function bankAction(a,b){
   const c=bkCards[bkSelectedCard];
   if(a==='bk-card-account'){bkSelectedAccount=c.linked;bkReturn='carddetail';go('accountdetail');return true;}
   if(a==='bk-history'&&(b==='current'||b==='savings')){openHistoryForAccount(b);return true;}
-  if(a==='bk-card-history'){go('bkcardhistory');return true;}
+  if(a==='bk-card-history'){openHistoryForCard(c.id);return true;}
   const toggle={'bk-freeze':'frozen','bk-online':'online','bk-international':'international'}[a];
   if(!toggle)return false;
   c[toggle]=!c[toggle];bkFeedback=toggle==='frozen'?(c.frozen?'Sample card frozen.':'Sample card unfrozen.'):'Sample payment preference updated.';
@@ -684,7 +688,7 @@ function lfRow(label,desc,id,k){return '<button type="button" class="lf-row" dat
 function lfSwitch(label,desc,id,checked){return '<button type="button" role="switch" aria-checked="'+checked+'" class="lf-row lf-switchrow" data-do="'+id+'"><span class="lf-main"><span class="lf-name">'+lfEsc(label)+'</span><small>'+lfEsc(desc)+'</small></span><span class="lf-toggle" aria-hidden="true"></span></button>';}
 function lfStay(button){const key=button?.dataset?.do;paint();if(key){[...document.querySelectorAll('[data-do]')].find(el=>el.dataset.do===key)?.focus({preventScroll:true});}}
 const lfStatus=()=>'<p class="lf-status" role="status" aria-live="polite">'+lfEsc(lfLive)+'</p>';
-function lfWelcome(){return '<div class="lf-profile"><span class="lf-avatar" aria-hidden="true">KA</span><div><h1 class="lf-title">Khaled Al Mansoori</h1><p class="lf-sub">Sample account · Personal banking</p></div></div>';}
+function lfWelcome(){return '<div class="lf-profile"><span class="lf-avatar" aria-hidden="true">KA</span><div><h1 class="lf-title">Khaled Al Mansoori</h1><p class="lf-sub">Personal banking</p></div></div>';}
 function lfProfile(){return bar('Profile','home')+wrap(lfWelcome()+
  '<section class="lf-group" aria-labelledby="lfprefs"><h2 id="lfprefs">Preferences</h2>'+
  lfSwitch('Hide balances',hidden?'Home balance is hidden.':'Home balance is visible.','lf:privacy',Boolean(hidden))+
@@ -706,7 +710,7 @@ function lfInsights(){
  const ranked=Object.keys(categories).map(id=>({id,name:categories[id][0],total:rows.filter(r=>r[3]===id).reduce((n,r)=>n+(Number(r[2])||0),0)})).sort((a,b)=>b.total-a.total);
  const top=ranked[0];
  const brief=top&&top.total?'<section class="lf-brief" aria-labelledby="lfbrief"><h2 id="lfbrief">Largest category</h2><div class="lf-between"><span>'+lfEsc(top.name)+'</span><strong>'+bank(top.total)+'</strong></div><p>'+Math.round(top.total/total*100)+'% of spending in the sample period.</p>'+bt('View '+top.name.toLowerCase()+' transactions','spend:'+top.id,'textbtn')+'</section>':'';
- return bar('Insights','home')+wrap('<div class="lf-heading"><p class="lf-kicker">Sample account activity</p><h1 class="lf-title">Spending insights</h1><p class="lf-sub">'+rows.length+' purchases in this view. Transfers and bill payments are tracked separately.</p></div><div class="lf-insights">'+spendingCard()+'</div>'+brief+bt('Open transaction filters','spend:all','subbtn'),'lf-view')+nav();
+ return bar('Insights','home')+wrap('<div class="lf-heading"><p class="lf-kicker">Account activity</p><h1 class="lf-title">Spending insights</h1><p class="lf-sub">'+rows.length+' purchases in this view. Transfers and bill payments are tracked separately.</p></div><div class="lf-insights">'+spendingCard()+'</div>'+brief+bt('Open transaction filters','spend:all','subbtn'),'lf-view')+nav();
 }
 function lfHelp(){return bar('About this demo','profilepage')+wrap('<div class="lf-heading"><h1 class="lf-title">About this demo</h1><p class="lf-sub">AYA is an independent banking design concept.</p></div><section class="lf-group"><h2>Sample account</h2><p class="lf-copy">Balances, financial activity and recipients are fictional. Changes affect this open walkthrough only and are cleared when you restart it.</p><h2>Security and payments</h2><p class="lf-copy">Sign-in and confirmations simulate the banking flow. They don’t verify your identity. No bank account is connected and no money is sent.</p><h2>About Aya’s answers</h2><p class="lf-copy">Responses use the demo’s sample data and follow predefined behaviors. Don’t enter personal financial information.</p></section>'+bt('Back to profile','profilepage','subbtn'),'lf-view');}
 function lfRestart(){return bar('Restart walkthrough','profilepage')+wrap('<div class="lf-heading"><h1 class="lf-title">Start fresh?</h1><p class="lf-sub">This clears simulated transfers, notes, preferences and read notifications. It does not affect any real account.</p></div><div class="lf-buttons">'+bt('Restart demo','lf:reset-confirm')+bt('Keep this session','profilepage','subbtn')+'</div>','lf-view');}
@@ -753,7 +757,7 @@ function go(next,direction='forward'){
  sheetGeneration++;heightMotion?.cancel();closing=false;fromActivity=false;returnTxn='';
  page=next;sheet='';paint(true);arrive(previous,next,direction);
 }
-function reset(){sheetGeneration++;heightMotion?.cancel();screenMotion?.cancel();closing=false;fromActivity=false;returnTxn='';timer.forEach(clearTimeout);timer=[];page='launch';sheet='';homeY=0;draft=query=error='';hidden=logging=waiting=false;messages=[];transfers=[];pay={};done=null;extraTxns=[];people.splice(originalPeopleCount);accountScope='';spendPeriod='current';payReset();bankReset();lifeReset();paint();pause(()=>{if(page==='launch'&&!document.hidden)go('login')},2400);}
+function reset(){sheetGeneration++;heightMotion?.cancel();screenMotion?.cancel();closing=false;fromActivity=false;returnTxn='';timer.forEach(clearTimeout);timer=[];page='launch';sheet='';homeY=0;draft=query=error='';hidden=logging=waiting=false;messages=[];transfers=[];pay={};done=null;extraTxns=[];people.splice(originalPeopleCount);accountScope='';cardScope='';spendPeriod='current';payReset();bankReset();lifeReset();paint();pause(()=>{if(page==='launch'&&!document.hidden)go('login')},2400);}
 function ask(q){
  q=String(q).trim().slice(0,240);
  if(!q||waiting)return;
@@ -795,7 +799,7 @@ if(a==='card')return ['Virtual debit',baseCard+'<div class="review-lines">'+kv('
 if(a==='accounts'||a==='bills')return [a==='accounts'?'Your accounts':'Upcoming bills','<div class="review-lines">'+info(a)+'</div>'];
 if(a==='notifications')return ['Notifications','<div class="review-lines">'+kv('December statement','Ready to view')+kv('Electricity bill','Due 22 Dec')+'</div>'];
 if(a==='profile')return ['Khaled Al Mansoori','<p class="caption">No credentials are collected.</p><div class="contentgap">'+bt('Restart demo','reset','subbtn')+'</div>'];
-if(a==='activity'||a==='activity:account')return [accountScope?'Account history':'Recent activity',spendingSheet()];
+if(a==='activity'||a==='activity:account'||a==='activity:card')return [cardScope?'Card history':accountScope?'Account history':'Recent activity',spendingSheet()];
 if(a==='voice')return ['Voice preview','<p class="caption">This preview does not use your microphone.</p><div class="notice contentgap">'+ic('mic')+'“What did I spend this month?”</div><div class="contentgap">'+bt('Use example prompt','voiceAsk')+'</div>'];
 if(a==='history')return ['Conversation','<p class="caption">Your current thread stays here when you go back to Home.</p><div class="contentgap">'+bt('New conversation','clearChat','subbtn')+'</div>'];
 if(a==='share')return ['Share demo receipt','<label class="label">Receipt text<textarea class="input" rows="6" id="receiptCopy" readonly>'+esc(receipt())+'</textarea></label>'+bt('Copy receipt','copy','subbtn')+'<p class="toast" id="copied" role="status"></p>'];
@@ -806,7 +810,7 @@ function sheetContent(a){
 }
 function showInSheet(a,Panel,title,body){
  const heading=$('#sheetTitle',Panel), content=$('.sheet-content',Panel);
- if((a==='activity'||a==='activity:account')&&returnTxn){
+ if((a==='activity'||a==='activity:account'||a==='activity:card')&&returnTxn){
   // Focus is restored to the exact transaction when a nested detail returns.
   const target=returnTxn;returnTxn='';
   retargetHeight(Panel,()=>{heading.textContent=title;content.innerHTML=body;});
@@ -819,8 +823,8 @@ function showInSheet(a,Panel,title,body){
 }
 function open(a){
  const mounted=$('.veil',pane);
- if(!mounted&&(a==='activity'||a==='activity:account')){if(a==='activity')accountScope='';spendPeriod='current';txnContext='history';txnFilter=newFilters();}
- if(!mounted&&a.startsWith('spend:')){const [,cat,period]=a.split(':');accountScope='';spendPeriod=period==='prior'?'prior':'current';txnContext='spending';txnFilter=newFilters(cat);}
+ if(!mounted&&(a==='activity'||a==='activity:account'||a==='activity:card')){if(a==='activity'){accountScope='';cardScope='';}spendPeriod='current';txnContext='history';txnFilter=newFilters();}
+ if(!mounted&&a.startsWith('spend:')){const [,cat,period]=a.split(':');accountScope='';cardScope='';spendPeriod=period==='prior'?'prior':'current';txnContext='spending';txnFilter=newFilters(cat);}
  const result=sheetContent(a);
  if(!result)return;
  const [title,body]=result;
@@ -828,7 +832,7 @@ function open(a){
  if(prior){
   if(closing)return;
   if(sheet===a)return;
-  if((sheet==='activity'||sheet==='activity:account')&&(a.startsWith('txn:')||a.startsWith('txdetail:'))){fromActivity=true;returnTxn=a;}
+  if((sheet==='activity'||sheet==='activity:account'||sheet==='activity:card')&&(a.startsWith('txn:')||a.startsWith('txdetail:'))){fromActivity=true;returnTxn=a;}
   sheet=a;showInSheet(a,$('.sheet',prior),title,body);return;
  }
  lastFocus=document.activeElement;fromActivity=false;returnTxn='';sheet=a;sheetGeneration++;
@@ -840,7 +844,7 @@ function open(a){
  $('.sheet-close',panel)?.focus({preventScroll:true});
 }
 function close(restore=true,instant=false){
- if(fromActivity&&!instant){fromActivity=false;open(accountScope?'activity:account':'activity');return;}
+ if(fromActivity&&!instant){fromActivity=false;open(cardScope?'activity:card':accountScope?'activity:account':'activity');return;}
  const overlay=$('.veil',pane);
  if(!overlay||closing)return;
  const panel=$('.sheet',overlay), closeID=++sheetGeneration, focus=lastFocus;
