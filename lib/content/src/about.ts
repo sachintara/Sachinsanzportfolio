@@ -113,6 +113,18 @@ export interface ExperienceEntry {
 export const experience: ExperienceEntry[] = [
   {
     role: 'Product Designer',
+    company: 'Freelance',
+    year: 'Sep 2026 — Present',
+    desc: 'Independent product design work.',
+  },
+  {
+    role: 'Lead Product Designer',
+    company: 'SuperOps',
+    year: 'Jun 2025 — Mar 2026',
+    desc: 'Led design for Runbooks, bringing guided ticket resolution into the technician workflow.',
+  },
+  {
+    role: 'Product Designer',
     company: 'AI Banking (Aya Project)',
     year: '2024',
     desc: 'Created an independent AI-first banking concept for the UAE, with an interactive prototype using simulated financial data.',
@@ -120,8 +132,8 @@ export const experience: ExperienceEntry[] = [
   {
     role: 'Senior Product Designer',
     company: 'Kissflow',
-    year: '2022 — 2024',
-    desc: 'Led product design across the App Builder revamp and HRM suite. Shipped to 10,000+ enterprise users across 500+ organizations globally.',
+    year: 'Aug 2019 — Apr 2025',
+    desc: 'Led product design across the App Builder revamp and HRM suite. In the first 2–3 months after launch, 9,000–10,000 enterprise users signed up, logged in and began building apps.',
   },
   {
     role: 'Product Designer',
