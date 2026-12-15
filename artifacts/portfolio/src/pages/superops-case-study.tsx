@@ -307,8 +307,8 @@ export default function SuperopsCaseStudy() {
             <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", marginBottom: 20, fontStyle: "italic" }}>Shipped builder — horizontal chain = sequential ("Upon Completion: Unlock") · nodes dropped below = parallel/independent · drag to reorder</p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, margin: "0 0 8px" }}>
               <div>
-                <img src="/images/superops/builder-action-picker.jpg" alt="Builder empty state — Select action dropdown listing all 11 node types" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
-                <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", margin: "8px 0 0", fontStyle: "italic" }}>Empty canvas · "Select action" picker exposes all 11 node types with distinct icons</p>
+                <img src="/images/superops/builder-action-picker.jpg" alt="Builder empty state — Select action dropdown listing available action types" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+                <p style={{ fontSize: 11, color: txtMuted, textAlign: "center", margin: "8px 0 0", fontStyle: "italic" }}>Empty canvas · "Select action" picker shows available action types with distinct icons</p>
               </div>
               <div>
                 <img src="/images/superops/builder-node-canvas.jpg" alt="Populated builder — vertical list of real nodes, Request Approval tooltip, Upon Completion: Unlock connector" style={{ width: "100%", borderRadius: 10, border: `1px solid ${border}`, display: "block", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
@@ -346,7 +346,7 @@ export default function SuperopsCaseStudy() {
           <Section num="05 — Solution">
             <H2>What we built — two interfaces sharing one data model</H2>
             {[
-              { label: "The Builder (Manager)", desc: "A node-based canvas where managers design runbooks. Ten step types available from a left sidebar. Nodes arranged sequentially (horizontal, 'Upon Completion: Unlock' arrows) or in parallel (vertical, independent). One-to-one dependency logic in v1. Applied to specific client accounts (e.g. Stellar Solutions)." },
+              { label: "The Builder (Manager)", desc: "A node-based canvas where managers design runbooks. Multiple step types available from a left sidebar. Nodes arranged sequentially (horizontal, 'Upon Completion: Unlock' arrows) or in parallel (vertical, independent). One-to-one dependency logic in v1. Applied to specific client accounts (e.g. Stellar Solutions)." },
               { label: "The Widget (Technician)", desc: "An execution panel embedded directly in the ticket INSIGHTS section. Displays the runbook name, a progress counter ('1 of 6 Completed'), and a flat checklist of steps with action type labels. Every step is manually marked complete. Bulk actions fire automatically with pre-execution warning. Each action node surfaces the relevant interface in-context." },
             ].map(b => (
               <div key={b.label} style={{ margin: "24px 0", padding: 24, background: surfaceAlt, borderRadius: 10, border: `1px solid ${border}` }}>
