@@ -181,7 +181,7 @@ button[data-do]:focus-visible,.txn-search input:focus-visible,select:focus-visib
 html[data-lf-motion="reduce"] .screen *,html[data-lf-motion="reduce"] .screen *::before,html[data-lf-motion="reduce"] .screen *::after{animation-duration:0.001ms!important;transition-duration:0.001ms!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){.lf-toggle::after{transition:none}}
 
-.stage{position:relative}
+.stage{position:relative;grid-template-columns:max-content;place-content:center;gap:0}
 .standalone-restart{display:none}
 @media(min-width:761px){.standalone-restart{display:inline-flex;position:absolute;z-index:4;top:clamp(12px,3vw,32px);right:clamp(12px,3vw,40px);min-height:44px;align-items:center;padding:0 8px;border:0;border-radius:8px;background:transparent;color:#40516a;font-size:12px;font-weight:550;text-underline-offset:4px}
 .standalone-restart:hover{text-decoration:underline}
