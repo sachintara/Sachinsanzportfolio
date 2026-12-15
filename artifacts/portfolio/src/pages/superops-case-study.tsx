@@ -105,7 +105,7 @@ function TribalGapDiagram() {
           <div style={{ fontSize: 10, fontWeight: 600, color: red, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 10 }}>New technician</div>
           <div style={{ background: redBg, border: `1px solid ${redBd}`, borderRadius: 6, padding: 11, marginBottom: 10 }}>
             <div style={{ fontSize: 10, fontWeight: 600, color: txtPrimary, marginBottom: 3 }}>Ticket: Office 365 login failure — 47 users</div>
-            <div style={{ fontSize: 10, color: red, fontWeight: 500 }}>⏱ 2–3 hours to resolve</div>
+            <div style={{ fontSize: 10, color: red, fontWeight: 500 }}>⏱ Example: 2–3 hours to resolve</div>
           </div>
           <div style={{ fontSize: 10, color: txtMuted, lineHeight: 1.7 }}>Opens SOP → reads step 1 → switches to tool → does step 1 → returns to doc → loses place → searches → asks senior colleague → interrupts their work → finally resolves</div>
         </div>
@@ -115,7 +115,7 @@ function TribalGapDiagram() {
           <div style={{ fontSize: 10, fontWeight: 600, color: green, textTransform: "uppercase" as const, letterSpacing: "0.06em", marginBottom: 10 }}>Experienced technician — same ticket</div>
           <div style={{ background: greenBg, border: `1px solid ${greenBd}`, borderRadius: 6, padding: 11, marginBottom: 10 }}>
             <div style={{ fontSize: 10, fontWeight: 600, color: txtPrimary, marginBottom: 3 }}>Ticket: Office 365 login failure — 47 users</div>
-            <div style={{ fontSize: 10, color: green, fontWeight: 500 }}>⏱ 15–20 minutes to resolve</div>
+            <div style={{ fontSize: 10, color: green, fontWeight: 500 }}>⏱ Example: 15–20 minutes to resolve</div>
           </div>
           <div style={{ fontSize: 10, color: txtMuted, lineHeight: 1.7 }}>Opens ticket → executes from memory → resolves. Knowledge lives in their head. Invisible. Non-transferable. Unavailable when they're off.</div>
         </div>
@@ -203,11 +203,11 @@ export default function SuperopsCaseStudy() {
           <Section num="01 — The Problem">
             <H2>MSP technicians were losing hours every day — to a problem that had no formal name</H2>
             <P>MSPs run on ticket resolution speed. Their commercial value is measured in SLAs, measured in minutes. The biggest cause of slow resolution had nothing to do with tools or infrastructure. It had to do with knowledge distribution.</P>
-            <P>A recurring ticket that an experienced technician could close in 15–20 minutes was taking new hires 2–3 hours — not because the problem was harder, but because the knowledge required to solve it efficiently was locked in someone else's head.</P>
+            <P>A pre-launch example illustrates the knowledge gap: a recurring ticket could take a new hire 2–3 hours versus 15–20 minutes for an experienced technician. This compares experience levels, not outcomes before and after launch.</P>
             {/* Stat */}
             <div style={{ textAlign: "center", padding: "40px 24px", margin: "32px 0", background: surfaceAlt, borderRadius: 10, border: `1px solid ${border}` }}>
               <div style={{ fontFamily: mono, fontSize: 56, fontWeight: 600, color: txtPrimary, lineHeight: 1, marginBottom: 12 }}>2–3 hrs</div>
-              <div style={{ fontSize: 14, color: txtMuted, maxWidth: 480, margin: "0 auto", lineHeight: 1.6 }}>Average time a new hire spent on tickets an experienced colleague closed in minutes</div>
+              <div style={{ fontSize: 14, color: txtMuted, maxWidth: 480, margin: "0 auto", lineHeight: 1.6 }}>Illustrative new-hire resolution time in the pre-launch example</div>
             </div>
             {/* Contrast */}
             <div className="cs-2col" style={{ margin: "28px 0" }}>
@@ -382,14 +382,14 @@ export default function SuperopsCaseStudy() {
 
           {/* 07 — Outcomes */}
           <Section num="07 — Outcomes">
-            <H2>What changed after launch — directional outcomes at April 2024</H2>
-            <div style={{ background: amberBg, border: `1px solid ${amberBd}`, borderRadius: 6, padding: "12px 16px", margin: "20px 0", fontSize: 13, color: amber }}>Formal quantitative measurement was being instrumented at launch. These are directional outcomes observed post-ship, with Mixpanel event tracking designed in from the start.</div>
+            <H2>What we designed to measure at launch</H2>
+            <div style={{ background: amberBg, border: `1px solid ${amberBd}`, borderRadius: 6, padding: "12px 16px", margin: "20px 0", fontSize: 13, color: amber }}>Formal quantitative measurement was not available at launch. The technician example above is not a measured result of the redesign.</div>
             <div className="cs-2col" style={{ margin: "28px 0" }}>
               {[
-                { title: "Resolution Speed", metric: "2–3 hrs → mins", desc: "For recurring ticket types when a configured runbook was available for that ticket category" },
-                { title: "Volume Throughput", metric: "↑ Meaningful", desc: "More tickets per technician per day when runbooks were available" },
-                { title: "Knowledge Dependency", metric: "↓ Measurable", desc: "The 'who do I ask?' pattern decreased on teams with a built-out runbook library" },
-                { title: "Tracking Ready", metric: "Day 1", desc: "Full Mixpanel event suite live from launch — creation, association, triggers, completions" },
+                { title: "Resolution Speed", metric: "Time to resolve", desc: "Compare recurring tickets with and without a configured runbook." },
+                { title: "Volume Throughput", metric: "Tickets per day", desc: "Track tickets completed per technician when runbooks are available." },
+                { title: "Knowledge Dependency", metric: "Escalations", desc: "Assess whether technicians rely less on colleagues for recurring tickets." },
+                { title: "Tracking Ready", metric: "Event plan", desc: "Mixpanel tracking was designed for creation, association, triggers and completions." },
               ].map(o => (
                 <div key={o.title} style={{ padding: 20, borderRadius: 10, border: `1px solid ${border}`, background: surface, borderLeft: `3px solid ${greenBd}` }}>
                   <h4 style={{ fontFamily: mono, fontSize: 11, fontWeight: 600, color: green, textTransform: "uppercase" as const, letterSpacing: "0.04em", marginBottom: 8 }}>{o.title}</h4>
