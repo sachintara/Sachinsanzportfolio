@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowRight, Linkedin } from "lucide-react";
-import { useProjects } from "@/hooks/use-projects";
+import { useFeaturedProjects } from "@/hooks/use-projects";
 import { SACHIN_LINKEDIN, HOME_EYEBROW_BADGE, HOME_HERO_BIO, YEARS_OF_EXPERIENCE } from "@workspace/content";
 
 // ─── Video hero background ────────────────────────────────────────────────────
@@ -84,12 +84,7 @@ const stats = [
 ];
 
 export default function Home() {
-  const projects = useProjects();
-  const featuredSlugs = ["aya", "kissflow-app-builder", "superops-runbooks"];
-  const homepageProjects = [
-    ...featuredSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug)),
-    ...projects.filter((project) => !featuredSlugs.includes(project.slug)),
-  ];
+  const projects = useFeaturedProjects();
   return (
     <div
       className="min-h-screen relative"
@@ -274,7 +269,7 @@ export default function Home() {
 
             {/* 2-column card grid — 5 projects, last row has 1 card */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {homepageProjects.map((project, i) => {
+              {projects.map((project, i) => {
                 const vis = projectVisuals[project.id] ?? {
                   gradient: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
                   accent: "#a0a0ff",
