@@ -1,15 +1,17 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { SACHIN_EMAIL, SACHIN_LINKEDIN } from "@workspace/content";
 
 export function Footer() {
+  const [location] = useLocation();
+  const isAbout = location.replace(/\/$/, "") === "/about";
   return (
     <footer className="w-full py-16 md:py-24 px-6 md:px-12 border-t border-border mt-24">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
         <div className="max-w-md">
-          <h3 className="font-serif text-2xl md:text-3xl mb-4">Let's build something inevitable.</h3>
+          <h3 className="font-serif text-2xl md:text-3xl mb-4">{isAbout ? "Get in touch" : "Let's build something inevitable."}</h3>
           <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-            Currently advising early-stage startups and taking on select freelance projects.
+            {isAbout ? "You can reach me by email or on LinkedIn." : "Currently advising early-stage startups and taking on select freelance projects."}
           </p>
           <a
             href={`mailto:${SACHIN_EMAIL}`}
