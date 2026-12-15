@@ -44,3 +44,14 @@ export function useProjects(): Project[] {
     ...(overrides[p.id] ?? {}),
   }));
 }
+
+// Keep the featured order in sync on the homepage and Work page.
+const FEATURED_PROJECT_SLUGS = ["aya", "kissflow-app-builder", "superops-runbooks"];
+
+export function useFeaturedProjects(): Project[] {
+  const projects = useProjects();
+  return [
+    ...FEATURED_PROJECT_SLUGS.flatMap((slug) => projects.filter((project) => project.slug === slug)),
+    ...projects.filter((project) => !FEATURED_PROJECT_SLUGS.includes(project.slug)),
+  ];
+}
