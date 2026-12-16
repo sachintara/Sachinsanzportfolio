@@ -46,7 +46,7 @@ export function useProjects(): Project[] {
 }
 
 // Keep the featured order in sync on the homepage and Work page.
-const FEATURED_PROJECT_SLUGS = ["aya", "kissflow-app-builder", "superops-runbooks"];
+const FEATURED_PROJECT_SLUGS = ["aya", "kissflow-app-builder", "superops-runbooks", "shift"];
 
 export function useFeaturedProjects(): Project[] {
   const projects = useProjects();
