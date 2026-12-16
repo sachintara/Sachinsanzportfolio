@@ -7,6 +7,7 @@ import KissflowCaseStudy from "./kissflow-case-study";
 import KissflowAICaseStudy from "./kissflow-ai-case-study";
 import SuperopsCaseStudy from "./superops-case-study";
 import AyaCaseStudy from "./aya-case-study";
+import ShiftCaseStudy from "./shift-case-study";
 import OrgaEaseCaseStudy from "./orgaease-case-study";
 
 export default function CaseStudy() {
@@ -38,6 +39,10 @@ export default function CaseStudy() {
 
   if (params?.slug === "orgaease") {
     return <OrgaEaseCaseStudy />;
+  }
+
+  if (params?.slug === "shift" || params?.slug === "inspin") {
+    return <ShiftCaseStudy />;
   }
 
   if (!project) {

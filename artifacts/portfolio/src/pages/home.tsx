@@ -162,6 +162,7 @@ function MulberryHero() {
 
 // Per-project visual identity: gradient + accent used in the card thumbnail
 const projectVisuals: Record<string, { gradient: string; accent: string; thumbnail?: string }> = {
+  shift: { gradient: "linear-gradient(130deg, #231b31, #553d72)", accent: "#d4c5ed", thumbnail: "/images/shift/shift-cover.svg" },
   aya:                    { gradient: "linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)", accent: "#a0a0ff", thumbnail: "/images/aya-thumbnail.png" },
   "kissflow-ai-workflow":  { gradient: "linear-gradient(135deg, #001a4d 0%, #0057e6 60%, #003a9e 100%)", accent: "#60a5fa", thumbnail: "/images/kissflow-ai-workflow-thumbnail.png" },
   "orgaease":              { gradient: "linear-gradient(135deg, #3d1f8a 0%, #6B4EFF 60%, #4c2dba 100%)", accent: "#8B73FF", thumbnail: "/images/orgaease-thumbnail.png" },
